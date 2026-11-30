@@ -5,7 +5,8 @@ import { Person } from '../src/classes/Person.ts';
 // Engine-triggered construction-complete events: when a construction
 // completes during the daily update, the engine itself schedules the
 // building type's completion event (workinprogress/completed<type>) for that
-// same morning. Engine behavior only, no prose assertions.
+// same day, in the afternoon of the day the build finished.
+// Engine behavior only, no prose assertions.
 describe('Engine-triggered construction-complete events', () => {
 
     // A fresh DataModel with one healthy builder in the cast
