@@ -315,9 +315,9 @@ such as a construction finishing. The mechanism is generic, so future triggers
   lives in one place next to the trigger code: adding a building means adding its
   event file, nothing else. consumePendingTriggers() hands the triggers out once.
 - GameLoop.advanceDay() consumes the triggers after the daily update and schedules
-  each as a named event due that same day (delay 0), in the afternoon of the day
-  the build finished, after anything already
-  scheduled for the day. Missing event files hit the existing unknown-event skip.
+  each as a named event due that same day (delay 0): the completion event plays in
+  the afternoon of the day the build finished, after anything already scheduled
+  for the day. Missing event files hit the existing unknown-event skip.
 
 ## STARVATION, HEALTH AND REST
 - One unit of food is a basket that feeds a family for a day: each day the settlement eats 0.2 food per character
