@@ -11,8 +11,9 @@ export interface BuildingDefinition {
     name: string;
     costs: ResourceCosts;
     daysToBuild: number;
-    // Effects will be implemented later
-    effects: string[]; // Placeholder for future effects
+    // Capabilities the completed building provides, e.g. 'enables_fishing'.
+    // DataModel.canPerformTask checks these to gate tasks on completed buildings.
+    effects: string[];
 }
 
 // All building definitions
@@ -33,7 +34,9 @@ const BUILDINGS: Record<string, BuildingDefinition> = {
         name: 'Raft',
         costs: { wood: 2, copper: 0, iron: 0 },
         daysToBuild: 2,
-        effects: []
+        // The raft is the first building that allows assigning a person to
+        // the fishing task (the dock enables it later as well)
+        effects: ['enables_fishing']
     },
     hall: {
         name: 'Hall',

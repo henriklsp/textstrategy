@@ -215,6 +215,9 @@ Context (EffectContext) provides role resolution, choice variable access, and ev
     - Food consumption and starvation (see STARVATION, HEALTH AND REST below)
     - Resource decay (without storage building)
   - Task requirements: canPerformTask() checks if required buildings are completed
+    (TASK_REQUIRES: fishing needs 'enables_fishing', farming 'enables_farming', mining
+    'enables_mining', craft 'enables_crafting'). The raft is the first building that
+    enables fishing; the dock enables it later in the tech tree as well.
   - Worker availability: hasFreeWorkerFor() checks task requirements plus at least
     one cast member fit for work and not already doing the task; used by CanDoTaskPrerequisite
   - Person availability: canPersonTakeTask() checks one person: able to perform the
@@ -234,7 +237,8 @@ Context (EffectContext) provides role resolution, choice variable access, and ev
 - **BuildingDefinitions.ts**: Central registry of all building types with definitions:
   - Costs: wood, copper, iron requirements
   - daysToBuild: construction time in man-days of work
-  - effects: string array of effects (future expansion)
+  - effects: capability strings a completed building provides; DataModel.canPerformTask()
+    checks them to gate tasks (raft: 'enables_fishing' - the first building effect in play)
   - Provides: get(), getTypes(), isValidBuildingType(), getDaysToBuild(), getCosts(), canAfford()
   - Building types: shelter, fence, raft, hall, workshop, farm, mine, dock, storage
 
@@ -389,10 +393,12 @@ such as a construction finishing. The mechanism is generic, so future triggers
 - **No random/prerequisite-triggered events**: the design calls for events to be triggered when
   their prerequisites are met (possibly randomly when the queue runs low); currently an empty
   event queue stops the game.
-- **Incomplete building effects**: BuildingDefinitions.effects is a string array placeholder.
-  Buildings like farm ("enables_farming") and mine ("enables_mining") have effects defined as
-  strings but no actual effect implementation. DataModel.canPerformTask() checks these strings,
-  but the connection is fragile (string matching).
+- **Incomplete building effects**: most effect strings in BuildingDefinitions are still
+  placeholders. 'enables_fishing' (raft, dock) is implemented and tested via
+  DataModel.canPerformTask(); the other enables_* strings (farming, mining, crafting)
+  gate their tasks through the same check once their buildings are completed, but flavor
+  effects like "increases_morale" or "tool_production" have no implementation yet, and
+  the string matching remains intentionally simple.
 
 ### Testing & Development
 - **No unit tests**: No test files exist in the codebase. Complex logic (RoleAssigner,
