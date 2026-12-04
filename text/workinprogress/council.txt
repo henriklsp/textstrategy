@@ -6,6 +6,14 @@
 // people can be assigned in one meeting; only adjourning schedules the next one.
 // With the default cast of five characters, task sections use one free candidate
 // role (E) next to the council members themselves.
+// TODO (Henrik 2026-12-04): the construction menu in section 8 is hard-coded, and so
+// is the raft/fence gap in it. Once the building tech tree is done, the council gets
+// an overhaul: one member argues in favour of one of the available next construction
+// options, another member for another, and so on, so the menu must be generated from
+// the engine's currently available options instead of fixed lines. This needs new
+// syntax for selecting available construction options plus engine mechanics, and each
+// building type needs its own text describing its benefits as someone advocating for it.
+// The construction-complete events likely need the same treatment.
 
 *A: divinity
 *B: magic
