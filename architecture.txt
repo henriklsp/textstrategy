@@ -12,7 +12,7 @@ narrative progression. Entirely text-based UI presented in a book-like format.
 
 ## ENTRY POINT
 src/browser.ts (browser) or src/index.ts (Node)
-  -> Main.initialize() -> sets starting resources (day 1, population 5, food 10, wood 5) -> loads text/intro.txt -> GameLoop.next()
+  -> Main.initialize() -> sets starting resources (day 1, population 5, food 1, wood 0, bounty 10) -> loads text/intro.txt -> GameLoop.next()
 
 ## CORE CLASSES (src/classes/)
 
@@ -39,11 +39,7 @@ src/browser.ts (browser) or src/index.ts (Node)
     named event due that same day (delay 0). An event name without an event file is recorded
     and skipped, so a missing event file never wedges the day loop. advanceDay() is public:
     it owns the day-advance semantics (day tick, daily update, engine triggers)
-  - Buildings are built by man-days: the mandaysspent variable accumulates the builders'
-    total work effort each day (each builder weighted by work efficiency, so low health slows
-    construction; days with nobody building make no progress); a building completes when
-    daysToBuild man-days have been spent on it, and the excess stays in mandaysspent
-    (capped at daysToBuild) and counts toward the next construction
+  - Buildings are built by man-days (see KEY MECHANICS, Construction)
 - **UI.ts**: All presentation decisions. Paragraph layout (blank line = new paragraph, single line
   breaks become spaces), "Continue" option for sections without choices, output to index.html
   (window.updateStory callback) or console. Implements IGameUI interface for decoupling from GameLoop.
@@ -113,6 +109,18 @@ src/browser.ts (browser) or src/index.ts (Node)
     `<task>` renders the task's prose phrase ("cutting wood") instead of
     the raw menu label, and unknown values unchanged
   Unknown tags are left as-is for visibility during development.
+- **TaskPhrases.ts**: Central map from task type to its prose phrase
+  ("fishing" -> "fishing", "woodcutting" -> "cutting wood", "craft" -> "crafting").
+  Used by WorkerReport and the <task> substitution, so task descriptions stay
+  consistent everywhere the engine writes about work.
+- **WorkerReport.ts**: Builds the prose worker-assignment report used by the
+  <working task> and <taskreport> substitutions: who is doing which task,
+  clauses joined naturally ("Agnar is fishing. And Eya, Arik and I are resting."),
+  first person for the current speaker, aggregated beyond 5 names
+  ("First and 3 others are...").
+- **AmountPhrases.ts**: Unit phrases per resource for the <resource amount>
+  substitution (food = baskets, wood = stacks, silver = silver coins, ...).
+  "no food" / "one basket of food" / "2 baskets of food" style: digits except one.
 
 ### Sections & Choices
 - **Section.ts**: Narrative unit. Contains:
@@ -195,6 +203,18 @@ Context (EffectContext) provides role resolution, choice variable access, and ev
   Supports boolean checks (x?) and space syntax for >= (gold 5? = gold >= 5).
   Parsing from text format like `(x?)` or `(gold 5?)` with display text extraction.
   Note: Comparison operators (>, >=, <, <=, ==, !=) removed from syntax to avoid conflict with < and > tag characters.
+- **PersonTraitPrerequisite.ts**: Prerequisite checking a role's trait version,
+  parsed from "A magic" (positive) / "A -magic" (negative) inside conditions
+  (choice prereqs, <cond?a;b> arms, event headers). Person conditions in an
+  event HEADER can never be met (no roles are assigned outside a dialog).
+- **CanDoTaskPrerequisite.ts**: Prerequisite parsed from "can fish" (any task
+  type): true when the task's building requirements are met AND at least one
+  cast member is fit for work and not already doing it (delegates to
+  DataModel.hasFreeWorkerFor(), so gate and engine agree).
+- **PersonCanTaskPrerequisite.ts**: Prerequisite parsed from "D can fish":
+  true when the person currently in role D is able to take that task
+  (health above their forced-rest threshold, building requirements met,
+  not already doing it). Used by council assignment choices.
 
 ### Data Model
 - **DataModel.ts**: Global state container. Uses separate Maps/Sets for numbers and booleans.
@@ -387,16 +407,20 @@ generic, so future triggers can reuse it without redesign:
 - **Monolithic DataModel**: DataModel handles too many responsibilities: variable storage, character
   management, task assignments, building construction, daily resource updates. Violates
   Single Responsibility Principle. Should be split into separate managers.
-- **Limited event system**: Event queue lacks prioritization. Events are processed in FIFO order
-  within the same day, with no way to specify event priority or interruptibility.
+- **Limited scheduled-event system**: the scheduled event queue is FIFO within a day with
+  no prioritization or interruptibility (pool events DO have priority tiers, but a
+  scheduled event cannot be given one).
 - **Tight coupling between dialog and effects**: Effects depend on EffectContext for role
   resolution and event scheduling. This creates a circular dependency: Dialog creates context,
   effects need context, but effects are created during parsing (before Dialog exists).
   SetChoiceEffect works around this by setting pending capture in context.
 
 ### Missing Features & Gaps
-- **No save/load system**: No serialization or persistence of game state. Player cannot save
-  progress. Game design implies this is needed for a strategy game with long-term planning.
+- **Serialization exists, persistence does not**: DataModel.toJSON()/fromJSON()
+  round-trips the full game state (tested in test/data_model_serialization.test.ts),
+  but nothing stores it anywhere: no browser save/load (localstorage), so the player
+  cannot save progress. Game design implies this is needed for a strategy game
+  with long-term planning.
 - **Limited UI abstraction**: UI class has minimal interface. Browser-specific code (window.updateStory)
   is directly referenced. No separation between game logic and presentation beyond basic text/choices.
 - **No combat system**: Game design describes a combat system inspired by Darkest Dungeon, but
@@ -405,10 +429,15 @@ generic, so future triggers can reuse it without redesign:
   in prose form, but the current implementation has no map or location tracking.
 - **Council event is a first draft**: text/workinprogress/council.txt recurs every 10 days and
   supports construction orders and task assignment, but military status, recent events and
-  worker-count reports are still TODO, and construction orders use the single condition (canbuild <building>?), which mirrors the engine check exactly.
-- **No random/prerequisite-triggered events**: the design calls for events to be triggered when
-  their prerequisites are met (possibly randomly when the queue runs low); currently an empty
-  event queue stops the game.
+  worker-count reports are still TODO, and construction orders use the single condition
+  (canbuild <building>?), which mirrors the engine check exactly. A planned overhaul (once the
+  building tech tree exists) will make the construction menu engine-generated from the available
+  options, with one council member advocating per option and each building type carrying its own
+  advocacy text; the same likely applies to the construction-complete events.
+- **No prerequisite-triggered event scheduling**: pool events fill idle days (with priority
+  tiers, fire-once semantics and an idle-day guard), but events cannot be scheduled by the
+  engine when their prerequisites BECOME true; the design calls for prerequisite/random
+  triggering beyond the existing engine-triggered events.
 - **Incomplete building effects**: most effect strings in BuildingDefinitions are still
   placeholders. 'enables_fishing' (raft, dock) is implemented and tested via
   DataModel.canPerformTask(); the other enables_* strings (farming, mining, crafting)
@@ -417,8 +446,9 @@ generic, so future triggers can reuse it without redesign:
   the string matching remains intentionally simple.
 
 ### Testing & Development
-- **No unit tests**: No test files exist in the codebase. Complex logic (RoleAssigner,
-  TextSubstitution, EventParser) lacks automated test coverage.
+- **Test suite exists and is comprehensive**: test/*.test.ts (Jest, ~400 tests) covers the
+  engine end-to-end, including a seeded full-game e2e run; story tests assert engine
+  behavior only, never prose. The suite must be green before every push.
 - **Debug mode always on**: DEBUG_MODE is hardcoded to true. No production mode with
   debug output disabled.
 - **Error reporting is basic**: Parse issues are logged to console but don't prevent
