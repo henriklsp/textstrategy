@@ -1,0 +1,22 @@
+// text/workinprogress/weak.txt
+// Engine-triggered: scheduled by the game itself (GameLoop + DataModel's
+// low-health trigger), not by an [event] effect. Fires the first time in an
+// episode that a character is demoted to the rest task because their health
+// has fallen to their forced-rest threshold (the engine's own low-health
+// limit), in the afternoon of that same day. Once per contiguous episode: a
+// day where everyone is above their forced-rest threshold ends the episode.
+// Placeholder event text - we will polish it later.
+
+§1
+Somebody stumbles. Not a trip over a root, not a slip in the sand: a step that was meant and not made, a body saying no. One of you sinks down at the edge of the camp and sits there, chest heaving, breath by slow breath, and the work of the afternoon stops around them. A cup of water is brought, and drunk, and asked for again. Somebody else quietly takes over the abandoned task, and nobody makes anything of it, which is its own kind of saying.
+You have seen people work themselves down to this. Everyone here has. You know what it looks like when a body gives out before the day does, and you know it does not get better on its own.
+What now?
+#2 Call the others together
+#3 Leave it for now
+
+§2
+You call the others together, right there where one of you is sitting in the sand, and the talk starts at once: the work is too much for too few, someone says, and someone else says the food is too little for anyone to be strong on it. Before long the talk has made itself a council, the way talks do, and you sit down to it properly.
+[event workinprogress/council 0]
+
+§3
+You let the day finish itself. Whoever can work, works; whoever cannot, rests, and nobody argues with a body that has already made its choice. The evening comes on, and the camp goes about its business more slowly than yesterday, and no one says aloud what everyone can see.

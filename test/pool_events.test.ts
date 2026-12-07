@@ -36,6 +36,10 @@ describe('Pool events: GameLoop firing', () => {
         dataModel = gameLoop.getDataModel();
         dataModel.set('currentDay', 1);
         dataModel.set('population', 5);
+        // Keep the camp fed: an unfed camp would trigger the engine's
+        // starvation event on the second day, which is not what these
+        // pool-ordering tests are about
+        dataModel.set('food', 10);
     });
 
     const currentText = (): string => gameLoop.getCurrentDialog()?.getCurrentText() ?? '';

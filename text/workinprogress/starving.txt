@@ -1,0 +1,22 @@
+// text/workinprogress/starving.txt
+// Engine-triggered: scheduled by the game itself (GameLoop + DataModel's
+// starvation trigger), not by an [event] effect. Fires on the first starving
+// day of a starvation episode, in the afternoon of the same day the daily
+// update empties the stores (food below what the camp needs). Once per
+// contiguous episode: it does not fire again on the following starving days,
+// and a well-fed day ends the episode.
+// Placeholder event text - we will polish it later.
+
+§1
+The afternoon meal is a small one, and then there is none. The baskets stand empty, turned out and shaken, and the sand at the bottom of the last one is the closest thing to food the camp owns. You look at the empty baskets and then at the people, and they look back, and nobody says the word hungry, because nobody needs to.
+The sea is there and the green is there and neither of them hands anything over for free. Tomorrow something must be gathered, caught, found or traded, or tomorrow's meal will be smaller than today's.
+What now?
+#2 Call the others together
+#3 Leave it for now
+
+§2
+You call them together around the empty baskets, and there is no waiting for anyone to ask why. The talk starts at once: who walks where tomorrow, who takes what work, what is worth trying first. Before long the talk has made itself a council, the way talks do, and you sit down to it properly.
+[event workinprogress/council 0]
+
+§3
+You say nothing, and the camp goes quiet around the empty baskets. Everyone already knows what tomorrow is for; the hunger will do the organizing, the way it always does. The evening comes on, and the people move through it slowly, saving their strength, and the sea keeps its distance.

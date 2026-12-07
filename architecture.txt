@@ -309,8 +309,8 @@ The core loop is wired through the event files:
 ## ENGINE-TRIGGERED EVENTS
 Some story events are scheduled by the engine itself, not by an [event] text effect:
 the daily update (DataModel.updateDailyResources) knows things the event text cannot,
-such as a construction finishing. The mechanism is generic, so future triggers
-(e.g. starvation) can reuse it without redesign:
+such as a construction finishing or the camp running out of food. The mechanism is
+generic, so future triggers can reuse it without redesign:
 - DataModel keeps a transient pendingTriggers list (never serialized: triggers are
   consumed the same day they are produced). completeBuilding() queues a trigger for
   workinprogress/completed<buildingType> - one event file per building type
@@ -318,6 +318,19 @@ such as a construction finishing. The mechanism is generic, so future triggers
   event is never re-triggered by a different building finishing. The name mapping
   lives in one place next to the trigger code: adding a building means adding its
   event file, nothing else. consumePendingTriggers() hands the triggers out once.
+- Two crisis triggers come from the daily update itself, each with its own event
+  file (placeholder quality): applyConsumption's starvation branch queues
+  workinprogress/starving on the first starving day of an episode (food below what
+  the population needs), and enforceForcedRest queues workinprogress/weak the
+  first time in an episode a character is demoted to rest by health (at or below
+  their forced rest threshold; a healthy benched builder is not a health demotion).
+- Episode semantics: each crisis trigger fires once per contiguous episode, never
+  every day of an ongoing crisis. DataModel keeps two transient episode flags
+  (starvingEpisodeAnnounced, weakEpisodeAnnounced, never serialized): the starving
+  flag clears on any well-fed day, the weak flag clears on a daily update where
+  every cast member is above their forced rest threshold, so the next crisis is a
+  new episode and announces itself again. Both triggers firing on the same day is
+  allowed (queue order semantics, like several buildings completing at once).
 - GameLoop.advanceDay() consumes the triggers after the daily update and schedules
   each as a named event due that same day (delay 0): the completion event plays in
   the afternoon of the day the build finished, after anything already scheduled
@@ -338,9 +351,12 @@ such as a construction finishing. The mechanism is generic, so future triggers
 - Food consumption counts the 'population' variable (0.2 food per person per day), not the cast size:
   population >= cast of named characters, and may include unnamed people later (for now they are the same).
   Starvation drains the health/attitude of the named cast only.
+- The crisis appears in prose as well: the first starving day of an episode schedules
+  workinprogress/starving and the first health demotion to forced rest schedules
+  workinprogress/weak (see ENGINE-TRIGGERED EVENTS for the episode semantics).
 - Starvation consumes no food (stores are already empty)
 - Death at 0 health is intentionally not implemented yet
-- Story events for starvation crises and a feast food sink are deferred (see todo.txt)
+- A feast food sink (council spending surplus food to raise health and attitude) is deferred (see todo.txt)
 
 ## ARCHITECTURAL WEAKNESSES
 

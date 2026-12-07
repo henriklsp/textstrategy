@@ -150,6 +150,14 @@ export class DataModel {
     // the update and schedules each as an event due that same day. Transient by
     // design: triggers never survive a save, they are consumed the same day.
     private pendingTriggers: EngineTrigger[];
+    // Episode flags for the starvation and weak story-event triggers: each fires
+    // once per contiguous crisis episode, so a camp that starves every day still
+    // sees the starving event only on the first day of the episode. The starving
+    // flag clears on any well-fed day; the weak flag clears on a daily update
+    // where no cast member is at or below their forced rest threshold.
+    // Transient like pendingTriggers: never serialized.
+    private starvingEpisodeAnnounced: boolean;
+    private weakEpisodeAnnounced: boolean;
 
     constructor() {
         this.numericData = new Map<string, number>();
@@ -160,6 +168,8 @@ export class DataModel {
         this.completedBuildings = new Set<BuildingType>();
         this.formerBuilders = [];
         this.pendingTriggers = [];
+        this.starvingEpisodeAnnounced = false;
+        this.weakEpisodeAnnounced = false;
     }
 
     // Add a Person to the cast of available characters
@@ -605,8 +615,11 @@ export class DataModel {
         const available = this.get('food');
 
         if (available >= needed) {
-            // Well fed: pay the food and let resters recover health
+            // Well fed: pay the food and let resters recover health.
+            // A well-fed day also ends any starvation episode, so a later
+            // starving day can announce itself again.
             this.adjust('food', -needed);
+            this.starvingEpisodeAnnounced = false;
             for (const name of this.getPersonsForTask('rest')) {
                 const person = this.getPersonByName(name);
                 if (person !== null) {
@@ -614,8 +627,14 @@ export class DataModel {
                 }
             }
         } else {
-            // Starvation: no one recovers, everyone loses health and attitude
+            // Starvation: no one recovers, everyone loses health and attitude.
+            // The engine announces the crisis in prose on the first starving day
+            // of the episode (workinprogress/starving), once per episode.
             this.set('food', 0);
+            if (!this.starvingEpisodeAnnounced) {
+                this.starvingEpisodeAnnounced = true;
+                this.pendingTriggers.push({ eventName: 'workinprogress/starving' });
+            }
             for (const person of this.castOfCharacters) {
                 person.setHealth(person.getHealth() - this.getStarvationHealthLoss(person));
                 person.adjustAttitude(-this.getStarvationAttitudeLoss(person));
@@ -681,16 +700,30 @@ export class DataModel {
     // Move every character at or below their forced rest threshold (who is not
     // already resting) to the rest task. Called at the start of each daily update.
     private enforceForcedRest(): void {
+        // A day where everyone is above their forced rest threshold ends any
+        // weak episode, so a later collapse can announce itself again.
+        if (this.castOfCharacters.every(person => this.isFitForWork(person))) {
+            this.weakEpisodeAnnounced = false;
+        }
         for (const assignment of [...this.taskAssignments]) {
             if (assignment.taskType === 'rest') continue;
             if (!this.canPersonPerformTask(assignment.personName, assignment.taskType)) {
                 // A healthy builder benched because there is nothing to build is
                 // remembered, so the next construction can resume them automatically
                 const person = this.getPersonByName(assignment.personName);
+                const isHealthDemotion = person !== null
+                    && person.getHealthFraction() <= this.getForcedRestThreshold(person);
                 if (assignment.taskType === 'build' && person !== null
                     && this.canPerformTask('build') === false
                     && !this.formerBuilders.includes(assignment.personName)) {
                     this.formerBuilders.push(assignment.personName);
+                }
+                // The engine announces a collapse in prose the first time a
+                // character is demoted to rest by health (not a benched builder)
+                // in an episode (workinprogress/weak), once per episode.
+                if (isHealthDemotion && !this.weakEpisodeAnnounced) {
+                    this.weakEpisodeAnnounced = true;
+                    this.pendingTriggers.push({ eventName: 'workinprogress/weak' });
                 }
                 this.assignPersonToTask(assignment.personName, 'rest');
             }
