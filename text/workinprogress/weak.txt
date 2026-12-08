@@ -19,4 +19,4 @@ You call the others together, right there where one of you is sitting in the san
 [event workinprogress/council 0]
 
 §3
-You let the day finish itself. Whoever can work, works; whoever cannot, rests, and nobody argues with a body that has already made its choice. The evening comes on, and the camp goes about its business more slowly than yesterday, and no one says aloud what everyone can see.
+You let the day finish itself. Whoever can work, works; whoever cannot, rests, and nobody argues with a body that has already made its choice. The evening comes on, and the camp goes about its business more slowly than yesterday, and no one says aloud what anyone can see.
