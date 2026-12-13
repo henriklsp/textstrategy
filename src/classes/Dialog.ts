@@ -5,6 +5,7 @@ import { DataModel } from './DataModel';
 import { EffectContext } from './Effect';
 import { Person } from './Person';
 import { PersonSelection } from './PersonSelection';
+import { NamePool } from './NamePool';
 import { TextSubstitution, TextSubstitutionContext } from './TextSubstitution';
 import { RoleAssigner } from './RoleAssigner';
 import { PrerequisiteContext } from './Prerequisite';
@@ -224,17 +225,41 @@ export class Dialog implements EffectContext, TextSubstitutionContext, Prerequis
     }
 
     // Resolve PersonSelections for the current section.
-    // Finds the assignment of Persons to roles with the highest total score.
-    // Assigns as many roles as possible; unassigned roles remain undefined.
+    // Generated-character roles (*E: new) do not participate in the scoring:
+    // instead the engine creates a fresh Person for them (NamePool: a name not
+    // used by the cast or another role of this dialog, a random gender, and
+    // exactly the set traits). The generated Person then behaves as a normal
+    // role, and because roleToPerson persists across sections, later sections
+    // (and the [join role] effect) keep referring to the same newcomer.
+    // For the remaining roles: find the assignment of Persons with the highest
+    // total score. Assigns as many roles as possible; unassigned roles remain
+    // undefined.
     private resolvePersonSelections(): void {
         if (!this.currentSection) return;
 
         const selections = this.currentSection.getPersonSelections();
         if (selections.length === 0) return;
 
+        const generated = selections.filter(selection => selection.isGeneratedRole());
+        const normal = selections.filter(selection => !selection.isGeneratedRole());
+
+        for (const selection of generated) {
+            // Keep the person already created for this role on an earlier
+            // section of the same dialog; generate only on first appearance.
+            if (this.roleToPerson.has(selection.getRoleName())) continue;
+            const person = NamePool.generate(
+                selection.getSetTraits(),
+                this.dataModel.getCast(),
+                Array.from(this.roleToPerson.values())
+            );
+            this.roleToPerson.set(selection.getRoleName(), person);
+        }
+
+        if (normal.length === 0) return;
+
         const cast = this.dataModel.getCast();
-        const best = RoleAssigner.findBestAssignment(selections, cast, this.dataModel);
-        selections.forEach((selection, i) => {
+        const best = RoleAssigner.findBestAssignment(normal, cast, this.dataModel);
+        normal.forEach((selection, i) => {
             const person = best[i];
             if (person) {
                 this.roleToPerson.set(selection.getRoleName(), person);

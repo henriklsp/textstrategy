@@ -1,0 +1,146 @@
+// text/workinprogress/runaway.txt
+// Pool event (registered in pool.txt, lowest priority; fires once on an idle day).
+// The first "someone wants to join" event: a single young person flees a
+// tyrannical grandfather and asks to join the camp; the tyrant follows and
+// demands them back; the heated confrontation resolves through regular choices
+// and existing engine blocks only: [join E], [var ...], [person ... health -n],
+// [bool tyrantenemy true], with (weapons n?) / (silver n?) gates and trait
+// conditions hiding unavailable paths.
+// Roles: E = the runaway, a generated newcomer (*E: new) created by the engine,
+// never picked from the cast; F = a harmony voice of the camp; G = a hard
+// corner of the camp (positive divinity, negative harmony), whose armed
+// vengeance in the failed-bribery path is the murder beat the player may stop.
+// Real story prose.
+
+§1
+*E: new
+The afternoon is half gone when a stranger comes up the beach at a run.
+<E> is young, salt-slick and winded, and stops at the edge of your camp working for breath, eyes going from face to face.
+"Let me stay," <E he> says. "I am not asking for a share. I will work. Only let me stay."
+Before anyone can answer, a second figure rounds the dunes: an old man, walking hard, and the young one flinches at the sight of him.
+"There you are," the old man calls, not winded at all. "You belong to my fires. Come home on your own feet, or I will carry what is left of you home."
+The camp has gone quiet around you, and nobody else says a word, which says whose choice this is.
+What do you do?
+#2 Send <E> back with him
+#3 Stand between them
+
+§2
+*E: new
+<E> stands very still while you say it, and then nods, once.
+"Then I will go," <E he> says, and the voice is level. "I thank you for hearing me out. I would have worked."
+There is nothing for it after that. <E> walks down the beach to the old man, who takes <E him> by the arm without a word and without hurry, and the two of them go the way they came, growing smaller along the tide line until the heat takes them.
+The camp stirs back to its work. You keep your eyes on yours.
+Nobody brings it up again that day, and the day is long enough that by evening you have almost managed to forget the one line of it that will stay: <E he> would have worked.
+
+§3
+*F: harmony
+The old man stops at the edge of your camp and does not come in, and the way he stands says he has stood over other men's fires and made himself at home.
+<F> is out ahead of the rest of you, hands open and low.
+"Old one," <F> says, "there is a price in every runaway. Name yours, and let us hear it."
+"There is no price," the old man says. "What ran from me is mine. The child, the work, the debt, all of it mine. I will have it back whole, or in pieces, as it pleases me."
+At that, <E> says nothing at all, and <E his> hands have closed without <E him> seeming to notice.
+Around you the others wait on your word.
+#4 Threaten him
+#5 Offer him silver and food
+#6 Meet him with fists and feet
+
+§4
+You let the silence sit, and then you speak, and your voice is the one that has given orders on this beach since the wreck.
+"You have come a long way for one pair of legs," you say. "Turn around. No one standing here is yours."
+His eyes go along the camp, face by face, hand by hand, and what they find they keep to himself.
+"Now," you say. "It is not a question."
+He heard you. What he does next will depend on what your camp can put behind the words.
+#7 (weapons 1?) Let the blade finish the sentence
+#8 (not weapons 1?) Stand on nothing but your voice
+
+§5
+You speak before anyone's temper can get there first.
+"There is silver in this camp," you say, "and there is food. A man your age did not walk this beach for nothing. Take a fair price for the debt and walk back richer than you came."
+The old man's face does not change, but he does not leave either.
+"Silver," he says, tasting the word. "And food. For what is mine." He looks at <E>. "It could be done. Speak your offer, then, and let us all see how you value the runaway."
+Around you the camp holds its breath.
+#9 (silver 1?)(food 1?) Count out the silver, and a basket with it
+#10 (not silver 1?) Offer what little there is
+#11 (silver 1?)(not food 1?) Offer what little there is
+
+§6
+*F: harmony
+It comes to blows because words were never going to be enough for him, and it is over quickly, the way brawls are: ugly, at arm's length, half in the sand.
+He is old, but he is built out of a hard life and he fights like it, low and close, and the first rush puts <F> down and keeps <F> down, and it costs the rest of you bruise and grip and a bitten hand to see him off.
+The old man gets away up the beach with a bloody mouth, and he does not look back.
+"You have taken what is mine," he calls from far off. "Hear me: this is not done."
+It is not done, and the whole camp heard him say it.
+[person F health -85]
+[bool tyrantenemy true]
+[join E]
+<E> stays, and by evening there is a new name to learn, and a hard one to say out loud.
+
+§7
+Steel comes out of a belt somewhere behind you and lies flat in the sand where the old man can see it, and no one picks it up, and no one has to.
+He looks at the blade for a long time. When his eyes come back to your face, they have gone flat and still.
+"Keep the runaway, then," he says at last. "But know what you are keeping. That one cost my fires three years of patience, and patience is a thing I do not refill."
+He goes the way he came, without hurry, and he does not look back at <E> at all.
+<E> watches him out of sight, and this time <E his> breathing is the only loud thing about <E him>.
+[join E]
+By evening there is a new name to learn, and a new pair of hands at the water line.
+
+§8
+*F: harmony
+It is not enough. He hears the empty in it and moves faster than an old man should, and it is <F> he goes for, <F> who is nearest, <F> whose open hands have no answer to a boot and a hard fist.
+It takes three of you to drag him off, and by then <F> is down on the sand with an arm held wrong and breath that will not come evenly, and the camp's noise is all fury and no orders.
+"Mine," the old man says, wiping his mouth, looking at none of you. "Remember this day. I will."
+He goes down the beach, and the look he leaves behind him is a promise.
+[person F health -85]
+[bool tyrantenemy true]
+[join E]
+<E> stays, and sets <E his> hands to what they can do for <F>.
+
+§9
+You count it out into his palm where everyone can see it done honestly: the silver, one coin at a time, and a basket from the stores standing open beside it.
+He weighs the coin in his hand a while, and then his head makes a small slow nod.
+"Sold," he says, and it is the ugliest word of the afternoon. "The debt is paid, the runaway is yours. Feed <E him>, then, and be fed by <E him>, and may it go better for you than it went for me."
+He goes up the beach without looking back, richer than he came, and the sand keeps his footprints all the way to the dunes.
+[var silver -1]
+[var food -1]
+[join E]
+Around you the camp lets out its breath, and by evening there is a new name to learn.
+
+§10
+*F: harmony
+*G: divinity, -harmony
+It goes wrong at once. The old man knocks the offering out of your hand, and while you are finding your footing he has the basket up<food 1?, and the food out of it,;> and the rest of it kicked into the sand.
+<F> comes in low, both hands still up, talking all the while, "Father, enough, take the price and go," and gets the answer across the mouth for it. <F> goes down, and stays down a moment too long.
+<G divinity?<G -harmony?<weapons 1?Then there is a sound behind you, steel on sand: <G> has the camp's weapon up out of the sand and is coming for the old man, and there is a shine on <G his> face that has nothing of mercy in it.;>;>;>
+[var food -1]
+[person F health -15]
+What now?
+#12 (G divinity?)(G -harmony?)(weapons 1?) Stop <G>
+#13 (G divinity?)(G -harmony?)(weapons 1?) Let <G> have him
+#14 Drive him off
+
+§12
+You take <G> by the arm before the swing lands, and it takes both hands and all of your voice: "Not this. We do not kill an old man on his own errand."
+The old man scrambles back and away, and the fear in his face is new.
+"Thieves and killers," he says, from well out of reach. "Keep the runaway, then, and keep the debt as well. I will find my justice, and it will not be small."
+He goes, fast now, an old man with a long beach to himself, and he does not slow until the dunes take him.
+[bool tyrantenemy true]
+[join E]
+<E> looks from the sand to you, and from you to <F>, and sets <E his> jaw, and stays.
+
+§13
+You do not move, and the swing lands.
+The old man was reaching for <G>'s arm, or for words; he does not get either. The sound he makes is small, and then there is no sound at all, and <G> stands over him breathing hard, wiping the blade on the old man's coat without hurry, and the shine on <G his> face takes a long time going out.
+The camp makes no sound at all. <E> is the first to move, and turns away, and is sick behind the baskets.
+There is a hole to dig before evening now, and it is the wrong kind of work for a camp this size.
+[person G attitude -5]
+[join E]
+By nightfall there is a mound above the tide line, a new name to learn, and a quiet around the camp that nobody argues with.
+
+§14
+You do not wait on steel or silver: you go at him together, all of you at once, hands and noise and numbers, and an old man alone on a long beach in front of a whole angry camp is only an old man after all.
+He backs away with the spoiled food under his arm and his eyes going from face to face, and he is cursing before he is ten steps gone, and still cursing at a hundred.
+"Keep the runaway," he calls. "I will come back for what is mine, and for you."
+He means it. That much anyone can hear.
+[bool tyrantenemy true]
+[join E]
+By the time the light goes, there is a new name to learn, and the camp sleeps with one ear open.

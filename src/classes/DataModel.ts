@@ -180,6 +180,15 @@ export class DataModel {
         this.castOfCharacters.push(person);
     }
 
+    // A newcomer joins the player's group: they become a named cast member and
+    // the population grows by one (population counts the cast, so the two are
+    // kept together here and can never drift apart). Used by the [join role]
+    // effect when the player accepts someone into the group.
+    public joinGroup(person: Person): void {
+        this.addPerson(person);
+        this.adjust('population', 1);
+    }
+
     // Get all Persons in the cast
     public getCast(): Person[] {
         return [...this.castOfCharacters];

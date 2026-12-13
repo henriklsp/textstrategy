@@ -13,17 +13,28 @@ export class TraitRequirement {
 // Parsed from lines like *A: magic or *B: -magic or *C: magic, life
 // Can also be task-based: *A: scavenge or *B: build
 // Or traitless: *D: with no requirements - any person is equally good for the role
+// Or generated: *E: new or *E: new life or *E: new -life, -harmony - a role for a
+// NEW character the engine creates for this dialog instead of picking from the
+// cast (see NamePool): the newcomer gets a generated name and exactly the
+// listed set traits, with a sign preserved (-trait adds a negative trait).
 // When Dialog enters a Section with PersonSelections, it resolves them
 // by finding the best overall assignment of Persons from DataModel's castOfCharacters.
 export class PersonSelection {
     private readonly roleName: string;
     private readonly traitRequirements: TraitRequirement[];
     private readonly taskType: TaskType | null;
+    // For generated roles (*E: new): whether this is a generated selection,
+    // and the set traits the new character receives (sign preserved).
+    private readonly isGenerated: boolean;
+    private readonly setTraits: TraitRequirement[];
 
-    constructor(roleName: string, traitRequirements: TraitRequirement[], taskType: TaskType | null = null) {
+    constructor(roleName: string, traitRequirements: TraitRequirement[], taskType: TaskType | null = null,
+                isGenerated: boolean = false, setTraits: TraitRequirement[] = []) {
         this.roleName = roleName;
         this.traitRequirements = traitRequirements;
         this.taskType = taskType;
+        this.isGenerated = isGenerated;
+        this.setTraits = setTraits;
     }
 
     // Convenience constructor for single trait (backward compatibility)
@@ -50,6 +61,17 @@ export class PersonSelection {
 
     public isTaskBased(): boolean {
         return this.taskType !== null;
+    }
+
+    // Whether this is a generated-character role (*E: new): the dialog wants a
+    // fresh Person created for it rather than a cast member assigned to it.
+    public isGeneratedRole(): boolean {
+        return this.isGenerated;
+    }
+
+    // The set traits a generated character receives (sign preserved)
+    public getSetTraits(): TraitRequirement[] {
+        return this.setTraits;
     }
 
     // Calculate score for matching a Person to this selection
@@ -165,6 +187,27 @@ export class PersonSelection {
         // Traitless role selection (e.g. "D:"): no requirements, any person fits
         if (contentText === '') {
             return new PersonSelection(roleName, []);
+        }
+
+        // Generated-character role (e.g. "E: new", "E: new life", "E: new -life, harmony"):
+        // a new character is created for this role instead of picking from the cast.
+        // Checked before the task-name test so "new" is never read as a task type.
+        if (contentText === 'new' || contentText.startsWith('new ') || contentText.startsWith('new,')) {
+            const rest = contentText.replace(/^new\b\s?/, '').trim();
+            const traitStrings = rest === '' ? [] : rest.split(',').map(s => s.trim());
+            if (traitStrings.length > 2) {
+                return null;
+            }
+            const setTraits: TraitRequirement[] = [];
+            for (const traitStr of traitStrings) {
+                const isNegative = traitStr.startsWith('-');
+                const traitName = isNegative ? traitStr.substring(1).trim() : traitStr.trim();
+                if (!traitName) {
+                    return null;
+                }
+                setTraits.push(new TraitRequirement(traitName, isNegative));
+            }
+            return new PersonSelection(roleName, [], null, true, setTraits);
         }
 
         // Check if this is a task-based selection (single word that normalizes

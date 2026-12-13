@@ -59,12 +59,15 @@ src/browser.ts (browser) or src/index.ts (Node)
     - `*A: -trait` -> PersonSelection (role A requires negative trait)
     - `*A: trait1, trait2` -> PersonSelection (role A requires both traits)
     - `*A: taskType` -> PersonSelection (role A selects person best suited for task)
+    - `*A: new [trait, -trait]` -> PersonSelection (generated role: the engine creates a fresh
+      Person for role A instead of picking from the cast, see GENERATION below)
     - `§1 text` -> Section 1 with text content
     - `[var name value]` -> VarEffect (adjust numeric variable by value)
     - `[bool name true/false]` -> BoolEffect (set boolean flag)
     - `[event name delay]` -> EventEffect (schedule named event after delay days)
     - `[task role|<variable> taskType|<variable>]` -> AssignTaskEffect (assign person to task)
     - `[person role|<variable> health|attitude value]` -> PersonStatEffect (adjust person's health or attitude)
+    - `[join role]` -> JoinEffect (add the role's person to the player's group: cast +1, population +1)
     - `[build buildingType|<variable>]` -> StartConstructionEffect (start building construction)
     - `[set variableName=choice]` -> SetChoiceEffect (capture next choice as variable)
     - `#2 text` -> Choice to Section 2
@@ -157,6 +160,10 @@ Context (EffectContext) provides role resolution, choice variable access, and ev
   - Choice variable reference (<person>) via context.getChoiceVariable()
   Health is clamped to 0..maxHealth in Person.setHealth() (0 = out of action, can trigger
   forced rest); attitude is clamped to 0..100 in Person.adjustAttitude().
+- **JoinEffect.ts**: Adds the role's person to the player's group via DataModel.joinGroup()
+  (cast +1, population +1, kept together in one place so they cannot drift apart).
+  Resolves the role via context.getPersonForRole(); an unresolved role is an error,
+  never a silent no-op. Used when the player accepts a newcomer (see GENERATION below).
 - **StartConstructionEffect.ts**: Starts building construction. Calls DataModel.startBuildingConstruction()
   which pays resource costs and adds to construction queue. Building must not already be
   completed or under construction, and resources must be available. Resolves building reference from:
@@ -173,9 +180,10 @@ Context (EffectContext) provides role resolution, choice variable access, and ev
 
 ### Requirements & Prerequisites
 - **PersonSelection.ts**: Defines role requirements for dialog. Parsed from `*A: ...` lines.
-  Supports trait-based and task-based selection:
+  Supports trait-based, task-based and generated selection:
   - Trait-based: *A: magic, *B: -magic, *C: magic, life
   - Task-based: *A: scavenge, *B: build
+  - Generated: *E: new, *E: new life, *E: new -life, -harmony (a fresh character for the role)
   Scoring system for matching Persons to roles:
   - Perfect match (positive->positive or negative->negative): +10 points
   - Positive role to tertiary person: +4 points
@@ -275,6 +283,31 @@ Context (EffectContext) provides role resolution, choice variable access, and ev
   Uses brute-force search (factorial complexity: O(cast!/(cast-roles)!)).
   Throws if more roles than available characters.
   Preserves existing role assignments unless role reappears in section.
+- **NamePool.ts**: Generates named characters for generated roles (*E: new). Curated
+  Norse-style male and female name lists; all randomness goes through Math.random
+  (the seeded e2e run replaces it, so generated newcomers stay reproducible).
+  A name is never one already used by the cast or another role of the same dialog;
+  an exhausted pool falls back to a "the Younger" suffix instead of throwing.
+
+## GENERATION (NEWCOMERS AND POPULATION GROWTH)
+- A generated role line (*E: new, optionally with up to two set traits: *E: new -life, harmony)
+  does not score the cast: Dialog creates a fresh Person for it instead - random name from
+  NamePool (filtered against existing names), random gender, exactly the set traits
+  (unset trait slots stay empty; <E trait?> renders its false arm like for any person
+  lacking the trait). The generated Person behaves as a normal role: <E>, <E he>,
+  quoted dialogue, choices, prerequisites. It is created on the role's first section
+  and persists for the whole dialog (roleToPerson), so later sections and effects
+  keep referring to the same newcomer.
+- The newcomer is dialog-local until the player accepts them: [join E] (JoinEffect)
+  resolves the role and calls DataModel.joinGroup(person), which adds them to the cast
+  and grows 'population' by one in the same place (population counts the cast, so the
+  two can never drift apart). A refused newcomer simply never joins: cast and population
+  are unchanged. A joined Person is fully serialized in DataModel toJSON/fromJSON.
+- Population growth events live in the pool (text/pool.txt, lowest priority, fires once
+  on an idle day): workinprogress/runaway is the first - a young person fleeing a
+  tyrannical grandfather, whose confrontation resolves through existing blocks only
+  (gated choices, (weapons n?), [person ... health -n] injury, [var ...] costs,
+  [bool tyrantenemy true] for the losing outcomes, consumed by future events).
 
 ### Utility Classes
 - **DebugFormatter.ts**: Formats DataModel state for display.
