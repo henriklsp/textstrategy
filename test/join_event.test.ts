@@ -11,6 +11,9 @@ import { IGameUI } from '../src/classes/UI.ts';
 // The generated-character join event (population growth, first slice):
 // *E: new role lines create a fresh Person instead of scoring the cast,
 // and the [join E] effect adds that person to the group (cast + population).
+// The tyrantenemy bool is set by every outcome that leaves the old man alive
+// and dissatisfied (Henrik's 2026-12-13 ruling): all outcomes except the
+// unstopped murder (he is dead) and the reject (he leaves satisfied).
 // Engine behavior only, no prose assertions.
 
 describe('Generated-character roles (*E: new)', () => {
@@ -93,10 +96,13 @@ describe('The [join E] effect', () => {
         expect(gameLoop.getParser().getIssues().length).toBe(0);
 
         const castBefore = dataModel.getCast().length;
+        // The camp's harmony character is displeased at not helping
+        const harmonyBefore = dataModel.getCast()
+            .find(p => p.hasPositiveTrait('harmony'))!.getAttitude();
         gameLoop.addEvent(event, 1);
         gameLoop.next();
 
-        // Refuse the runaway: nothing changes
+        // Refuse the runaway: nothing changes except the harmony voice's mood
         const send = gameLoop.getCurrentDialog()!.getCurrentChoices()
             .find(c => c.getText().startsWith('Send'))!;
         expect(send).toBeDefined();
@@ -106,6 +112,9 @@ describe('The [join E] effect', () => {
         expect(dataModel.getCast().length).toBe(castBefore);
         expect(dataModel.get('population')).toBe(5);
         expect(dataModel.isSet('tyrantenemy')).toBe(false);
+        const harmonyAfter = dataModel.getCast()
+            .find(p => p.hasPositiveTrait('harmony'))!.getAttitude();
+        expect(harmonyAfter).toBe(harmonyBefore - 3);
     });
 
     test('the accepted runaway joins: cast +1, population +1, and both survive save/load', async () => {
@@ -130,10 +139,11 @@ describe('The [join E] effect', () => {
         pick('Threaten');
         pick('blade finish'); // weapons 1 path
 
-        // The intimidation-success section joins the runaway
+        // The intimidation-success section joins the runaway; the old man
+        // leaves humiliated and grudging, so the grudge bool is set
         expect(dataModel.getCast().length).toBe(castBefore + 1);
         expect(dataModel.get('population')).toBe(6);
-        expect(dataModel.isSet('tyrantenemy')).toBe(false); // success makes no enemy
+        expect(dataModel.isSet('tyrantenemy')).toBe(true);
         expect(gameLoop.getCurrentDialog()!.getCurrentChoices()).toEqual([]);
 
         // The newcomer persists through serialization
@@ -235,7 +245,8 @@ describe('Runaway event outcomes', () => {
         expect(dataModel.get('food')).toBe(4);
         expect(dataModel.getCast().length).toBe(6);
         expect(dataModel.get('population')).toBe(6);
-        expect(dataModel.isSet('tyrantenemy')).toBe(false);
+        // He leaves paid but angry and spiteful (Henrik's ruling): grudge set
+        expect(dataModel.isSet('tyrantenemy')).toBe(true);
         expect(gameLoop.getCurrentDialog()!.getCurrentChoices()).toEqual([]);
     });
 

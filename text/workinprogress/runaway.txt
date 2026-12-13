@@ -10,7 +10,13 @@
 // never picked from the cast; F = a harmony voice of the camp; G = a hard
 // corner of the camp (positive divinity, negative harmony), whose armed
 // vengeance in the failed-bribery path is the murder beat the player may stop.
-// Real story prose.
+// Prose status (Henrik 2026-12-13): PLACEHOLDER - the working prose is
+// functional but light on drama, dialogue and character development, and is
+// to be treated as placeholder text awaiting a real prose pass per the
+// authoring guide. The bool tyrantenemy is set by every outcome that leaves
+// the old man alive and dissatisfied (Henrik's ruling; the unstopped murder
+// leaves him dead, the reject leaves him satisfied), and the camp's harmony
+// character is displeased when the runaway is turned away.
 
 §1
 *E: new
@@ -26,11 +32,13 @@ What do you do?
 
 §2
 *E: new
+*F: harmony
 <E> stands very still while you say it, and then nods, once.
 "Then I will go," <E he> says, and the voice is level. "I thank you for hearing me out. I would have worked."
 There is nothing for it after that. <E> walks down the beach to the old man, who takes <E him> by the arm without a word and without hurry, and the two of them go the way they came, growing smaller along the tide line until the heat takes them.
 The camp stirs back to its work. You keep your eyes on yours.
 Nobody brings it up again that day, and the day is long enough that by evening you have almost managed to forget the one line of it that will stay: <E he> would have worked.
+[person F attitude -3]
 
 §3
 *F: harmony
@@ -81,6 +89,7 @@ He looks at the blade for a long time. When his eyes come back to your face, the
 "Keep the runaway, then," he says at last. "But know what you are keeping. That one cost my fires three years of patience, and patience is a thing I do not refill."
 He goes the way he came, without hurry, and he does not look back at <E> at all.
 <E> watches him out of sight, and this time <E his> breathing is the only loud thing about <E him>.
+[bool tyrantenemy true]
 [join E]
 By evening there is a new name to learn, and a new pair of hands at the water line.
 
@@ -102,6 +111,7 @@ He weighs the coin in his hand a while, and then his head makes a small slow nod
 He goes up the beach without looking back, richer than he came, and the sand keeps his footprints all the way to the dunes.
 [var silver -1]
 [var food -1]
+[bool tyrantenemy true]
 [join E]
 Around you the camp lets out its breath, and by evening there is a new name to learn.
 
