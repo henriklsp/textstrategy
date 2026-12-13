@@ -10,6 +10,7 @@ Dialog Parsing Quick Reference Cheat Sheet
 *A: Trait, Trait2 : Select person with both traits for dialog role A (max two)
 *A: scavenge : Select person best suited for task (scavenge, build, hunting, fishing, farming, woodcutting, mining, craft, storage)
 *A:  (no traits - pick anyone)
+*E: new Trait : generate new character, optionally with traits
 
 (cond?) : Event prerequisite. Before the first section.
  (weapons 1?) : The event only happens if player has at least 1 weapons.
@@ -54,13 +55,7 @@ Dialog Parsing Quick Reference Cheat Sheet
  <person>: temporary variable previously set with [set person=choice]
  <currentconstruction>: name of the building currently under construction (empty if none)
  <working fish>: who is doing a task, e.g. "Ada and Bea are fishing." (empty if nobody).
-                  Task name fuzzy-matched like fish->fishing. Person phrases from TaskPhrases.ts.
-                  The person in the current role (last <A> etc.) becomes first person: "I am fishing."
- <taskreport>: one clause per task that has workers, speaker's clause last with "And ":
-                  "Bea and Cal are scavenging. Dan is building the hall. And I am fishing."
-                  Unassigned people are resting by default (DataModel), so a fresh game reads
-                  "Ada, Bea and Cal are resting." Large groups aggregate:
-                  "Ada and 12 others are farming." (WorkerReport.ts)
+ <taskreport>: report of who is working on which tasks. 
 
 [] Effect to execute when entering section
  [bool x true] : bool effect; set variable x to true
@@ -77,3 +72,4 @@ Dialog Parsing Quick Reference Cheat Sheet
 [person A health -40] : adjust health of person A
 [person B attitude +5] : adjust attitude of person B
 [person <person> health +5] : adjust a person captured with [set person=choice]
+[join E] : person E joins. Must be a new generated character. 
