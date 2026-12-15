@@ -234,6 +234,10 @@ export class Dialog implements EffectContext, TextSubstitutionContext, Prerequis
     // For the remaining roles: find the assignment of Persons with the highest
     // total score. Assigns as many roles as possible; unassigned roles remain
     // undefined.
+    // Caveat: a role letter that was generated (*E: new) in one section must not
+    // reappear as a normal (non-generated) role in a later section of the same
+    // dialog: normal scoring would then reassign it and overwrite roleToPerson,
+    // losing the generated newcomer.
     private resolvePersonSelections(): void {
         if (!this.currentSection) return;
 

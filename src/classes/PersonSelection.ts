@@ -192,6 +192,9 @@ export class PersonSelection {
         // Generated-character role (e.g. "E: new", "E: new life", "E: new -life, harmony"):
         // a new character is created for this role instead of picking from the cast.
         // Checked before the task-name test so "new" is never read as a task type.
+        // Note: the "new," prefix (comma directly after "new") is matched here but then
+        // rejected below via the empty-trait-name path, so such input is treated as a
+        // malformed trait list (returns null) rather than a generated role.
         if (contentText === 'new' || contentText.startsWith('new ') || contentText.startsWith('new,')) {
             const rest = contentText.replace(/^new\b\s?/, '').trim();
             const traitStrings = rest === '' ? [] : rest.split(',').map(s => s.trim());

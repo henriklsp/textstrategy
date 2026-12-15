@@ -7,7 +7,7 @@ import type { BuildingDefinition } from './BuildingDefinitions.ts';
 
 // Global state container. Key-value store using separate maps for numbers and booleans.
 // A name is either a number or a boolean flag, never both.
-// Known variables (resources and currentDay) default to 0 if not explicitly set.
+// Known variables (resources, currentDay and mandaysspent) default to 0 if not explicitly set.
 
 // Resource variables can never go below 0
 export const RESOURCES = ['food', 'gold', 'silver', 'weapons', 'population', 'iron', 'copper', 'wood'] as const;

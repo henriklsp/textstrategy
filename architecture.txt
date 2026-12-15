@@ -92,8 +92,8 @@ src/browser.ts (browser) or src/index.ts (Node)
   Starting section defaults to first section if not specified.
 - **Dialog.ts**: Runs one Event. Manages:
   - Navigation through Section graph via player choices
-  - Role assignment using RoleAssigner.findBestAssignment() (best total score; throws if more
-    roles than available characters)
+  - Role assignment using RoleAssigner.findBestAssignment() (best total score; assigns
+    as many roles as possible, unassigned roles remain undefined)
   - Effect application on section entry via Effect.takeEffect()
   - Text substitution via TextSubstitution
   - Choice variable capture ([set person=choice] -> stores choice text for use in effects/text)
@@ -227,7 +227,7 @@ Context (EffectContext) provides role resolution, choice variable access, and ev
 ### Data Model
 - **DataModel.ts**: Global state container. Uses separate Maps/Sets for numbers and booleans.
   A name is exclusively either a number or a boolean flag.
-  - Known variables (RESOURCES, currentDay) default to 0 if not set
+  - Known variables (RESOURCES, currentDay, mandaysspent) default to 0 if not set
   - Resource variables are clamped to non-negative values
   - Tracks: numericData, booleanData, castOfCharacters, taskAssignments,
     buildingsUnderConstruction, completedBuildings, formerBuilders,
@@ -281,7 +281,7 @@ Context (EffectContext) provides role resolution, choice variable access, and ev
   on the four deific aspects: divinity, magic, life, harmony.
 - **RoleAssigner.ts**: Finds optimal assignment of Persons to roles.
   Uses brute-force search (factorial complexity: O(cast!/(cast-roles)!)).
-  Throws if more roles than available characters.
+  Assigns as many roles as possible; unassigned roles remain undefined.
   Preserves existing role assignments unless role reappears in section.
 - **NamePool.ts**: Generates named characters for generated roles (*E: new). Curated
   Norse-style male and female name lists; all randomness goes through Math.random
@@ -340,7 +340,7 @@ Context (EffectContext) provides role resolution, choice variable access, and ev
 
 ## CORE LOOP WIRING
 The core loop is wired through the event files:
-- text/intro.txt ends with [event firstday 0] -> the first day ashore plays on day 1
+- text/intro.txt ends with [event firstday 1] -> the first day ashore plays the next morning
 - text/firstday.txt: sunrise and inventory of the five friends; main decision: search
   the beach (+1 wood), ask the other families (they sell 2 wood for 1 silver, nothing for
   free), decide tomorrow (they explore the grove; berries = +2 food +1 wood, deadfall branches = +2 wood +1 food, bounty reduced by the food scavenged, nobody assigned to any work), or make do. §10 can also give the day to rest (§73: A cuts wood and C forages anyway at an attitude cost of -3 each, B and D rest, supper closes the first day). Then the work focus: short term
@@ -479,7 +479,7 @@ generic, so future triggers can reuse it without redesign:
   the string matching remains intentionally simple.
 
 ### Testing & Development
-- **Test suite exists and is comprehensive**: test/*.test.ts (Jest, ~400 tests) covers the
+- **Test suite exists and is comprehensive**: test/*.test.ts (Jest, ~430 tests) covers the
   engine end-to-end, including a seeded full-game e2e run; story tests assert engine
   behavior only, never prose. The suite must be green before every push.
 - **Debug mode always on**: DEBUG_MODE is hardcoded to true. No production mode with
