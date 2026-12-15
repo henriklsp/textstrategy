@@ -1,5 +1,5 @@
 === Textstrategy end-to-end story log ===
-Seed: 2 | Target day: 20 | Started: 2026-12-13T02:16:30.477Z
+Seed: 2 | Target day: 20 | Started: 2026-12-15T14:19:33.106Z
 
 
 The sun is low in the west, and the sea beneath it turns from bronze to iron. The wind is warm and salt, with no rain in it yet. The light is going, but slowly; the evening will be long. This is the last boat. She is old and salt-blanched, and she carries more than she was built to carry: refugees and everything they own, bundles and children and cooking pots lashed down between the benches. The storm took the sail days ago, and the sea kept it. Since then everyone rows in turns, and the oars keep their slow rhythm on the water, hour upon hour, patient beyond the patience of any crew. Everyone is tired. The fresh water is nearly gone; there is only what the rains give, and the rains have been few. The food from home is long gone too: the bread went first, weeks ago, then everything else that could keep, and for a long time now everyone has lived on what the fishing lines bring up, raw fish and rain water, the catch of one day against the hunger of the next. There is no land in sight, in any direction. There is no way back. Among the rowers are your three friends: proud and determined Arik, glum and cynical Bearn, and clever Eya. Near you, your fourth friend Agnar sleeps under a tarp, worn hollow by the voyage. You decide not to wake him. Let the sleeping sleep. Your own turn at the oars is over, and Arik's turn has ended too. He is exhausted, but too proud to show it, and keeps rowing, reluctant to hand over the oar. Behind you, the next rowers settle into their seats, and the strokes go on.
@@ -79,42 +79,57 @@ You saw no one, but the land did not feel empty. Before you part, Bearn asks wha
 Bearn will spend tomorrow cutting wood, and you both agree to tell the others what you saw, and what to watch for. The new land watches you back, and you do not yet know what watches. TODO: camp reactions to what you found, bounty changes, follow-up event with the inhabitants.
 > End
 
-The afternoon is half gone when a stranger comes up the beach at a run. Halvard is young, salt-slick and winded, and stops at the edge of your camp working for breath, eyes going from face to face. "Let me stay," he says. "I am not asking for a share. I will work. Only let me stay." Before anyone can answer, a second figure rounds the dunes: an old man, walking hard, and the young one flinches at the sight of him. "There you are," the old man calls, not winded at all. "You belong to my fires. Come home on your own feet, or I will carry what is left of you home." The camp has gone quiet around you, and nobody else says a word, which says whose choice this is. What do you do?
-> Stand between them
+The afternoon is half gone when a stranger comes up the beach at a run. The run comes along the firm sand below the dunes, kicking up wet sand, and the whole way behind is empty. Halvard is young, salt-slick and winded, and stops at the edge of your camp working for breath, eyes going from face to face. "Let me stay," he says. "I am not asking for a share. I will work. Only let me stay." Before anyone can answer, a second figure rounds the dunes: an old man, walking hard, not running, and the young one flinches at the sight of him before he has even steadied his breathing. "There you are," the old man calls, not winded at all. "You belong to my fires. Come home on your own feet, or I will carry what is left of you home." Halvard does not turn around, and his eyes stay on you, and on nobody else, and nobody else says a word, which says whose choice this is. It is yours. What do you do?
+> Send Halvard back with him
 
-The old man stops at the edge of your camp and does not come in, and the way he stands says he has stood over other men's fires and made himself at home. Bearn is out ahead of the rest of you, hands open and low. "Old one," Bearn says, "there is a price in every runaway. Name yours, and let us hear it." "There is no price," the old man says. "What ran from me is mine. The child, the work, the debt, all of it mine. I will have it back whole, or in pieces, as it pleases me." At that, Halvard says nothing at all, and his hands have closed without him seeming to notice. Around you the others wait on your word.
-> Threaten him
-
-You let the silence sit, and then you speak, and your voice is the one that has given orders on this beach since the wreck. "You have come a long way for one pair of legs," you say. "Turn around. No one standing here is yours." His eyes go along the camp, face by face, hand by hand, and what they find they keep to himself. "Now," you say. "It is not a question." He heard you. What he does next will depend on what your camp can put behind the words.
-> Let the blade finish the sentence
-
-Steel comes out of a belt somewhere behind you and lies flat in the sand where the old man can see it, and no one picks it up, and no one has to. He looks at the blade for a long time. When his eyes come back to your face, they have gone flat and still. "Keep the runaway, then," he says at last. "But know what you are keeping. That one cost my fires three years of patience, and patience is a thing I do not refill." He goes the way he came, without hurry, and he does not look back at Halvard at all. Halvard watches him out of sight, and this time his breathing is the only loud thing about him. By evening there is a new name to learn, and a new pair of hands at the water line.
+Halvard stands very still while you say it, and then nods, once. "Then I will go," he says, and the voice is level. "I thank you for hearing me out. I would have worked." "You could keep him," Bearn says, quietly, not arguing, only saying it so that it is said, and the sand does not answer, and neither do you. There is nothing for it after that. Halvard walks down the beach to the old man, who takes him by the arm without a word and without hurry, and the two of them go the way they came, growing smaller along the tide line until the heat takes them. The camp stirs back to its work. Bearn does not, not right away; Bearn stands looking down the empty beach until there is nothing left to see, and then finds work that needs both hands and no talking. By evening the day has folded itself around the small hole the visitor left in it. Nobody brings it up again. But the line stays with you, the whole of it, the only payment Halvard had to offer: I would have worked.
 
 
-Arik Eya Agnar Bearn gather for council meeting. Bearn reports. He says "We have 2 baskets of food and 13 stacks of wood." Arik gives his report on military status. TODO... Eya explains no ongoing construction. Agnar reports recent events. TODO... Bearn explains who is doing what. He says "Agnar is scavenging. Eya, Elrid and Halvard are resting. And Arik and I are cutting wood." Which task should we assign people to do?
+Arik Eya Agnar Bearn gather for council meeting. Bearn reports. He says "We have 2 baskets of food and 13 stacks of wood." Arik gives his report on military status. TODO... Eya explains no ongoing construction. Agnar reports recent events. TODO... Bearn explains who is doing what. He says "Agnar is scavenging. Eya and Elrid are resting. And Arik and I are cutting wood." Which task should we assign people to do?
+> Woodcutting
+
+Woodcutting provides wood. Who should we assign to cut wood? Arik wants to be in charge of woodcutting, because the best axe is his.
+> Eya
+
+Eya will spend the day cutting wood. The council turns to other matters.
+> Back to business
+
+Arik Eya Agnar Bearn gather for council meeting. Bearn reports. He says "We have 2 baskets of food and 13 stacks of wood." Arik gives his report on military status. TODO... Eya explains no ongoing construction. Agnar reports recent events. TODO... Bearn explains who is doing what. He says "Agnar is scavenging. Elrid is resting. And Arik, Eya and I are cutting wood." Which task should we assign people to do?
+> Woodcutting
+
+Woodcutting provides wood. Who should we assign to cut wood? Arik wants to be in charge of woodcutting, because the best axe is his.
+> Elrid
+
+Elrid will spend the day cutting wood. The council turns to other matters.
+> Back to business
+
+Arik Eya Agnar Bearn gather for council meeting. Bearn reports. He says "We have 2 baskets of food and 13 stacks of wood." Arik gives his report on military status. TODO... Eya explains no ongoing construction. Agnar reports recent events. TODO... Bearn explains who is doing what. He says "Agnar is scavenging. And Arik, Eya, Elrid and I are cutting wood." Which task should we assign people to do?
+> Nothing. All is good.
+
+That is all for now. The council will meet again in ten days.
+> Council adjourned.
+
+Arik Eya Agnar Bearn gather for council meeting. Bearn reports. He says "We have 2 baskets of food and 54 stacks of wood." Arik gives his report on military status. TODO... Eya explains no ongoing construction. Agnar reports recent events. TODO... Bearn explains who is doing what. He says "Agnar is scavenging. And Arik, Eya, Elrid and I are cutting wood." Which task should we assign people to do?
+> Woodcutting
+
+Woodcutting provides wood. Who should we assign to cut wood? Arik wants to be in charge of woodcutting, because the best axe is his.
+> Agnar
+
+Agnar will spend the day cutting wood. The council turns to other matters.
+> Back to business
+
+Arik Eya Agnar Bearn gather for council meeting. Bearn reports. He says "We have 2 baskets of food and 54 stacks of wood." Arik gives his report on military status. TODO... Eya explains no ongoing construction. Agnar reports recent events. TODO... Bearn explains who is doing what. He says "Arik, Eya, Elrid, Agnar and I are cutting wood." Which task should we assign people to do?
 > Nothing. All is good.
 
 That is all for now. The council will meet again in ten days.
 > Council adjourned.
 
 The afternoon meal is a small one, and then there is none. The baskets stand empty, turned out and shaken, and the sand at the bottom of the last one is the closest thing to food the camp owns. You look at the empty baskets and then at the people, and they look back, and nobody says the word hungry, because nobody needs to. The sea is there and the green is there and neither of them hands anything over for free. Tomorrow something must be gathered, caught, found or traded, or tomorrow's meal will be smaller than today's. What now?
-> Call the others together
+> Leave it for now
 
-You call them together around the empty baskets, and there is no waiting for anyone to ask why. The talk starts at once: who walks where tomorrow, who takes what work, what is worth trying first. Before long the talk has made itself a council, the way talks do, and you sit down to it properly.
+You say nothing, and the camp goes quiet around the empty baskets. Anyone can see what tomorrow is for; the hunger will do the organizing, the way it always does. The evening comes on, and the people move through it slowly, saving their strength, and the sea keeps its distance.
 
-
-Arik Eya Agnar Bearn gather for council meeting. Bearn reports. He says "We have 0 baskets of food and 28 stacks of wood." Arik gives his report on military status. TODO... Eya explains no ongoing construction. Agnar reports recent events. TODO... Bearn explains who is doing what. He says "Agnar is scavenging. Eya, Elrid and Halvard are resting. And Arik and I are cutting wood." Which task should we assign people to do?
-> Nothing. All is good.
-
-That is all for now. The council will meet again in ten days.
-> Council adjourned.
-
-Arik Eya Agnar Bearn gather for council meeting. Bearn reports. He says "We have 0 baskets of food and 30 stacks of wood." Arik gives his report on military status. TODO... Eya explains no ongoing construction. Agnar reports recent events. TODO... Bearn explains who is doing what. He says "Agnar is scavenging. Eya, Elrid and Halvard are resting. And Arik and I are cutting wood." Which task should we assign people to do?
-> Nothing. All is good.
-
-That is all for now. The council will meet again in ten days.
-> Council adjourned.
 
 === End of run ===
 Reason: reached target day 20
-Days played: 24
+Days played: 26
