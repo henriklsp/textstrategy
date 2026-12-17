@@ -1,5 +1,5 @@
 === Textstrategy end-to-end story log ===
-Seed: 2 | Target day: 20 | Started: 2026-12-15T14:19:33.106Z
+Seed: 2 | Target day: 20 | Started: 2026-12-17T02:28:00.314Z
 
 
 The sun is low in the west, and the sea beneath it turns from bronze to iron. The wind is warm and salt, with no rain in it yet. The light is going, but slowly; the evening will be long. This is the last boat. She is old and salt-blanched, and she carries more than she was built to carry: refugees and everything they own, bundles and children and cooking pots lashed down between the benches. The storm took the sail days ago, and the sea kept it. Since then everyone rows in turns, and the oars keep their slow rhythm on the water, hour upon hour, patient beyond the patience of any crew. Everyone is tired. The fresh water is nearly gone; there is only what the rains give, and the rains have been few. The food from home is long gone too: the bread went first, weeks ago, then everything else that could keep, and for a long time now everyone has lived on what the fishing lines bring up, raw fish and rain water, the catch of one day against the hunger of the next. There is no land in sight, in any direction. There is no way back. Among the rowers are your three friends: proud and determined Arik, glum and cynical Bearn, and clever Eya. Near you, your fourth friend Agnar sleeps under a tarp, worn hollow by the voyage. You decide not to wake him. Let the sleeping sleep. Your own turn at the oars is over, and Arik's turn has ended too. He is exhausted, but too proud to show it, and keeps rowing, reluctant to hand over the oar. Behind you, the next rowers settle into their seats, and the strokes go on.
@@ -85,7 +85,7 @@ The afternoon is half gone when a stranger comes up the beach at a run. The run 
 Halvard stands very still while you say it, and then nods, once. "Then I will go," he says, and the voice is level. "I thank you for hearing me out. I would have worked." "You could keep him," Bearn says, quietly, not arguing, only saying it so that it is said, and the sand does not answer, and neither do you. There is nothing for it after that. Halvard walks down the beach to the old man, who takes him by the arm without a word and without hurry, and the two of them go the way they came, growing smaller along the tide line until the heat takes them. The camp stirs back to its work. Bearn does not, not right away; Bearn stands looking down the empty beach until there is nothing left to see, and then finds work that needs both hands and no talking. By evening the day has folded itself around the small hole the visitor left in it. Nobody brings it up again. But the line stays with you, the whole of it, the only payment Halvard had to offer: I would have worked.
 
 
-Arik Eya Agnar Bearn gather for council meeting. Bearn reports. He says "We have 2 baskets of food and 13 stacks of wood." Arik gives his report on military status. TODO... Eya explains no ongoing construction. Agnar reports recent events. TODO... Bearn explains who is doing what. He says "Agnar is scavenging. Eya and Elrid are resting. And Arik and I are cutting wood." Which task should we assign people to do?
+Arik Eya Agnar Bearn gather for council meeting. Bearn reports. He says "We have 2 baskets of food and 13 stacks of wood." Arik gives his report on military status. TODO... Eya explains no ongoing construction. Agnar reports the days behind: Halvard came asking for shelter, and was sent away. Bearn explains who is doing what. He says "Agnar is scavenging. Eya and Elrid are resting. And Arik and I are cutting wood." Which task should we assign people to do?
 > Woodcutting
 
 Woodcutting provides wood. Who should we assign to cut wood? Arik wants to be in charge of woodcutting, because the best axe is his.
@@ -94,7 +94,7 @@ Woodcutting provides wood. Who should we assign to cut wood? Arik wants to be in
 Eya will spend the day cutting wood. The council turns to other matters.
 > Back to business
 
-Arik Eya Agnar Bearn gather for council meeting. Bearn reports. He says "We have 2 baskets of food and 13 stacks of wood." Arik gives his report on military status. TODO... Eya explains no ongoing construction. Agnar reports recent events. TODO... Bearn explains who is doing what. He says "Agnar is scavenging. Elrid is resting. And Arik, Eya and I are cutting wood." Which task should we assign people to do?
+Arik Eya Agnar Bearn gather for council meeting. Bearn reports. He says "We have 2 baskets of food and 13 stacks of wood." Arik gives his report on military status. TODO... Eya explains no ongoing construction. Agnar reports the days behind: Halvard came asking for shelter, and was sent away. Bearn explains who is doing what. He says "Agnar is scavenging. Elrid is resting. And Arik, Eya and I are cutting wood." Which task should we assign people to do?
 > Woodcutting
 
 Woodcutting provides wood. Who should we assign to cut wood? Arik wants to be in charge of woodcutting, because the best axe is his.
@@ -103,13 +103,13 @@ Woodcutting provides wood. Who should we assign to cut wood? Arik wants to be in
 Elrid will spend the day cutting wood. The council turns to other matters.
 > Back to business
 
-Arik Eya Agnar Bearn gather for council meeting. Bearn reports. He says "We have 2 baskets of food and 13 stacks of wood." Arik gives his report on military status. TODO... Eya explains no ongoing construction. Agnar reports recent events. TODO... Bearn explains who is doing what. He says "Agnar is scavenging. And Arik, Eya, Elrid and I are cutting wood." Which task should we assign people to do?
+Arik Eya Agnar Bearn gather for council meeting. Bearn reports. He says "We have 2 baskets of food and 13 stacks of wood." Arik gives his report on military status. TODO... Eya explains no ongoing construction. Agnar reports the days behind: Halvard came asking for shelter, and was sent away. Bearn explains who is doing what. He says "Agnar is scavenging. And Arik, Eya, Elrid and I are cutting wood." Which task should we assign people to do?
 > Nothing. All is good.
 
 That is all for now. The council will meet again in ten days.
 > Council adjourned.
 
-Arik Eya Agnar Bearn gather for council meeting. Bearn reports. He says "We have 2 baskets of food and 54 stacks of wood." Arik gives his report on military status. TODO... Eya explains no ongoing construction. Agnar reports recent events. TODO... Bearn explains who is doing what. He says "Agnar is scavenging. And Arik, Eya, Elrid and I are cutting wood." Which task should we assign people to do?
+Arik Eya Agnar Bearn gather for council meeting. Bearn reports. He says "We have 2 baskets of food and 54 stacks of wood." Arik gives his report on military status. TODO... Eya explains no ongoing construction. Agnar reports the days behind: little has happened. Bearn explains who is doing what. He says "Agnar is scavenging. And Arik, Eya, Elrid and I are cutting wood." Which task should we assign people to do?
 > Woodcutting
 
 Woodcutting provides wood. Who should we assign to cut wood? Arik wants to be in charge of woodcutting, because the best axe is his.
@@ -118,7 +118,7 @@ Woodcutting provides wood. Who should we assign to cut wood? Arik wants to be in
 Agnar will spend the day cutting wood. The council turns to other matters.
 > Back to business
 
-Arik Eya Agnar Bearn gather for council meeting. Bearn reports. He says "We have 2 baskets of food and 54 stacks of wood." Arik gives his report on military status. TODO... Eya explains no ongoing construction. Agnar reports recent events. TODO... Bearn explains who is doing what. He says "Arik, Eya, Elrid, Agnar and I are cutting wood." Which task should we assign people to do?
+Arik Eya Agnar Bearn gather for council meeting. Bearn reports. He says "We have 2 baskets of food and 54 stacks of wood." Arik gives his report on military status. TODO... Eya explains no ongoing construction. Agnar reports the days behind: little has happened. Bearn explains who is doing what. He says "Arik, Eya, Elrid, Agnar and I are cutting wood." Which task should we assign people to do?
 > Nothing. All is good.
 
 That is all for now. The council will meet again in ten days.

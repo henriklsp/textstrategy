@@ -9,6 +9,8 @@ import { AssignTaskEffect } from './AssignTaskEffect';
 import { PersonStatEffect, PERSON_STATS, isPersonStat } from './PersonStatEffect';
 import { StartConstructionEffect } from './StartConstructionEffect';
 import { JoinEffect } from './JoinEffect';
+import { LogEffect } from './LogEffect';
+import { ClearLogEffect } from './ClearLogEffect';
 import { DataModel, isTaskType, TASK_TYPES } from './DataModel';
 import { BuildingDefinitions } from './BuildingDefinitions';
 
@@ -88,6 +90,14 @@ export class EffectFactory {
                 // [join role] - add the role's person to the player's group
                 if (parts.length < 2) return fail('Expected [join role]');
                 return new JoinEffect(textField);
+            }
+            case 'log': {
+                // [log message] - log a one-line event summary for the council's
+                // recent-events report; [log clear] empties the log
+                const message = effectContent.split(/\s+/).slice(1).join(' ').trim();
+                if (message === '') return fail('Expected [log message] or [log clear]');
+                if (message === 'clear') return new ClearLogEffect();
+                return new LogEffect(message);
             }
             case 'build': {
                 if (parts.length < 2) return fail('Expected [build buildingtype] or [build <variable>]');

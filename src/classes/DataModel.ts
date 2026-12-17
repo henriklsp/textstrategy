@@ -132,6 +132,7 @@ export interface SerializedDataModel {
     buildingsUnderConstruction: BuildingConstruction[];
     completedBuildings: BuildingType[];
     formerBuilders: string[];
+    eventLog: string[];
 }
 
 export class DataModel {
@@ -144,6 +145,11 @@ export class DataModel {
     // Builders the forced-rest fallback moved to rest when a construction finished:
     // they auto-resume the build task when the next construction starts.
     private formerBuilders: string[];
+    // One-line summaries of recent story events, logged by the [log ...] text
+    // effect so the council's recent-events report can mention what happened
+    // since the last council. Consumed at council adjourn ([log clear]).
+    // Serialized so pending reports survive a save; capped at the last 10 entries.
+    private eventLog: string[];
     // Engine-triggered story events waiting to be scheduled: produced by the
     // daily update when the engine itself (not an event effect) makes something
     // happen, e.g. a construction completed. GameLoop consumes them right after
@@ -167,6 +173,7 @@ export class DataModel {
         this.buildingsUnderConstruction = [];
         this.completedBuildings = new Set<BuildingType>();
         this.formerBuilders = [];
+        this.eventLog = [];
         this.pendingTriggers = [];
         this.starvingEpisodeAnnounced = false;
         this.weakEpisodeAnnounced = false;
@@ -187,6 +194,26 @@ export class DataModel {
     public joinGroup(person: Person): void {
         this.addPerson(person);
         this.adjust('population', 1);
+    }
+
+    // Add a one-line event summary to the event log (reported at the next
+    // council). Only the last 10 entries are kept; older ones are dropped.
+    public addEventLogEntry(text: string): void {
+        this.eventLog.push(text);
+        if (this.eventLog.length > 10) {
+            this.eventLog = this.eventLog.slice(-10);
+        }
+    }
+
+    // All logged event summaries, oldest first (empty if nothing was logged)
+    public getEventLogEntries(): string[] {
+        return [...this.eventLog];
+    }
+
+    // Empty the event log: called when the council adjourns, so the next
+    // council's recent-events report covers only what happened since then.
+    public clearEventLog(): void {
+        this.eventLog = [];
     }
 
     // Get all Persons in the cast
@@ -826,7 +853,8 @@ export class DataModel {
             taskAssignments: this.taskAssignments.map(a => ({ ...a })),
             buildingsUnderConstruction: this.buildingsUnderConstruction.map(b => ({ ...b })),
             completedBuildings: Array.from(this.completedBuildings),
-            formerBuilders: [...this.formerBuilders]
+            formerBuilders: [...this.formerBuilders],
+            eventLog: [...this.eventLog]
         };
     }
 
@@ -853,6 +881,9 @@ export class DataModel {
         }
         for (const name of data.formerBuilders ?? []) {
             model.formerBuilders.push(name);
+        }
+        for (const entry of data.eventLog ?? []) {
+            model.eventLog.push(entry);
         }
         return model;
     }

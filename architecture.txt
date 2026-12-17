@@ -68,6 +68,11 @@ src/browser.ts (browser) or src/index.ts (Node)
     - `[task role|<variable> taskType|<variable>]` -> AssignTaskEffect (assign person to task)
     - `[person role|<variable> health|attitude value]` -> PersonStatEffect (adjust person's health or attitude)
     - `[join role]` -> JoinEffect (add the role's person to the player's group: cast +1, population +1)
+    - `[log message]` -> LogEffect (add a one-line event summary to DataModel's event
+      log, reported at the next council; role name tags like <E> are substituted
+      with the assigned person's name when the line is logged)
+    - `[log clear]` -> ClearLogEffect (empty the event log; the council does this
+      when it adjourns, so the next report covers only the events since then)
     - `[build buildingType|<variable>]` -> StartConstructionEffect (start building construction)
     - `[set variableName=choice]` -> SetChoiceEffect (capture next choice as variable)
     - `#2 text` -> Choice to Section 2
@@ -108,6 +113,12 @@ src/browser.ts (browser) or src/index.ts (Node)
   - Conditional logic: `<food 2?a;b>` -> a if food >= 2, else b
   - Random selection: `<?a;b;c>` -> randomly pick one option (once per section visit)
   - Truthy checks: `<x?a;b>` -> a if x is set/non-zero, else b
+  - Construction state: `<currentconstruction>` -> name of the building under
+    construction (empty if none); `<currentconstruction?a;b>` truthy if one is
+  - Recent events: `<recentevents>` -> the event log's entries joined with a
+    space (each authored as a full sentence); `<recentevents?a;b>` truthy if
+    the log is non-empty. Filled by the [log ...] effect, emptied at council
+    adjourn ([log clear]), capped at the last 10 entries
   - Choice variables: `<person>`, `<task>` -> captured choice values;
     `<task>` renders the task's prose phrase ("cutting wood") instead of
     the raw menu label, and unknown values unchanged
@@ -164,6 +175,16 @@ Context (EffectContext) provides role resolution, choice variable access, and ev
   (cast +1, population +1, kept together in one place so they cannot drift apart).
   Resolves the role via context.getPersonForRole(); an unresolved role is an error,
   never a silent no-op. Used when the player accepts a newcomer (see GENERATION below).
+- **LogEffect.ts**: Adds a one-line event summary to DataModel's event log
+  (addEventLogEntry, capped at the last 10 entries). Substitutes role name tags
+  (<E>) with the assigned person's name at log time, so a generated newcomer's
+  name survives into the next council after the role is gone; an unresolved role
+  is an error, any other tag shape is stored raw (visible in the report).
+- **ClearLogEffect.ts**: Empties the event log via DataModel.clearEventLog().
+  The council's adjourn section carries [log clear] next to its
+  [event workinprogress/council 10], so the recent-events report is consumed at
+  adjourn rather than at render (the council loops back to its agenda after each
+  task assignment, and the report must survive those re-renders).
 - **StartConstructionEffect.ts**: Starts building construction. Calls DataModel.startBuildingConstruction()
   which pays resource costs and adds to construction queue. Building must not already be
   completed or under construction, and resources must be available. Resolves building reference from:
@@ -232,6 +253,9 @@ Context (EffectContext) provides role resolution, choice variable access, and ev
   - Tracks: numericData, booleanData, castOfCharacters, taskAssignments,
     buildingsUnderConstruction, completedBuildings, formerBuilders,
     pendingTriggers (transient engine triggers, see ENGINE-TRIGGERED EVENTS)
+    and eventLog (one-line event summaries logged by [log ...], capped at the
+    last 10 entries, reported at council via <recentevents>, cleared by
+    [log clear] when the council adjourns)
   
   Key functionality:
   - Resource management: get(), set(), adjust(), clamp()
@@ -354,7 +378,9 @@ The core loop is wired through the event files:
   low-priority pool event: it fires once, on a day with no scheduled events due, and
   ends with [event workinprogress/council 3] -> first council
 - text/workinprogress/council.txt: reports, construction orders ([build <building>]) and task
-  assignment ([task <person> <task>]); every adjournment schedules
+  assignment ([task <person> <task>]); the agenda's recent-events report renders the
+  event log (<recentevents>, empty log reads "little has happened"), and every
+  adjournment clears it ([log clear]) and schedules
   [event workinprogress/council 10] -> the council recurs every 10 days
 - Between events, GameLoop advances day by day, running the economy
   (production, consumption, construction progress) for every day that passes
@@ -461,7 +487,8 @@ generic, so future triggers can reuse it without redesign:
 - **No map/terrain system**: Game design calls for tracking terrain, locations, and factions
   in prose form, but the current implementation has no map or location tracking.
 - **Council event is a first draft**: text/workinprogress/council.txt recurs every 10 days and
-  supports construction orders and task assignment, but military status, recent events and
+  supports construction orders and task assignment; the recent-events report is delivered
+  (the [log ...] event log rendered via <recentevents>), but military status and
   worker-count reports are still TODO, and construction orders use the single condition
   (canbuild <building>?), which mirrors the engine check exactly. A planned overhaul (once the
   building tech tree exists) will make the construction menu engine-generated from the available

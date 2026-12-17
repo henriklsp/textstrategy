@@ -25,7 +25,7 @@
 <D> reports. <D He> says "We have <food> baskets of food and <wood> stacks of wood."
 <A> gives <his> report on military status. TODO...
 <B> explains <currentconstruction?current construction of the <currentconstruction>;no ongoing construction>.
-<C> reports recent events. TODO...
+<recentevents?<C> reports the days behind: <recentevents>;<C> reports the days behind: little has happened.>
 <D> explains who is doing what. <D He> says "<taskreport>"
 Which task should we assign people to do?
 [set task=choice]
@@ -81,6 +81,7 @@ Who should we tell to rest and gather their strength?
 
 §6
 [event workinprogress/council 10]
+[log clear]
 That is all for now. The council will meet again in ten days.
 #99 Council adjourned.
 

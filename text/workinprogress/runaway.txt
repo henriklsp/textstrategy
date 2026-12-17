@@ -54,6 +54,7 @@ There is nothing for it after that. <E> walks down the beach to the old man, who
 The camp stirs back to its work. <F> does not, not right away; <F> stands looking down the empty beach until there is nothing left to see, and then finds work that needs both hands and no talking.
 By evening the day has folded itself around the small hole the visitor left in it. Nobody brings it up again. But the line stays with you, the whole of it, the only payment <E> had to offer: I would have worked.
 [person F attitude -3]
+[log <E> came asking for shelter, and was sent away.]
 
 §3
 *F: harmony
@@ -102,6 +103,7 @@ It is not done, and the whole camp heard him say it. <F> is sitting in the sand 
 [person F health -85]
 [bool tyrantenemy true]
 [join E]
+[log <E> came out of the dunes and stayed with the camp.]
 <E> stays, and by evening there is a new name to learn, and a hard one to say out loud.
 
 §7
@@ -115,6 +117,7 @@ He goes the way he came, without hurry, and he does not look back at <E> at all.
 "Three years," <E> says then, not to anyone, and not asking for anything. "I counted every one of them."
 [bool tyrantenemy true]
 [join E]
+[log <E> came out of the dunes and stayed with the camp.]
 By evening there is a new name to learn, and a new pair of hands at the water line.
 
 §8
@@ -127,6 +130,7 @@ He goes down the beach, and the look he leaves behind him is a promise.
 [person F health -85]
 [bool tyrantenemy true]
 [join E]
+[log <E> came out of the dunes and stayed with the camp.]
 <E> stays, and sets <E his> hands to what they can do for <F>.
 
 §9
@@ -141,6 +145,7 @@ He goes up the beach without looking back, richer than he came, and the sand kee
 [var food -1]
 [bool tyrantenemy true]
 [join E]
+[log <E> came out of the dunes and stayed with the camp.]
 Around you the camp lets out its breath, and by evening there is a new name to learn.
 
 §10
@@ -167,6 +172,7 @@ The old man scrambles back and away, and the fear in his face is new.
 He goes, fast now, an old man with a long beach to himself, and he does not slow until the dunes take him.
 [bool tyrantenemy true]
 [join E]
+[log <E> came out of the dunes and stayed with the camp.]
 <E> looks from the sand to you, and from you to <F>, and sets <E his> jaw, and stays.
 
 §13
@@ -178,6 +184,7 @@ Nobody answers <G>, and <G> goes down to the water alone to wash the blade, and 
 There is a hole to dig before evening now, and it is the wrong kind of work for a camp this size.
 [person G attitude -5]
 [join E]
+[log <E> came out of the dunes and stayed with the camp.]
 By nightfall there is a mound above the tide line, a new name to learn, and a quiet around the camp that nobody argues with.
 
 §14
@@ -189,4 +196,5 @@ At the top of the dunes he stops once, half a shadow against the sky, and calls 
 He means it. That much anyone can hear.
 [bool tyrantenemy true]
 [join E]
+[log <E> came out of the dunes and stayed with the camp.]
 By the time the light goes, there is a new name to learn, and the camp sleeps with one ear open.

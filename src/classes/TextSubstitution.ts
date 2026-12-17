@@ -27,6 +27,8 @@ export interface TextSubstitutionContext extends PrerequisiteContext {
 //   <he>                pronoun for current role (uses most recent role from <A>, <B>, etc.)
 //   <food>              current value of numeric variable food
 //   <currentconstruction> name of the building currently under construction (empty if none)
+//   <recentevents>      logged event summaries since the last council, joined
+//                       with a space ("..." - see DataModel's event log)
 //   <food?>             value of food (numeric), or true/false for a boolean flag
 //   <?a;b;c>            random pick of one option
 //   <x?a;b>             a if x is "truthy" (flag set, or number not 0), else b
@@ -227,6 +229,11 @@ export class TextSubstitution {
             return this.substitute((this.textValue('currentconstruction') ?? '') !== '' ? trueText : falseText, true);
         }
 
+        // <recentevents?a;b>: truthy if the event log has entries
+        if (condition === 'recentevents') {
+            return this.substitute(this.context.dataModel.getEventLogEntries().length > 0 ? trueText : falseText, true);
+        }
+
         // Check if condition references any unassigned roles (e.g., "A life", "B -magic")
         // Extract role names from the condition - single uppercase letters at the start
         const roleMatch = condition.match(/^([A-Z])\s/);
@@ -275,6 +282,10 @@ export class TextSubstitution {
             // Handle special text variables
             if (name === 'currentconstruction') {
                 return this.context.dataModel.getCurrentConstruction();
+            }
+            if (name === 'recentevents') {
+                // Each entry is authored as a full sentence; joined with a space
+                return this.context.dataModel.getEventLogEntries().join(' ');
             }
             return undefined;
         } catch (e) {

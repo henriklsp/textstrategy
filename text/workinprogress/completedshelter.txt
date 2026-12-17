@@ -10,6 +10,7 @@
 The afternoon is half gone when the last knot is tied, and the shelter stands finished at the edge of the dunes. Rough planks, home-twisted cord, a low roof of sail cloth and branches: crude, exactly as crude as it was meant to be, and whole. You walk around it once with your hand on the wood. The others drift over, tools still in hand, and nobody says anything for a while, because there it is: something on this coast that you have built rather than salvaged or buried.
 "So," one of them says at last, looking at the shelter and then out at the treeline. "Now what?"
 That is the question of the afternoon, and it is yours to answer.
+[log The camp finished building the shelter.]
 #2 Call the others together about the next build
 #3 Leave the deciding for later
 
