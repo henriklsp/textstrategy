@@ -1,0 +1,31 @@
+// text/workinprogress/runaway2.txt
+// Rewrite of runaway.txt (kept until this rewrite is complete, then replaced).
+// Phase 1: outline. Not yet registered in pool.txt; the old runaway.txt stays
+// active until this file is finished and swapped in.
+
+// When: an idle day, once - the lowest-priority pool event.
+// Why: the survivors from the boat are no longer a cohesive group, but scattered
+//   in individual groups and families. This event is the first chance for the
+//   player to expand their group at the expense of someone else's. A new
+//   character is introduced and potentially a new enemy. Also likely the first
+//   risk of serious injury.
+// What: a young woman arrives at a run, spent and winded, and begs to stay: she
+//   has fled her father and will not go back. She despises him. He was once a
+//   strong and brutal warrior who killed her mother's first husband in a duel,
+//   and the resentment of that has never died out of the family. He is also a
+//   violent bully who has lost everything. He follows her at a hard walk,
+//   furious, and at the edge of the camp demands his daughter back.
+// How: send her back and stay out of it; or stand between them and settle it -
+//   with a threat, with silver, or with force.
+// But: every way out has a price - paying feeds a grievance and empties the
+//   camp's stores, mercy invites a beating, sending her back costs the camp's
+//   soul, and the camp's hard corner may answer in blood if the player lets it.
+// Who: the runaway daughter (a generated newcomer with everything to lose), the
+//   old warrior (wants what he calls his, has never once given anything away),
+//   the camp's harmony voice against its hard, proud corner; the player's word
+//   is the only one the whole camp waits on.
+// Finally: the runaway joins or is sent back; the old man leaves satisfied,
+//   paid off, beaten and vengeful, or dead by the camp's own hand; the
+//   tyrantenemy bool is set by every outcome that leaves him alive and angry,
+//   and the camp's harmony character is displeased when the runaway is turned
+//   away.
