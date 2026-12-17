@@ -56,6 +56,9 @@ Dialog Parsing Quick Reference Cheat Sheet
  <currentconstruction>: name of the building currently under construction (empty if none)
  <working fish>: who is doing a task, e.g. "Ada and Bea are fishing." (empty if nobody).
  <taskreport>: report of who is working on which tasks. 
+<recentevents> — the logged event summaries since the last council.
+<recentevents?a;b> — true if anything was logged.
+
 
 [] Effect to execute when entering section
  [bool x true] : bool effect; set variable x to true
@@ -73,3 +76,5 @@ Dialog Parsing Quick Reference Cheat Sheet
 [person B attitude +5] : adjust attitude of person B
 [person <person> health +5] : adjust a person captured with [set person=choice]
 [join E] : person E joins. Must be a new generated character. 
+[log some sentence.] — logs a summary, reported next council meeting. Role name tags (e.g. <E>) are replaced when logged. 
+[log clear] empties the log.
