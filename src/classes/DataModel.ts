@@ -882,7 +882,10 @@ export class DataModel {
         for (const name of data.formerBuilders ?? []) {
             model.formerBuilders.push(name);
         }
-        for (const entry of data.eventLog ?? []) {
+        // Tolerant restore: an old save has no event log, and a foreign or
+        // hand-edited save may exceed the cap, so the same last-10 rule as
+        // addEventLogEntry applies here as well.
+        for (const entry of (data.eventLog ?? []).slice(-10)) {
             model.eventLog.push(entry);
         }
         return model;

@@ -82,6 +82,15 @@ describe('The event log in the DataModel', () => {
         delete (saved as Record<string, unknown>).eventLog;
         const legacy = DataModel.fromJSON(JSON.parse(JSON.stringify(saved)) as never);
         expect(legacy.getEventLogEntries()).toEqual([]);
+
+        // A foreign or hand-edited save may exceed the cap; the restore
+        // applies the same last-10 rule as addEventLogEntry
+        const oversized = dataModel.toJSON();
+        oversized.eventLog = [];
+        for (let i = 1; i <= 12; i++) oversized.eventLog.push('Old entry ' + i + '.');
+        const trimmed = DataModel.fromJSON(JSON.parse(JSON.stringify(oversized)) as never);
+        expect(trimmed.getEventLogEntries().length).toBe(10);
+        expect(trimmed.getEventLogEntries()[0]).toBe('Old entry 3.');
     });
 
     test('role name tags are substituted at log time; an unresolved role throws', () => {
