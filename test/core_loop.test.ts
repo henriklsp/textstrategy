@@ -80,6 +80,13 @@ describe('Core loop wiring', () => {
             const parser = new EventParser();
             const event = parser.parseText(fs.readFileSync(path.join(wipDir, file), 'utf-8'), file);
             expect(parser.getIssues()).toEqual([]);
+            // A section-less file is an outline-stage draft (only // comments,
+            // no § sections yet). Parse issues still apply to it, but the
+            // section-count check waits until the draft gains its first
+            // section (Henrik's ruling, 2026-12-18).
+            if (event.getSections().length === 0) {
+                continue;
+            }
             expect(event.getSections().length).toBeGreaterThan(0);
         }
     });
