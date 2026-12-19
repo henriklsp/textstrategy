@@ -69,7 +69,6 @@
 
 §31
 // Steel in the sand, no one picks it up, no one has to; he leaves in fury and threat; she stays.
-#40
 
 §32
 // Words alone: a feeble old man is still Tyrolf Battleflame; he strikes first.
