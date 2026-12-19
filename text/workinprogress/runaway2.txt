@@ -10,18 +10,21 @@
 //   character is introduced and potentially a new enemy. Also likely the first
 //   risk of serious injury.
 // What: a young woman arrives at a run, spent and winded, and begs to stay: she
-//   has fled her father and will not go back. She despises him. He was once a
-//   strong and brutal warrior who killed her mother's first husband in a duel,
-//   and the resentment of that has never died out of the family. He is also a
-//   violent bully who has lost everything. He follows her at a hard walk,
+//   has fled her father and will not go back. She despises him: Tyrolf, once nicknamed "Tyrolf Battleflame", once a
+//   feared and brutal warrior who killed her mother's first husband in a duel,
+//   and the resentment of that has never died out of the family. Now he is a
+//   feeble and angry old man with a stick, a violent bully who has lost everything. He
+//   follows her at a hard walk,
 //   furious, and at the edge of the camp demands his daughter back.
 // How: send her back and stay out of it; or stand between them and settle it -
 //   with a threat, with silver, or with force.
 // But: every way out has a price - paying feeds a grievance and empties the
 //   camp's stores, mercy invites a beating, sending her back costs the camp's
 //   soul, and the camp's hard corner may answer in blood if the player lets it.
-// Who: the runaway daughter (a generated newcomer with everything to lose), the
-//   old warrior (wants what he calls his, has never once given anything away),
+// Who: the runaway
+//   daughter (a generated newcomer with everything to lose), Tyrolf (wants
+//   what he calls his, has never once given anything away, and trades today on
+//   a name the camp may still remember),
 //   the camp's harmony voice against its hard, proud corner; the player's word
 //   is the only one the whole camp waits on.
 // Finally: the runaway joins or is sent back; the old man leaves satisfied,
