@@ -29,6 +29,71 @@
 //   is the only one the whole camp waits on.
 // Finally: the runaway joins or is sent back; the old man leaves satisfied,
 //   paid off, beaten and vengeful, or dead by the camp's own hand; the
-//   tyrantenemy bool is set by every outcome that leaves him alive and angry,
+//   tyrolfenemy bool is set by every outcome that leaves him alive and angry,
 //   and the camp's harmony character is displeased when the runaway is turned
 //   away.
+
+
+// Phase 2 - Structure.
+// Event prerequisites: none (pool event, gated by pool.txt registration).
+// Main path: §1 arrival (main decision) -> §20 confrontation -> the three ways
+//   of standing between them -> endings.
+// Main decision (§1): send her back with her father, or stand between them.
+//   The choice is the camp's first act as something more than survivors.
+// Consequences of the main decision:
+//   §10 - she is sent back; the camp's harmony voice is displeased; Tyrolf
+//         leaves satisfied (no tyrolfenemy).
+//   §20 - the confrontation at the edge of the camp; sub-decision: threat,
+//         payment, or force.
+// Alternative ending: §10 (the rejection) leads away from the main path to its
+//   own ending; every other path keeps the daughter.
+
+§1
+// The runaway daughter arrives at a run; Tyrolf follows furious with his stick; the choice is yours.
+#10 Send her back with him
+#20 Stand between them
+
+§10
+// She goes with her father without a scene; he leaves satisfied; the camp's harmony voice grieves quietly.
+
+§20
+// Tyrolf states his claim: the child, the work, the debt - all his; the camp waits on your word.
+#30 Threaten him
+#40 Offer him silver and food
+#50 Meet him with fists and feet
+
+§30
+// The threat is made; whether it lands depends on what the camp can put behind the words.
+#31 (weapons 1?) Let the blade finish the sentence
+#32 (not weapons 1?) Stand on nothing but your voice
+
+§31
+// Steel in the sand, no one picks it up, no one has to; he leaves in fury and threat; she stays.
+#40
+
+§32
+// Words alone: a feeble old man is still Tyrolf Battleflame; he strikes first.
+
+§40
+// He hears the offer out; a man his age did not walk this beach for nothing.
+
+§41
+// The silver and a basket counted into his palm; sold; he leaves paid and satisfied; she stays.
+
+§42
+// There is not enough to pay with; he spoils the offering and injures the camp's harmony voice; the camp's hard corner may reach for steel.
+#43 Stop <G>
+#44 Let <G> have him
+#45 Drive him off
+
+§43
+// The armed friend is stopped before the blow lands; he leaves in fear and fury; she stays.
+
+§44
+// The blow lands: Tyrolf dies by the camp's own hand; a hole to dig before evening; she stays.
+
+§45
+// The camp drives him off together by numbers and noise; he leaves cursing, promising return; she stays.
+
+§50
+// The brawl: quick and ugly; the old man is harder than his years; the harmony voice is badly hurt; he is driven off with a bloody mouth; she stays.
