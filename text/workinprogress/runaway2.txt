@@ -9,24 +9,24 @@
 //   player to expand their group at the expense of someone else's. A new
 //   character is introduced and potentially a new enemy. Also likely the first
 //   risk of serious injury.
-// What: a young woman arrives at a run, spent and winded, and begs to stay: she
-//   has fled her father and will not go back. She despises him: Tyrolf, once nicknamed "Tyrolf Battleflame", once a
-//   feared and brutal warrior who killed her mother's first husband in a duel,
-//   and the resentment of that has never died out of the family. Now he is a
-//   feeble and angry old man with a stick, a violent bully who has lost everything. He
-//   follows her at a hard walk,
-//   furious, and at the edge of the camp demands his daughter back.
-// How: send her back and stay out of it; or stand between them and settle it -
+// What: a young stranger arrives, spent and winded, and asks to stay: <E he>
+//   has walked out on <E his> father, not fleeing a death threat but plain fed
+//   up and determined not to go back. The father is Tyrolf, once nicknamed
+//   "Tyrolf Battleflame", a feared and brutal warrior who killed <E his>
+//   mother's first husband in a duel - the resentment of that has never died
+//   out of the family. Now he is a feeble and angry old man with a stick, a
+//   violent bully who has lost everything. He follows at a hard walk, furious,
+//   and at the edge of the camp demands <E his> child back.
+// How: send <E him> back and stay out of it; or stand between them and settle it -
 //   with a threat, with silver, or with force.
 // But: every way out has a price - paying feeds a grievance and empties the
-//   camp's stores, mercy invites a beating, sending her back costs the camp's
+//   camp's stores, mercy invites a beating, sending <E him> back costs the camp's
 //   soul, and the camp's hard corner may answer in blood if the player lets it.
-// Who: the runaway
-//   daughter (a generated newcomer with everything to lose), Tyrolf (wants
-//   what he calls his, has never once given anything away, and trades today on
-//   a name the camp may still remember),
-//   the camp's harmony voice against its hard, proud corner; the player's word
-//   is the only one the whole camp waits on.
+// Who: the runaway (a generated newcomer, random gender, with everything to
+//   gain), Tyrolf (wants what he calls his, has never once given anything
+//   away, and trades today on a name the camp may still remember), the camp's
+//   harmony voice against its hard, proud corner; the player's word is the
+//   only one the whole camp waits on.
 // Finally: the runaway joins or is sent back; the old man leaves satisfied,
 //   paid off, beaten and vengeful, or dead by the camp's own hand; the
 //   tyrolfenemy bool is set by every outcome that leaves him alive and angry,
@@ -35,61 +35,67 @@
 
 // Phase 2 - Structure.
 // Event prerequisites: none (pool event, gated by pool.txt registration).
-// Main path: §1 arrival (the harmony voice invites her in, the others agree)
-//   -> §10 she tells her story (a friend recognizes the name and predicts
+// Main path: §1 arrival (the harmony voice invites <E him> in, the others agree)
+//   -> §10 <E> tells the recent events (<H> recognizes the name and predicts
 //   trouble) -> §25 the search for Tyrolf's camp -> §20 the furious argument at
 //   the camp edge (main decision).
-// Main decision (§20): send her back with her father, or stand between them.
+// Main decision (§20): send <E him> back with <E his> father, or stand between them.
 //   The choice is the camp's first act as something more than survivors.
 // Consequences of the main decision:
-//   §30 - she is sent back; he leaves satisfied; the camp's harmony voice
+//   §30 - <E> is sent back; he leaves satisfied; the camp's harmony voice
 //         grieves quietly (no tyrolfenemy).
 //   §40 - Tyrolf states his claim; sub-decision: threat, payment, or force.
 // Alternative ending: §30 (the rejection) leads away from the main path to its
-//   own ending; every other path keeps the daughter.
+//   own ending; every other path keeps the runaway.
 
 // Phase 3 - Basic plot description. Roles before §1; basic story text as //
 // comments per section, to be replaced by prose in phase 5.
-// Roles: E = the runaway daughter, a generated newcomer (*E: new), never picked
-//   from the cast; F = the camp's harmony voice; G = the camp's hard corner
-//   (positive divinity, negative harmony), who knows the old warrior names and
-//   whose armed hand is the murder beat in §62-§64.
+// Roles: E = the runaway, a generated newcomer (*E: new, random gender), never
+//   picked from the cast; F = the camp's harmony voice; G = the camp's hard
+//   corner (positive divinity, negative harmony), whose armed hand is the
+//   murder beat in §62-§64; H = the camp's information voice (magic), who
+//   recognizes the Battleflame name, predicts trouble, and goes along to
+//   Tyrolf's camp.
 
 §1
 *E: new
 *F: harmony
 *G: divinity, -harmony
-// A young woman comes up the beach at a run, spent and winded, and stops at the edge of your camp. She asks to stay, says she is not asking for a share, she will work.
-// <F> tells her she can sit by the fire, and asks for water for her.
-// The others agree. She sits.
-#10 Hear her out
+*H: magic
+// A young stranger comes up the beach, spent and winded, and stops at the edge of your camp. <E He> asks to stay, says <E he> is not asking for a share, <E he> will work.
+// <E He> is fed up and determined: <E he> has walked out of <E his> father's camp this morning and will not go back.
+// <F> tells <E him> to sit by the fire, and calls for water for <E him>. The others agree. <E He> sits.
+#10 Hear <E him> out
 
 §10
-// She tells her story. Her mother's first husband was killed in a duel by the man who is her father, and the resentment of that has never died out of the family. Her father is a violent bully who has lost everything. She fled this morning and will not go back.
-// <G> recognizes the name when she says it: Tyrolf, once nicknamed Tyrolf Battleflame, a feared warrior. <G> says that name means trouble, and that he will come for her.
+// <E> answers questions, a few words at a time, not one long telling. This morning <E he> took <E his> own bundle and left <E his> father's camp: the bullying, the losing, being told and never asked, and today was one order too many.
+// Why your camp? It is the nearest one that would hear <E him> out.
+// Asked about the father, <E he> says only that the man's name is Tyrolf.
+// <H> recognizes the name: Tyrolf, once nicknamed Tyrolf Battleflame, a feared warrior. <H> predicts trouble: a man with that name does not lose what he calls his. He will come.
+// (Phase 4: a choice to ask about the family and the past - the duel backstory only there.)
 #25 "Let's have a word with Tyrolf"
 
 §25
-// You and <F> go looking for Tyrolf among the scattered camps of the survivors, asking around. Someone points you to his camp: a fire, a lean-to, signs of a hasty life.
-// He is not there. He has left, and taken his stick. Whoever you ask says he went looking for his daughter.
+// You and <H> go looking for Tyrolf among the scattered camps, asking around. The Battleflame name loosens tongues.
+// Someone points you to his camp: a fire, a lean-to, signs of a hasty life. He is not there. He has left, and taken his stick, and everyone says he went looking for <E his> child.
 #20 Head back to camp
 
 §20
-// Later in the afternoon you come back to your camp to a furious argument. Tyrolf stands at the edge of the camp with his stick, aggressive, demanding his daughter back, calling her his: the child, the work, the debt.
+// Later in the afternoon you come back to your camp to a furious argument. Tyrolf stands at the edge of the camp with his stick, aggressive, demanding <E his> child back, calling the runaway his: the child, the work, the debt.
 // <E> stands behind the others and does not answer him. <F> stands between them and tries to calm Tyrolf down. It is not working.
-#30 Send her back with him
+#30 Send <E him> back with him
 #40 Stand between them
 
 §30
-// You tell <E> she has to go. She stands still, then nods and thanks you for hearing her out; she would have worked.
-// <F> says quietly that you could have kept her. Nobody answers.
-// <E> walks to her father, who takes her by the arm without a word, and they go the way they came.
+// You tell <E> to go. <E He> stands still, then nods and thanks you for hearing <E him> out; <E he> would have worked.
+// <F> says quietly that you could have kept <E him>. Nobody answers.
+// <E> walks to <E his> father, who takes <E him> by the arm without a word, and they go the way they came.
 // <F> looks down the beach after them for a long time, and then finds work that needs both hands and no talking.
 [person F attitude -3]
 [log <E> came asking for shelter, and was sent away.]
 
 §40
-// You step between Tyrolf and <E>. Tyrolf states his claim: the child, the work, the debt, all his, and he will have her back whole or in pieces.
+// You step between Tyrolf and <E>. Tyrolf states his claim: the child, the work, the debt, all his, and he will have <E him> back whole or in pieces.
 // <E> says nothing. <F> says whatever is owed is not a person.
 // Tyrolf says no, that is why they stay poor.
 #50 Threaten him
