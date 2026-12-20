@@ -62,7 +62,7 @@
 // A young woman comes up the beach at a run, spent and winded, and stops at the edge of your camp. She asks to stay, says she is not asking for a share, she will work.
 // <F> tells her she can sit by the fire, and asks for water for her.
 // The others agree. She sits.
-#25 Hear her out
+#10 Hear her out
 
 §10
 // She tells her story. Her mother's first husband was killed in a duel by the man who is her father, and the resentment of that has never died out of the family. Her father is a violent bully who has lost everything. She fled this morning and will not go back.
