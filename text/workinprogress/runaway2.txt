@@ -62,21 +62,21 @@
 *F: harmony
 *G: divinity, -harmony
 *H: magic
-// A young stranger comes up the beach, spent and winded, and stops at the edge of your camp. <E He> asks to stay, says <E he> is not asking for a share, <E he> will work.
+// A young stranger comes up the beach, spent and winded, and stops at the edge of your camp. <F> invites them in. <E He> asks to stay, says <E he> is not asking for a share, <E he> will work.
 // <E He> is fed up and determined: <E he> has walked out of <E his> father's camp this morning and will not go back.
 // <F> tells <E him> to sit by the fire, and calls for water for <E him>. The others agree. <E He> sits.
 #10 Hear <E him> out
 
 §10
 // <E> answers questions, a few words at a time, not one long telling. This morning <E he> took <E his> own bundle and left <E his> father's camp: the bullying, the losing, being told and never asked, and today was one order too many.
-// Why your camp? It is the nearest one that would hear <E him> out.
+// Why your camp? You seem strong.
 // Asked about the father, <E he> says only that the man's name is Tyrolf.
 // <H> recognizes the name: Tyrolf, once nicknamed Tyrolf Battleflame, a feared warrior. <H> predicts trouble: a man with that name does not lose what he calls his. He will come.
 // (Phase 4: a choice to ask about the family and the past - the duel backstory only there.)
 #25 "Let's have a word with Tyrolf"
 
 §25
-// You and <H> go looking for Tyrolf among the scattered camps, asking around. The Battleflame name loosens tongues.
+// You and <H> go looking for Tyrolf among the scattered camps, asking around. It takes a while.  The Battleflame name loosens tongues.
 // Someone points you to his camp: a fire, a lean-to, signs of a hasty life. He is not there. He has left, and taken his stick, and everyone says he went looking for <E his> child.
 #20 Head back to camp
 
@@ -91,11 +91,11 @@
 // <F> says quietly that you could have kept <E him>. Nobody answers.
 // <E> walks to <E his> father, who takes <E him> by the arm without a word, and they go the way they came.
 // <F> looks down the beach after them for a long time, and then finds work that needs both hands and no talking.
-[person F attitude -3]
+[person F attitude -10]
 [log <E> came asking for shelter, and was sent away.]
 
 §40
-// You step between Tyrolf and <E>. Tyrolf states his claim: the child, the work, the debt, all his, and he will have <E him> back whole or in pieces.
+// You step between Tyrolf and <E>. Tyrolf angrily states his claim, like a man who is used to being feared: the child, the work, the debt, all his, and he will have <E him> back whole or in pieces.
 // <E> says nothing. <F> says whatever is owed is not a person.
 // Tyrolf says no, that is why they stay poor.
 #50 Threaten him
@@ -106,18 +106,22 @@
 // You tell Tyrolf to turn around, that no one standing here is his.
 // He looks along the camp, face by face, and says he has heard big words on every coast he ever walked, and he has never once heard a big word standing between him and his when it got dear.
 // What he does next depends on what your camp can put behind the words.
-#51 (weapons 1?) Let the blade finish the sentence
-#52 (not weapons 1?) Stand on nothing but your voice
+#51 (weapons 1?) Grab your weapon
+#52 (not weapons 1?) Raise your fists
 
 §51
-// Someone lays a blade flat in the sand where Tyrolf can see it, and no one picks it up, and no one has to.
-// He looks at the blade and counts the camp and lets it go. He tells <E> there is still a debt between them, and leaves without hurry.
+// You draw your weapon, ancestral axe if broughtweapons
+// friends raise sticks and clubs. 
+// You advance menacingly together. 
+// Tyrolf flees, swearing revenge
+// E stays
+// Friends discuss, mostly pleased with the outcome. 
 [bool tyrolfenemy true]
 [join E]
-[log <E> came out of the dunes and stayed with the camp.]
+[log <E> joined our camp. Tyrolf has sworn revenge against us.]
 
 §52
-// It is not enough. He hears the empty in it and moves faster than an old man should, and it is <F> he goes for.
+// Threats are not enough to deter him. He moves faster than an old man should, and it is <F> he goes for.
 #70
 
 §60
@@ -168,6 +172,7 @@
 // It comes to blows, and it is quick and ugly. He is old but built out of a hard life, and he fights low and close, and the first rush puts <F> down and keeps <F> down.
 // It costs the rest of you bruise and grip to see him off. He gets away up the beach with a bloody mouth and does not look back, and calls that this is not done.
 // <F> sits in the sand holding <F his> ribs.
+// E is grateful and stays with the group. 
 [person F health -85]
 [bool tyrolfenemy true]
 [join E]
