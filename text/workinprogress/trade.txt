@@ -12,8 +12,9 @@
 //   days of stores for a camp eating one basket a day).
 // Why: silver gains a use, and surplus food becomes something to trade.
 // What: Thyri, a woman from another camp whose stores have failed, wants
-//   three baskets of food and offers two silver coins or her copper goods
-//   for them; she also sells copper for silver.
+//   three baskets of food and offers three silver coins or her copper goods
+//   (a pot, nails, a small adze - three items, three coins' worth) for them;
+//   she also sells one of her copper items for one silver coin.
 // How: she and <E> (the camp's magic voice, the talker) haggle; the player
 //   sells for silver, trades for copper, buys her copper, or refuses.
 // But: three baskets is three days of margin, and a refusal sends a
@@ -37,24 +38,24 @@ At your shoulder <E> has appeared, quietly, before anybody marked the coming.
 #10 Ask what she can pay
 
 §10
-"Show me," you say, and she kneels, unhurried about it, and opens the cloth on the sand. Two silver coins, worn thin and bright. A pot of good copper, a fist of nails, a small adze with a straight haft. She lays each thing out where the sun can see it, and puts nothing on top of anything.
-"Three baskets," she says. "That is the number I came with. Two silver, or the copper, all of it. Or some of both, if you can make change."
-"Two silver is thin for three days of eating," <E> says, in the tone of someone opening a negotiation rather than closing one. "A starving camp pays what it has. A full one charges what it likes. Which are we, today?"
+"Show me," you say, and she kneels, unhurried about it, and opens the cloth on the sand. Three silver coins, worn thin and bright. A pot of good copper, a fist of nails, a small adze with a straight haft. She lays each thing out where the sun can see it, and puts nothing on top of anything.
+"Three baskets," she says. "That is the number I came with. Three silver, or the copper, all of it. Or some of both, if you can make change."
+"Three silver is the honest price for three days of eating," <E> says, in the tone of someone checking whether honest is the whole of it. "A starving camp pays what it has. A full one charges what it likes. Which are we, today?"
 She looks past you at the baskets and does not answer that. "The copper is good," she says instead. "A smith would not ask twice."
 <silver 1?<E> tips a head toward the bundle, low, meant for you alone: "There is always a use for that metal, if we want it.";You have no silver to offer back for the copper, and <E> says nothing about the metal at all.>
 The afternoon stands there with you, waiting on your word.
-#20 (food 3?) Sell three baskets of food for the two silver coins
+#20 (food 3?) Sell three baskets of food for the three silver coins
 #21 (food 3?) Trade three baskets of food for her copper goods
-#22 (silver 1?) Buy two bars of her copper with one silver coin
+#22 (silver 1?) Buy one of her copper items with one silver coin
 #23 Send her off with nothing
 
 §20
 "Silver," you say, and she nods once and stands, easier than she knelt.
-The coins pass from her hand to yours, and she watches you count them, two worn pieces, lighter than they look. Then you fill her arms: three baskets, and the baskets are heavier than the silver by any measure but one. She settles the load across her back with the practice of somebody who has carried worse, and pulls the cloth straps tight, and looks at you once more from under the bundle.
+The coins pass from her hand to yours, and she watches you count them, three worn pieces, lighter than they look. Then you fill her arms: three baskets, and the baskets are heavier than the silver by any measure but one. She settles the load across her back with the practice of somebody who has carried worse, and pulls the cloth straps tight, and looks at you once more from under the bundle.
 "They will eat tonight," she says. "I will not say thank you, because you did not give. But it was a fair price."
 Then she goes, up over the dunes, slow on the slope, into the south, and the camp stands easy again, and the silver sits in your hand, thin and bright and finally worth something here.
 [var food -3]
-[var silver 2]
+[var silver 3]
 [log Thyri came with silver and left with three baskets of food.]
 
 §21
@@ -70,13 +71,13 @@ The sand keeps her prints a while, and then the wind takes them, and the afterno
 §22
 "Show me the copper again," you say, and her hands still on the cloth.
 You hold up one silver coin where she can see it, and she looks at it, and at you, and takes her time about answering, and the whole beach takes its time with her.
-"Two of the bars," she says at last. "Not the pot. For a coin like that I can buy two days of meals down the coast, if I must."
-"Two bars," you agree, and <E> hands over the coin and takes the copper, two bars of it, gray-red and heavy, quiet metal that asks for nothing.
+"The adze," she says at last. "The pot stays. For a coin like that I can buy a day of meals down the coast, if I must."
+"The adze," you agree, and <E> hands over the coin and takes it, a good tool with a straight haft, quiet metal that asks for nothing.
 She tucks the coin away somewhere out of sight, and the bundle, lighter now, rides easier on her back. "You drive a friend's bargain," she says, and there is almost a smile in it. "I will remember this camp."
 Then she is gone, over the dunes and south, and the copper is here, and there is a day ahead when the camp will be glad of it.
 [var silver -1]
-[var copper 2]
-[log Thyri sold two bars of copper for one silver coin.]
+[var copper 1]
+[log Thyri sold one of her copper items for one silver coin.]
 
 §23
 "No," you say, and the word is small and final out here in all that light.

@@ -11,7 +11,7 @@ export class AmountPhrases {
         wood:       ['no wood',          'one stack of wood',      '%n stacks of wood'],
         silver:     ['no silver',       'one silver coin',        '%n silver coins'],
         gold:       ['no gold',         'one golden trinket',     '%n golden trinkets'],
-        copper:     ['no copper',       'one copper bar',         '%n copper bars'],
+        copper:     ['no copper',       'one copper item',        '%n copper items'],
         iron:       ['no iron',         'one iron bar',           '%n iron bars'],
         weapons:    ['no weapons',      'one weapon',             '%n weapons'],
         population: ['no people',      'one person',             '%n people'],

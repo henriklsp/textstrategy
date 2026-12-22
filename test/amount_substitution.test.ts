@@ -60,7 +60,7 @@ describe('amount substitution', () => {
         dataModel.set('gold', 2);
         expect(render('<gold amount>', dataModel)).toBe('2 golden trinkets');
         dataModel.set('copper', 3);
-        expect(render('<copper amount>', dataModel)).toBe('3 copper bars');
+        expect(render('<copper amount>', dataModel)).toBe('3 copper items');
         dataModel.set('iron', 4);
         expect(render('<iron amount>', dataModel)).toBe('4 iron bars');
         dataModel.set('weapons', 2);

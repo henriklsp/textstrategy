@@ -111,12 +111,12 @@ describe('Trade event 1: choice gating and outcomes', () => {
         pick(poor.gameLoop, 'Ask what she can pay');
         expect(hasChoice(poor.gameLoop, 'Sell three baskets')).toBe(true);
         expect(hasChoice(poor.gameLoop, 'Trade three baskets')).toBe(true);
-        expect(hasChoice(poor.gameLoop, 'Buy two bars')).toBe(false);
+        expect(hasChoice(poor.gameLoop, 'Buy one of her copper items')).toBe(false);
         poor.gameLoop.endCurrentDialog();
 
         const rich = await setup(6, 2);
         pick(rich.gameLoop, 'Ask what she can pay');
-        expect(hasChoice(rich.gameLoop, 'Buy two bars')).toBe(true);
+        expect(hasChoice(rich.gameLoop, 'Buy one of her copper items')).toBe(true);
         rich.gameLoop.endCurrentDialog();
     });
 
@@ -127,18 +127,18 @@ describe('Trade event 1: choice gating and outcomes', () => {
         pick(gameLoop, 'Ask what she can pay');
         expect(hasChoice(gameLoop, 'Sell three baskets')).toBe(false);
         expect(hasChoice(gameLoop, 'Trade three baskets')).toBe(false);
-        expect(hasChoice(gameLoop, 'Buy two bars')).toBe(true); // silver deal needs no food
+        expect(hasChoice(gameLoop, 'Buy one of her copper items')).toBe(true); // silver deal needs no food
         gameLoop.endCurrentDialog();
     });
 
-    test('selling food for silver: -3 food, +2 silver, mettrader set, one log entry', async () => {
+    test('selling food for silver: -3 food, +3 silver, mettrader set, one log entry', async () => {
         const { gameLoop, dataModel } = await setup(6, 0);
         pick(gameLoop, 'Ask what she can pay');
         pick(gameLoop, 'Sell three baskets');
         expect(gameLoop.getCurrentDialog()!.getCurrentChoices()).toEqual([]); // choiceless ending
         gameLoop.endCurrentDialog();
         expect(dataModel.get('food')).toBe(3);
-        expect(dataModel.get('silver')).toBe(2);
+        expect(dataModel.get('silver')).toBe(3);
         expect(dataModel.get('copper')).toBe(0);
         expect(dataModel.isSet('mettrader')).toBe(true);
         expect(dataModel.getEventLogEntries().length).toBe(1);
@@ -156,14 +156,14 @@ describe('Trade event 1: choice gating and outcomes', () => {
         expect(dataModel.getEventLogEntries().length).toBe(1);
     });
 
-    test('buying her copper with silver: -1 silver, +2 copper, food unchanged', async () => {
+    test('buying her copper with silver: -1 silver, +1 copper, food unchanged', async () => {
         const { gameLoop, dataModel } = await setup(6, 2);
         pick(gameLoop, 'Ask what she can pay');
-        pick(gameLoop, 'Buy two bars');
+        pick(gameLoop, 'Buy one of her copper items');
         gameLoop.endCurrentDialog();
         expect(dataModel.get('food')).toBe(6);
         expect(dataModel.get('silver')).toBe(1);
-        expect(dataModel.get('copper')).toBe(2);
+        expect(dataModel.get('copper')).toBe(1);
         expect(dataModel.isSet('mettrader')).toBe(true);
         expect(dataModel.getEventLogEntries().length).toBe(1);
     });
@@ -187,7 +187,7 @@ describe('Trade event 1: choice gating and outcomes', () => {
         pick(gameLoop, 'Sell three baskets');
         gameLoop.endCurrentDialog();
         expect(dataModel.get('food')).toBe(0);
-        expect(dataModel.get('silver')).toBe(2);
+        expect(dataModel.get('silver')).toBe(3);
     });
 
     test('the negotiation renders differently with and without silver, with no raw tags', async () => {

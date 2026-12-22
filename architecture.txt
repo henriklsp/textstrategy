@@ -338,18 +338,21 @@ Context (EffectContext) provides role resolution, choice variable access, and ev
   priority and fires once on an idle day, but only with excess food: a
   (food 5?) header prerequisite (five days of stores for a camp eating one
   basket a day) keeps a starving camp from selling its margin. A woman comes to
-  buy three baskets, paying 2 silver (var silver +2, food -3) or copper goods
-  (copper +3); the player can also spend 1 silver on two copper bars. Copper
-  has no sink yet by design: it is stock for future construction options.
+  buy three baskets, paying 3 silver (var silver +3, food -3) or three copper
+  items (copper +3); the player can also spend 1 silver on one of her copper
+  items. Copper has no sink yet by design: it is stock for future
+  construction options.
   Every outcome sets the mettrader bool on arrival, trade or refusal alike:
   the recurring trade events gate on the encounter, not on a completed trade.
-- Standard exchange rate (canon, simple by design): 1 silver coin = 2 units of a
-  basic resource (one basket of food, one copper bar, one unit of wood or iron,
-  etc.). Prose trades may deviate for story reasons - a desperate buyer pays a
-  premium: in trade.txt Thyri pays 2 silver for 3 baskets (1.5 food per silver,
-  a hunger premium over the standard 2), while her copper sits exactly at the
-  standard rate (1 silver = 2 copper). Future events should price near the
-  standard rate unless the story justifies the deviation.
+- Standard exchange rate (canon, per Henrik, simple by design): one silver
+  coin buys one basket of food, or one coin's worth of copper items. Gold and
+  weapons are worth more than one silver coin; wood is not yet priced (Henrik
+  is unsure - to be ruled when it first trades). Copper is counted in ITEMS
+  for now (a pot, a fist of nails, an adze - each roughly one coin's worth);
+  "copper bars" is retired until a furnace exists for smelting, and a better
+  unit may replace "items" later. trade.txt prices sit exactly at the standard
+  rate: 3 baskets for 3 silver, 3 baskets for 3 copper items, 1 silver for
+  1 copper item.
 
 ### Utility Classes
 - **DebugFormatter.ts**: Formats DataModel state for display.
