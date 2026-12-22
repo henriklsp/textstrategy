@@ -317,9 +317,9 @@ Behind you, the wreck settles on the reef, groaning with every wave, refusing ev
 
 §60
 You follow the others out along the line they found, water to your knees, then to your waist, rocks black on either side, the wreck growing ahead of you with every step. It is a found way, not a safe one: the current shoves at you, and the rocks take their toll of scratches, and you pay it without slowing.
-She is coming apart as you reach her. Waves run through her opened hull and out again, and everything she carried is loose in the world: bundles, ropes, cooking pots, cargo nobody will own by morning. The other salvagers hunt their own in the dark, and yours are still yours to find. You know where your family's things were stowed, and the sea has not carried them far. Three things are within reach, and you can bring back only one through that water. The food sacks: the morning's catch, a few small fish, all the food there is. They cannot feed a beach full of people, and there is little reason to believe anyone will share anything with anyone now that the boat is gone; but for the five of you they are the difference between life and death. A bundle of silver coins: all that remains of your family's fortune, and yours alone. Your great-grandfather's axe: your family's heirloom, iron that has outlived three generations and means to outlive a fourth. What you leave, the sea will keep. What do you take?
+She is coming apart as you reach her. Waves run through her opened hull and out again, and everything she carried is loose in the world: bundles, ropes, cooking pots, cargo nobody will own by morning. The other salvagers hunt their own in the dark, and yours are still yours to find. You know where your family's things were stowed, and the sea has not carried them far. Three things are within reach, and you can bring back only one through that water. The food sacks: the morning's catch, a few small fish, all the food there is. They cannot feed a beach full of people, and there is little reason to believe anyone will share anything with anyone now that the boat is gone; but for the five of you they are the difference between life and death. A heavy bundle of coins: imperial copper, near worthless now, and two silver pieces, all that remains of your family's fortune, and yours alone. Your great-grandfather's axe: your family's heirloom, iron that has outlived three generations and means to outlive a fourth. What you leave, the sea will keep. What do you take?
 #61 Food
-#62 A bundle of silver coins
+#62 The bundle of coins
 #63 An axe
 
 §61
@@ -333,9 +333,10 @@ Between the two of you, the food disappears: buried, covered, unremarkable, wait
 #70 Let the night come
 
 §62
-[var silver 3]
-You pull the bundle from the rocks: a heavy bundle of silver coins, all that remains of your family's fortune. Everything your family owned went to the voyage, or to the sea, or to the fire of the uprising, and this is what is left. Metal in wet cloth, held in your two hands. Silver will not fill a stomach. But if there are people on these lands, it might buy what you need. The cloth around it is your mother's weave, saved from the fire because it was always meant for carrying exactly this. Fortune and memory in one bundle. You are glad of the dark for the first time tonight.
-You carry it up the beach. <rested?The silver is heavy, but your arms are still yours to command.;The silver is heavy, and your arms answer slowly, and you ask them more than once.>
+[var silver 2]
+[var copper 1]
+You pull the bundle from the rocks: a heavy bundle of coins, and most of the weight is copper. Imperial copper, stamped with faces nobody answers to anymore, near worthless now, counted into the cloth by the handful in the years when your family still had things worth being paid. And among them, small and bright, two silver coins: all that remains of your family's fortune, and yours alone. Everything your family owned went to the voyage, or to the sea, or to the fire of the uprising, and this is what is left. Metal in wet cloth, held in your two hands. Silver will not fill a stomach. But if there are people on these lands, the copper might buy what you need, and the silver might buy what you cannot. The cloth around it is your mother's weave, saved from the fire because it was always meant for carrying exactly this. Fortune and memory in one bundle. You are glad of the dark for the first time tonight.
+You carry it up the beach. <rested?The bundle is heavy, but your arms are still yours to command.;The bundle is heavy, and your arms answer slowly, and you ask them more than once.>
 #64 Look after the others
 #68 (rested) Wade back to the wreck a second time
 #70 Let the night come
@@ -378,7 +379,7 @@ You search the surf with numb hands, feeling in the shallows where the wreckage 
 #70 Let the night come
 
 §68
-You wade back in, and the wreck is still on the reef, groaning with every wave, breaking a little more each time the sea lifts her. But everything loose is gone: the bundles are gone, the cargo is gone, the cooking pots and the ropes and the last of everything are gone, carried off by waves that owe you nothing. <broughtweapons?;Your great-grandfather's axe is gone with them, three generations of iron given to the sea.><silver 1?;And the last of your family's fortune is gone with them too, silver and cloth and generations, carried off to the deep water.><food 2?;And the food is gone with them too, the whole catch, the days of life the five of you were carrying, given to the water.> Only a few deck planks remain, torn loose and jammed among the rocks. Good wood, sound wood, the kind that becomes a floor, or a door, or a wall. The sea does not often hand things back, and it will not hand these back twice.
+You wade back in, and the wreck is still on the reef, groaning with every wave, breaking a little more each time the sea lifts her. But everything loose is gone: the bundles are gone, the cargo is gone, the cooking pots and the ropes and the last of everything are gone, carried off by waves that owe you nothing. <broughtweapons?;Your great-grandfather's axe is gone with them, three generations of iron given to the sea.><silver 1?;And the last of your family's fortune is gone with them too, copper and silver and cloth and generations, carried off to the deep water.><food 2?;And the food is gone with them too, the whole catch, the days of life the five of you were carrying, given to the water.> Only a few deck planks remain, torn loose and jammed among the rocks. Good wood, sound wood, the kind that becomes a floor, or a door, or a wall. The sea does not often hand things back, and it will not hand these back twice.
 #69 Salvage the planks
 #70 Return to shore
 
