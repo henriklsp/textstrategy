@@ -332,6 +332,15 @@ Context (EffectContext) provides role resolution, choice variable access, and ev
   tyrannical grandfather, whose confrontation resolves through existing blocks only
   (gated choices, (weapons n?), [person ... health -n] injury, [var ...] costs,
   [bool tyrantenemy true] for the losing outcomes, consumed by future events).
+- text/workinprogress/trade.txt is registered in the pool manifest at the lowest
+  priority and fires once on an idle day, but only with excess food: a
+  (food 5?) header prerequisite (five days of stores for a camp eating one
+  basket a day) keeps a starving camp from selling its margin. A woman comes to
+  buy three baskets, paying 2 silver (var silver +2, food -3) or copper goods
+  (copper +3); the player can also spend 1 silver on two copper bars. Copper
+  has no sink yet by design: it is stock for future construction options.
+  Every outcome sets the mettrader bool on arrival, trade or refusal alike:
+  the recurring trade events gate on the encounter, not on a completed trade.
 
 ### Utility Classes
 - **DebugFormatter.ts**: Formats DataModel state for display.

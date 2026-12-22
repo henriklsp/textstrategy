@@ -1,0 +1,86 @@
+// text/workinprogress/trade.txt
+// Trade event 1 of the commissioned series (Henrik, 2026-12-20): a starving
+// woman comes to the camp looking to BUY food for her family. She pays with
+// silver coins or trades copper goods (a pot, nails, a small adze), and the
+// player can spend silver to buy her copper. Copper has no mechanical use
+// yet by design: it is needed for future construction options, not yet
+// implemented. The same woman returns in the commissioned trade events 2-4,
+// always willing to trade in silver; those events gate on the mettrader bool
+// set by this event, and some will also want a later-day counter.
+// When: an idle day, once (lowest-priority pool event), and only when the
+//   camp has excess food (header prerequisite: at least 5 baskets, five
+//   days of stores for a camp eating one basket a day).
+// Why: silver gains a use, and surplus food becomes something to trade.
+// What: Thyri, a woman from another camp whose stores have failed, wants
+//   three baskets of food and offers two silver coins or her copper goods
+//   for them; she also sells copper for silver.
+// How: she and <E> (the camp's magic voice, the talker) haggle; the player
+//   sells for silver, trades for copper, buys her copper, or refuses.
+// But: three baskets is three days of margin, and a refusal sends a
+//   starving woman back over the dunes with nothing.
+// Who: Thyri, a background figure (not a cast role, no generated
+//   character): she trades and leaves, and she is named because she will
+//   return. <E> carries the camp's side of the bargaining.
+// Finally: she leaves with food or without it; the camp ends the day
+//   holding silver, copper, or its own baskets; mettrader is set on arrival
+//   in every outcome, trade or refusal alike (the prerequisite for events
+//   2-4 is the encounter, not a completed trade).
+(food 5?)
+*E: magic
+
+§1
+The afternoon is half gone when a figure comes along the top of the dunes, out of the south, walking the way people walk when the walking itself is the last of the day's work. You watch her take the slope down to the camp with care, one slow step set before the next, a cloth bundle on her back and nothing in her hands.
+She stops a little way off, where the sand is still clean, and stands there while the camp notices her. She is thin past arguing, all of her a frame for the skin, and her eyes go over the drying baskets, once, and come to rest on you.
+"Thyri," she says. "Of the camp past the point. Our stores went bad in the wet, all of it." She does not come closer, and she does not sit down, though her knees are owed a rest. "They say you have food to spare. I have silver. I have copper a smith would take. I want to buy."
+At your shoulder <E> has appeared, quietly, before anybody marked the coming.
+[bool mettrader true]
+#10 Ask what she can pay
+
+§10
+"Show me," you say, and she kneels, unhurried about it, and opens the cloth on the sand. Two silver coins, worn thin and bright. A pot of good copper, a fist of nails, a small adze with a straight haft. She lays each thing out where the sun can see it, and puts nothing on top of anything.
+"Three baskets," she says. "That is the number I came with. Two silver, or the copper, all of it. Or some of both, if you can make change."
+"Two silver is thin for three days of eating," <E> says, in the tone of someone opening a negotiation rather than closing one. "A starving camp pays what it has. A full one charges what it likes. Which are we, today?"
+She looks past you at the baskets and does not answer that. "The copper is good," she says instead. "A smith would not ask twice."
+<silver 1?<E> tips a head toward the bundle, low, meant for you alone: "There is always a use for that metal, if we want it.";You have no silver to offer back for the copper, and <E> says nothing about the metal at all.>
+The afternoon stands there with you, waiting on your word.
+#20 (food 3?) Sell three baskets of food for the two silver coins
+#21 (food 3?) Trade three baskets of food for her copper goods
+#22 (silver 1?) Buy two bars of her copper with one silver coin
+#23 Send her off with nothing
+
+§20
+"Silver," you say, and she nods once and stands, easier than she knelt.
+The coins pass from her hand to yours, and she watches you count them, two worn pieces, lighter than they look. Then you fill her arms: three baskets, and the baskets are heavier than the silver by any measure but one. She settles the load across her back with the practice of somebody who has carried worse, and pulls the cloth straps tight, and looks at you once more from under the bundle.
+"They will eat tonight," she says. "I will not say thank you, because you did not give. But it was a fair price."
+Then she goes, up over the dunes, slow on the slope, into the south, and the camp stands easy again, and the silver sits in your hand, thin and bright and finally worth something here.
+[var food -3]
+[var silver 2]
+[log Thyri came with silver and left with three baskets of food.]
+
+§21
+"The copper," you say, and she is quiet for a moment over the knots before she speaks.
+The pot goes into your arms first, dented and honest, then the nails counted into a fold of cloth, then the adze, its edge kept clean in a wrap of hide. Good copper, all of it, the kind of goods a smith would not argue over, and here it is worth exactly three days of your camp's eating.
+She shoulders the baskets and cinches them, and takes the slope without looking back, and <E> turns the adze over in the light with open satisfaction.
+"It will outlast both of us, that copper," <E> says. "And there is a day coming when the camp wants a pot more than it wants a coin."
+The sand keeps her prints a while, and then the wind takes them, and the afternoon goes on.
+[var food -3]
+[var copper 3]
+[log Thyri traded her copper goods for three baskets of food.]
+
+§22
+"Show me the copper again," you say, and her hands still on the cloth.
+You hold up one silver coin where she can see it, and she looks at it, and at you, and takes her time about answering, and the whole beach takes its time with her.
+"Two of the bars," she says at last. "Not the pot. For a coin like that I can buy two days of meals down the coast, if I must."
+"Two bars," you agree, and <E> hands over the coin and takes the copper, two bars of it, gray-red and heavy, quiet metal that asks for nothing.
+She tucks the coin away somewhere out of sight, and the bundle, lighter now, rides easier on her back. "You drive a friend's bargain," she says, and there is almost a smile in it. "I will remember this camp."
+Then she is gone, over the dunes and south, and the copper is here, and there is a day ahead when the camp will be glad of it.
+[var silver -1]
+[var copper 2]
+[log Thyri sold two bars of copper for one silver coin.]
+
+§23
+"No," you say, and the word is small and final out here in all that light.
+She does not argue it. She kneels again, and the coins and the copper and the pot go back into the cloth in the same order they came out of it, and the knots are tied the same way, and none of it is done quickly.
+"Then I will try the next fires," she says, rising. "Somebody down this coast has food and no smith's need." She shoulders the bundle and takes the slope, one slow step set before the next, and she does not look back at the baskets.
+The camp watches her over the top of the dunes, and then the camp stops watching. <E> says nothing for a while, and then says, only to you: "The arithmetic was on our side. I know." The sand holds her prints until the wind asks for them, and the afternoon stands easy, and the baskets stand full.
+[log Thyri came asking to buy food, and left with nothing.]

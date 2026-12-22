@@ -9,6 +9,7 @@
 // GameLoop.registerPoolEvent(name, tier?).
 workinprogress/foraging
 workinprogress/runaway
+workinprogress/trade
 // Example:
 //foraging
 //priority 1:
