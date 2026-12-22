@@ -16,11 +16,12 @@ describe('Pool manifest parsing', () => {
         expect(gameLoop.getPool()).toEqual([]);
     });
 
-    test('the game pool manifest registers the foraging trip, the runaway event and the trade event at the lowest priority', async () => {
+    test('the game pool manifest registers the foraging trip and the trade event at the lowest priority', async () => {
         const gameLoop = new GameLoop({ show: () => {} });
         await gameLoop.loadPoolManifest('text/pool.txt');
-        // Listed without a priority header: lowest priority, fired on an idle day
-        expect(gameLoop.getPool()).toEqual(['workinprogress/foraging', 'workinprogress/runaway', 'workinprogress/trade']);
+        // Listed without a priority header: lowest priority, fired on an idle day.
+        // The runaway event was removed from the pool per Henrik (2026-12-22).
+        expect(gameLoop.getPool()).toEqual(['workinprogress/foraging', 'workinprogress/trade']);
     });
 });
 

@@ -320,11 +320,11 @@ describe('Runaway event outcomes', () => {
 
 describe('Pool registration of the runaway event', () => {
 
-    test('fires on an idle day, once, and leaves the pool', async () => {
+    test('the runaway event is no longer registered in the pool (removed per Henrik, 2026-12-22)', async () => {
         const gameLoop = new GameLoop({ show: () => {} } as IGameUI);
         await gameLoop.loadPoolManifest('text/pool.txt');
-        expect(gameLoop.getPool()).toContain('workinprogress/runaway');
-        // Lowest tier, alongside foraging and the trade event, all without a priority header
-        expect(gameLoop.getPool()).toEqual(['workinprogress/foraging', 'workinprogress/runaway', 'workinprogress/trade']);
+        expect(gameLoop.getPool()).not.toContain('workinprogress/runaway');
+        // Lowest tier, foraging and the trade event, all without a priority header
+        expect(gameLoop.getPool()).toEqual(['workinprogress/foraging', 'workinprogress/trade']);
     });
 });

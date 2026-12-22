@@ -8,7 +8,6 @@
 // [event x n] effect queues them. Events can also be registered from code with
 // GameLoop.registerPoolEvent(name, tier?).
 workinprogress/foraging
-workinprogress/runaway
 workinprogress/trade
 // Example:
 //foraging

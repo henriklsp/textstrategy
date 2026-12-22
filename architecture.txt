@@ -332,6 +332,8 @@ Context (EffectContext) provides role resolution, choice variable access, and ev
   tyrannical grandfather, whose confrontation resolves through existing blocks only
   (gated choices, (weapons n?), [person ... health -n] injury, [var ...] costs,
   [bool tyrantenemy true] for the losing outcomes, consumed by future events).
+  The runaway event is NOT currently registered in the pool: it was removed from
+  text/pool.txt per Henrik (2026-12-22) while he rewrites it (runaway2.txt, his WIP).
 - text/workinprogress/trade.txt is registered in the pool manifest at the lowest
   priority and fires once on an idle day, but only with excess food: a
   (food 5?) header prerequisite (five days of stores for a camp eating one
@@ -341,6 +343,13 @@ Context (EffectContext) provides role resolution, choice variable access, and ev
   has no sink yet by design: it is stock for future construction options.
   Every outcome sets the mettrader bool on arrival, trade or refusal alike:
   the recurring trade events gate on the encounter, not on a completed trade.
+- Standard exchange rate (canon, simple by design): 1 silver coin = 2 units of a
+  basic resource (one basket of food, one copper bar, one unit of wood or iron,
+  etc.). Prose trades may deviate for story reasons - a desperate buyer pays a
+  premium: in trade.txt Thyri pays 2 silver for 3 baskets (1.5 food per silver,
+  a hunger premium over the standard 2), while her copper sits exactly at the
+  standard rate (1 silver = 2 copper). Future events should price near the
+  standard rate unless the story justifies the deviation.
 
 ### Utility Classes
 - **DebugFormatter.ts**: Formats DataModel state for display.
