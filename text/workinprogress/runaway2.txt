@@ -108,6 +108,7 @@
 // What he does next depends on what your camp can put behind the words.
 #51 (weapons 1?) Grab your weapon
 #52 (not weapons 1?) Raise your fists
+#30 Give in to his demands
 
 §51
 // You draw your weapon, ancestral axe if broughtweapons
@@ -126,7 +127,7 @@
 
 §60
 // You say there is silver and food in this camp, and a man his age did not walk this beach for nothing; he should take a fair price for the debt and walk back richer than he came.
-// He does not leave. He says silver, and food, for what is his, and tells you to speak the offer, and let everyone see how you value the runaway.
+// He does not leave. He says silver, and food, for what is his, and tells you to speak the offer, and let everyone see how you value E.
 
 §61
 // There is enough. You count the silver into his palm and stand a basket from the stores beside it. He weighs it, bites the coin, and says sold: the debt is paid, the runaway is yours.
