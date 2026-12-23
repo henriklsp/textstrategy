@@ -61,6 +61,10 @@
 //   murder beat in §62-§64; H = the camp's information voice (magic), who
 //   recognizes the Battleflame name, predicts trouble, and goes along to
 //   Tyrolf's camp.
+// Voices: F (harmony) and G (divinity, -harmony) hold opposite traits and
+//   opposite opinions - F argues for mercy and keeping <E>, G for the hard
+//   answer and the threat; H asks curious questions, states facts, and thinks
+//   out loud. The player is mostly silent; these three carry the camp's talk.
 
 §1
 *E: new
@@ -141,18 +145,18 @@
 // You tell Tyrolf to turn around, that no one standing here is his.
 // He looks along the camp, face by face, and says he has heard big words on every coast he ever walked, and he has never once heard a big word standing between him and his when it got dear.
 // What he does next depends on what your camp can put behind the words.
-#51 (weapons 1?) Let the blade finish the sentence
-#52 (not weapons 1?) Stand on nothing but your voice
+#51 (weapons 1?) Come at him together, weapons in hands
+#52 (not weapons 1?) Advance with nothing but sticks
 
 §51
-// Someone lays a blade flat in the sand where Tyrolf can see it, and no one picks it up, and no one has to.
-// He looks at the blade and counts the camp and lets it go. He tells <E> there is still a debt between them, and leaves without hurry.
+// You come on together, the whole line of you, weapons and sticks in hands, closing across the sand in step and without a word.
+// He looks down the line, counting, blade by blade, face by face, and the sum is not long in coming. He lets it go. He tells <E> there is still a debt between them, and leaves without hurry.
 [bool tyrolfenemy true]
 [join E]
 [log <E> came out of the dunes and stayed with the camp.]
 
 §52
-// It is not enough. He hears the empty in it and moves faster than an old man should, and it is <F> he goes for.
+// It is not enough. Sticks without steel have an edge he can count, and he hears the empty in the advance before it reaches him. He moves faster than an old man should, and it is <F> he goes for.
 #70 Fight him
 #53 Try to reason with him
 
