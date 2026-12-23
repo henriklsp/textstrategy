@@ -2,13 +2,13 @@ import { GameLoop } from '../src/classes/GameLoop.ts';
 import { EventParser } from '../src/classes/EventParser.ts';
 import { IGameUI } from '../src/classes/UI.ts';
 
-// Trade event 1 (starving woman buys food for silver/copper, Henrik's
-// 2026-12-20 design): the (food 5?) header prerequisite gates the pool fire
-// ("excess food"); the buy-copper choice rides (silver 1?); the food sales
-// ride (food 3?); every outcome sets the mettrader bool (the prerequisite
-// for the commissioned trade events 2-4 is the encounter, not a completed
-// trade); copper has no mechanical sink yet by design. Engine behavior only,
-// no prose assertions.
+// Trade event 1 (starving woman buys food for silver, Henrik's 2026-12-20
+// design, repriced per his chat ruling 2026-12-23): the (food 4?) header
+// prerequisite gates the pool fire ("excess food"); the buy-copper choice
+// rides (silver 2?); the basket sales ride (food 2?) and (food 3?); every
+// outcome sets the mettrader bool (the prerequisite for the commissioned
+// trade events 2-4 is the encounter, not a completed trade); copper has no
+// mechanical sink yet by design. Engine behavior only, no prose assertions.
 
 describe('Trade event 1: file, pool and gating', () => {
     const ui: IGameUI = { show: () => {} };
@@ -22,15 +22,15 @@ describe('Trade event 1: file, pool and gating', () => {
         expect(event.getPrerequisites().length).toBeGreaterThan(0);
     });
 
-    test('the excess-food prerequisite is met at 5 baskets and not below', async () => {
+    test('the excess-food prerequisite is met at 4 baskets and not below', async () => {
         const gameLoop = new GameLoop(ui);
         const dataModel = gameLoop.getDataModel();
         const event = await gameLoop.getParser().loadEvent('workinprogress/trade');
 
-        dataModel.set('food', 4);
+        dataModel.set('food', 3);
         expect(event.arePrerequisitesMet(dataModel)).toBe(false);
 
-        dataModel.set('food', 5);
+        dataModel.set('food', 4);
         expect(event.arePrerequisitesMet(dataModel)).toBe(true);
     });
 
@@ -39,7 +39,7 @@ describe('Trade event 1: file, pool and gating', () => {
         const dataModel = gameLoop.getDataModel();
         dataModel.set('currentDay', 1);
         dataModel.set('population', 5);
-        dataModel.set('food', 6); // one day's consumption still leaves >= 5
+        dataModel.set('food', 6); // one day's consumption still leaves >= 4
         const event = await gameLoop.getParser().loadEvent('workinprogress/trade');
         gameLoop.registerEvent('workinprogress/trade', event);
         gameLoop.registerPoolEvent('workinprogress/trade');
@@ -106,64 +106,64 @@ describe('Trade event 1: choice gating and outcomes', () => {
         gameLoop.getCurrentDialog()!.getCurrentChoices()
             .some(c => c.getText().includes(fragment));
 
-    test('the buy-copper choice is hidden without silver and shown with it', async () => {
+    test('the buy-copper choice is hidden without two silver and shown with it', async () => {
         const poor = await setup(6, 0);
         pick(poor.gameLoop, 'Ask what she can pay');
+        expect(hasChoice(poor.gameLoop, 'Sell two baskets')).toBe(true);
         expect(hasChoice(poor.gameLoop, 'Sell three baskets')).toBe(true);
-        expect(hasChoice(poor.gameLoop, 'Trade three baskets')).toBe(true);
-        expect(hasChoice(poor.gameLoop, 'Buy one of her copper items')).toBe(false);
+        expect(hasChoice(poor.gameLoop, 'Buy two coins')).toBe(false);
         poor.gameLoop.endCurrentDialog();
 
         const rich = await setup(6, 2);
         pick(rich.gameLoop, 'Ask what she can pay');
-        expect(hasChoice(rich.gameLoop, 'Buy one of her copper items')).toBe(true);
+        expect(hasChoice(rich.gameLoop, 'Buy two coins')).toBe(true);
         rich.gameLoop.endCurrentDialog();
     });
 
-    test('the food-sale choices are hidden below 3 baskets of food', async () => {
+    test('the food-sale choices are hidden below their basket thresholds', async () => {
         const { gameLoop, dataModel } = await setup(6, 2);
         // The dialog is under way; a later shortfall hides the sale choices
         dataModel.set('food', 2);
         pick(gameLoop, 'Ask what she can pay');
-        expect(hasChoice(gameLoop, 'Sell three baskets')).toBe(false);
-        expect(hasChoice(gameLoop, 'Trade three baskets')).toBe(false);
-        expect(hasChoice(gameLoop, 'Buy one of her copper items')).toBe(true); // silver deal needs no food
+        expect(hasChoice(gameLoop, 'Sell two baskets')).toBe(true); // food 2 >= 2
+        expect(hasChoice(gameLoop, 'Sell three baskets')).toBe(false); // food 2 < 3
+        expect(hasChoice(gameLoop, 'Buy two coins')).toBe(true); // silver deal needs no food
         gameLoop.endCurrentDialog();
     });
 
-    test('selling food for silver: -3 food, +3 silver, mettrader set, one log entry', async () => {
+    test('selling two baskets for silver: -2 food, +3 silver, mettrader set, one log entry', async () => {
         const { gameLoop, dataModel } = await setup(6, 0);
         pick(gameLoop, 'Ask what she can pay');
-        pick(gameLoop, 'Sell three baskets');
+        pick(gameLoop, 'Sell two baskets');
         expect(gameLoop.getCurrentDialog()!.getCurrentChoices()).toEqual([]); // choiceless ending
         gameLoop.endCurrentDialog();
-        expect(dataModel.get('food')).toBe(3);
+        expect(dataModel.get('food')).toBe(4);
         expect(dataModel.get('silver')).toBe(3);
         expect(dataModel.get('copper')).toBe(0);
         expect(dataModel.isSet('mettrader')).toBe(true);
         expect(dataModel.getEventLogEntries().length).toBe(1);
     });
 
-    test('trading food for copper goods: -3 food, +3 copper, mettrader set', async () => {
+    test('selling three baskets for silver: -3 food, +4 silver, mettrader set', async () => {
         const { gameLoop, dataModel } = await setup(6, 0);
         pick(gameLoop, 'Ask what she can pay');
-        pick(gameLoop, 'Trade three baskets');
+        pick(gameLoop, 'Sell three baskets');
         gameLoop.endCurrentDialog();
         expect(dataModel.get('food')).toBe(3);
-        expect(dataModel.get('silver')).toBe(0);
-        expect(dataModel.get('copper')).toBe(3);
+        expect(dataModel.get('silver')).toBe(4);
+        expect(dataModel.get('copper')).toBe(0);
         expect(dataModel.isSet('mettrader')).toBe(true);
         expect(dataModel.getEventLogEntries().length).toBe(1);
     });
 
-    test('buying her copper with silver: -1 silver, +1 copper, food unchanged', async () => {
+    test('buying her copper with silver: -2 silver, +2 copper, food unchanged', async () => {
         const { gameLoop, dataModel } = await setup(6, 2);
         pick(gameLoop, 'Ask what she can pay');
-        pick(gameLoop, 'Buy one of her copper items');
+        pick(gameLoop, 'Buy two coins');
         gameLoop.endCurrentDialog();
         expect(dataModel.get('food')).toBe(6);
-        expect(dataModel.get('silver')).toBe(1);
-        expect(dataModel.get('copper')).toBe(1);
+        expect(dataModel.get('silver')).toBe(0);
+        expect(dataModel.get('copper')).toBe(2);
         expect(dataModel.isSet('mettrader')).toBe(true);
         expect(dataModel.getEventLogEntries().length).toBe(1);
     });
@@ -180,11 +180,11 @@ describe('Trade event 1: choice gating and outcomes', () => {
         expect(dataModel.getEventLogEntries().length).toBe(1);
     });
 
-    test('a food-3 sale clamps at zero instead of going negative', async () => {
+    test('a two-basket sale clamps at zero instead of going negative', async () => {
         const { gameLoop, dataModel } = await setup(6, 0);
-        dataModel.set('food', 3);
+        dataModel.set('food', 2);
         pick(gameLoop, 'Ask what she can pay');
-        pick(gameLoop, 'Sell three baskets');
+        pick(gameLoop, 'Sell two baskets');
         gameLoop.endCurrentDialog();
         expect(dataModel.get('food')).toBe(0);
         expect(dataModel.get('silver')).toBe(3);

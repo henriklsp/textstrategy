@@ -336,12 +336,15 @@ Context (EffectContext) provides role resolution, choice variable access, and ev
   text/pool.txt per Henrik (2026-12-22) while he rewrites it (runaway2.txt, his WIP).
 - text/workinprogress/trade.txt is registered in the pool manifest at the lowest
   priority and fires once on an idle day, but only with excess food: a
-  (food 5?) header prerequisite (five days of stores for a camp eating one
-  basket a day) keeps a starving camp from selling its margin. A woman comes to
-  buy three baskets, paying 3 silver (var silver +3, food -3) or three copper
-  items (copper +3); the player can also spend 1 silver on one of her copper
-  items. Copper has no sink yet by design: it is stock for future
-  construction options.
+  (food 4?) header prerequisite (four baskets of stores for a camp eating one
+  basket a day) keeps a hungry camp from selling its margin. Thyri, the
+  trader of the commissioned trade-event series, comes to buy food: she opens
+  at 2 silver for 2 baskets, and after <E> (the magic-voice negotiator)
+  haggles, she pays 3 silver for 2 baskets (silver +3, food -2) or 4 silver
+  for 3 (silver +4, food -3), buying a third basket for one coin more. She
+  also sells two coins' worth of her copper items for 2 silver
+  (silver -2, copper +2). Copper has no sink yet by design: it is stock for
+  future construction options.
   Every outcome sets the mettrader bool on arrival, trade or refusal alike:
   the recurring trade events gate on the encounter, not on a completed trade.
 - Standard exchange rate (canon, per Henrik, simple by design): one silver
@@ -350,9 +353,11 @@ Context (EffectContext) provides role resolution, choice variable access, and ev
   is unsure - to be ruled when it first trades). Copper is counted in ITEMS
   for now (a pot, a fist of nails, an adze - each roughly one coin's worth);
   "copper bars" is retired until a furnace exists for smelting, and a better
-  unit may replace "items" later. trade.txt prices sit exactly at the standard
-  rate: 3 baskets for 3 silver, 3 baskets for 3 copper items, 1 silver for
-  1 copper item.
+  unit may replace "items" later. trade.txt's copper purchase sits exactly at
+  the standard rate (2 silver for 2 coins' worth of copper items); her food
+  offers sit slightly ABOVE it by Henrik's 2026-12-23 ruling - she is willing
+  to pay a little extra for baskets of food once <E> has haggled her up from
+  her opening offer (3 silver for 2 baskets, 4 silver for 3).
 
 ### Utility Classes
 - **DebugFormatter.ts**: Formats DataModel state for display.
