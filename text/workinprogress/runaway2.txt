@@ -62,8 +62,8 @@
 //   recognizes the Battleflame name, predicts trouble, and goes along to
 //   Tyrolf's camp.
 // Voices: F (harmony) and G (divinity, -harmony) hold opposite traits and
-//   opposite opinions - F argues for mercy and keeping <E>, G for the hard
-//   answer and the threat; H asks curious questions, states facts, and thinks
+//   opposite opinions - F wants the situation resolved peacefully, G is a hawk
+//   eager for a fight; H asks curious questions, states facts, and thinks
 //   out loud. The player is mostly silent; these three carry the camp's talk.
 
 §1
@@ -145,18 +145,18 @@
 // You tell Tyrolf to turn around, that no one standing here is his.
 // He looks along the camp, face by face, and says he has heard big words on every coast he ever walked, and he has never once heard a big word standing between him and his when it got dear.
 // What he does next depends on what your camp can put behind the words.
-#51 (weapons 1?) Come at him together, weapons in hands
-#52 (not weapons 1?) Advance with nothing but sticks
+#51 (weapons 1?) Raise your weapon
+#52 (not weapons 1?) Raise your fists
 
 §51
-// You come on together, the whole line of you, weapons and sticks in hands, closing across the sand in step and without a word.
-// He looks down the line, counting, blade by blade, face by face, and the sum is not long in coming. He lets it go. He tells <E> there is still a debt between them, and leaves without hurry.
+// You raise your weapon, and the camp steps forward with you, and the line of you closes across the sand without a word.
+// He looks at the steel and lets it go. He tells <E> there is still a debt between them, and leaves without hurry.
 [bool tyrolfenemy true]
 [join E]
 [log <E> came out of the dunes and stayed with the camp.]
 
 §52
-// It is not enough. Sticks without steel have an edge he can count, and he hears the empty in the advance before it reaches him. He moves faster than an old man should, and it is <F> he goes for.
+// It is not enough. You raise your fists, and he sees the empty in them: no steel anywhere in the line, only hands and sticks. He moves faster than an old man should, and it is <F> he goes for.
 #70 Fight him
 #53 Try to reason with him
 
