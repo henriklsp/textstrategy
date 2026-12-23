@@ -36,23 +36,22 @@
 // Phase 2 - Structure.
 // Event prerequisites: none (pool event, gated by pool.txt registration).
 // Main path: §1 arrival (the harmony voice invites <E him> in, the others
-//   agree) -> §10 <E> tells the recent events (<H> recognizes the name and
-//   predicts trouble) -> §25 the search for Tyrolf's camp -> §40 the furious
-//   argument at the camp edge (main decision).
+//   agree) -> §10 why <E he> is here (<H> recognizes the name and predicts
+//   trouble) -> §25 the search for Tyrolf's camp -> §40 the furious argument at
+//   the camp edge (main decision).
 // Main decision (§40): send <E him> back with <E his> father, or stand between
 //   them. The choice is the camp's first act as something more than survivors.
 // Consequences of the main decision:
 //   §41 - <E> is sent back; he leaves satisfied; the camp's harmony voice
 //         grieves quietly (no tyrolfenemy).
 //   §42 - Tyrolf states his claim; sub-decision: threat, payment, or force.
-// Alternative endings: §35 (turned away before the story is heard) and §41
-//   (the rejection) lead away from the main path to their own endings; every
-//   other path keeps the runaway.
+// Alternative ending: §41 (the rejection) leads away from the main path to its
+//   own ending; every other path keeps the runaway.
 // Phase 4: full dialog tree. Renumbered for rising paths (argument §40,
-//   rejection §41, claim §42). New: ask-chain §11-§12, commit §26, pre-emptive
-//   rejection §35. §60 gates on silver only, per Henrik. Bridges §26 and §52
-//   have a single choice by design; every other section has two or three, and
-//   every ending is choiceless. No loop-backs.
+//   rejection §41, claim §42). Ask-chain §11-§12, skills chat §15 (trait-
+//   dependent), commit §26. §60 gates on silver (2, the bribe price). Bridges
+//   §26 and the skills/ask paths converge on §25/§26; every ending is
+//   choiceless; no loop-backs.
 
 // Phase 3 - Basic plot description. Roles before §1; basic story text as //
 // comments per section, to be replaced by prose in phase 5.
@@ -71,8 +70,8 @@
 // A young stranger comes up the beach, spent and winded, and stops at the edge of your camp. <E He> asks to stay, says <E he> is not asking for a share, <E he> will work.
 // <E He> is fed up and determined: <E he> has walked out of <E his> father's camp this morning and will not go back.
 // <F> tells <E him> to sit by the fire, and calls for water for <E him>. The others agree. <E He> sits.
-#10 Hear <E him> out
-#35 Send <E him> away before there is a story to weigh
+#10 "Why are you here?"
+#15 "How can you help us?"
 
 §10
 // <E> answers questions, a few words at a time, not one long telling. This morning <E he> took <E his> own bundle and left <E his> father's camp: the bullying, the losing, being told and never asked, and today was one order too many.
@@ -96,6 +95,14 @@
 #25 "Let's have a word with Tyrolf"
 #26 "<E He> stays, and the camp will stand by it"
 
+§15
+// You ask what <E he> can do. <E He> answers plainly: nothing out of the ordinary, and <E he> will not pretend otherwise.
+// <E divinity?><E He> knows the rites and the words for them, well enough for a field and a feast day.;><E magic?><E He> has the knack for small workings, a woven charm that holds, though <E he> says it modestly.;><E life?><E He> knows plants, and weather in the teeth, gathered rather than taught.;><E harmony?><E He> reads people, and can keep a peace, given a fair chance.;>
+// The skills are real and unremarkable: hands that can learn, a back that can carry, no trade to name.
+// <F> says a willing pair of hands is worth more than a trade out here.
+#25 "Let's have a word with Tyrolf"
+#26 "<E He> stays, and the camp will stand by it"
+
 §25
 // You and <H> go looking for Tyrolf among the scattered camps, asking around. The Battleflame name loosens tongues.
 // Someone points you to his camp: a fire, a lean-to, signs of a hasty life. He is not there. He has left, and taken his stick, and everyone says he went looking for <E his> child.
@@ -107,13 +114,6 @@
 // <E> thanks you once, quietly, and asks nothing more.
 // <H> says the word is already travelling camp to camp, and a name like Tyrolf's travels with it. The afternoon will bring him.
 #40 Wait for him to come
-
-§35
-// You tell <E> no, before there is a story to weigh: the camp is thin, and it stays thin.
-// <F> argues for <E him>, and then stops arguing, and stands looking down the beach while <E> shoulders <E his> bundle and goes the way <E he> came.
-// Nobody says anything for a while after that. The peace holds, and it is a small one.
-[person F attitude -3]
-[log <E> came asking for shelter, and was sent away before the story was heard.]
 
 §40
 // Later in the afternoon you come back to your camp to a furious argument. Tyrolf stands at the edge of the camp with his stick, aggressive, demanding <E his> child back, calling the runaway his: the child, the work, the debt.
@@ -154,18 +154,29 @@
 §52
 // It is not enough. He hears the empty in it and moves faster than an old man should, and it is <F> he goes for.
 #70 Fight him
+#53 Try to reason with him
+
+§53
+// You keep talking, hands open, taking a step forward for every word, and he closes the distance while you do it. It is worse than a brawl: an old man's fury with nothing to lose, stick and boot and elbow.
+// <F> goes down and stays down, and <H> takes a blow across the arm pulling <F> clear before the rest of you get between them.
+// He is driven off up the beach, bleeding at the mouth, calling back that this is not done. Two of your own sit in the sand, one holding ribs, one holding an arm.
+[person F health -85]
+[person H health -40]
+[bool tyrolfenemy true]
+[join E]
+[log <E> came out of the dunes and stayed with the camp.]
 
 §60
 // You say there is silver and food in this camp, and a man his age did not walk this beach for nothing; he should take a fair price for the debt and walk back richer than he came.
 // He does not leave. He says silver, and food, for what is his, and tells you to speak the offer, and let everyone see how you value the runaway.
-#61 (silver 1?) Count out the silver, and a basket with it
-#62 (not silver 1?) Offer what little there is
+#61 (silver 2?) Count out two silver coins, and all the food he can carry
+#62 (not silver 2?) Offer what little there is
 
 §61
-// There is enough. You count the silver into his palm and stand a basket from the stores beside it. He weighs it, bites the coin, and says sold: the debt is paid, the runaway is yours.
-// He lifts the basket and goes up the beach without looking back.
-[var silver -1]
-[var food -1]
+// There is enough. You count two silver coins into his palm, and he asks for all the food he can carry as well; two baskets from the stores go under his arm.
+// He weighs a coin, bites it, and says sold: the debt is paid, the runaway is yours. He goes up the beach without looking back, richer than he came.
+[var silver -2]
+[var food -2]
 [join E]
 [log <E> came out of the dunes and stayed with the camp.]
 
