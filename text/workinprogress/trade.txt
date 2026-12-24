@@ -66,9 +66,9 @@ Then she goes, up over the dunes, slow on the slope, into the south, and the cam
 
 §21
 "Four silver, and three baskets," you say, and something goes out of her shoulders, the good way.
-The coins pass over four at a time, and she counts them out loud, unhurried, each one named as it lands. Then you load her: three baskets, the day's margin and the next day's, and the baskets are heavier than the silver by any measure but one. She cinches the straps with hands that have done harder work than this, and takes a breath before the weight comes up.
+The coins pass over four at a time, and she counts them out loud, unhurried, each one named as it lands. Then you load her: three baskets, the day's margin and the next day's, and she takes the weight without a word, the way people take what they have paid for. She cinches the straps with hands that have done harder work than this, and takes a breath before the weight comes up.
 "Three days," she says. "Three days is a long time when the stores go bad. You have fed them past it." She looks at the racks once more, at what is left there, and does not try to haggle any further over anything.
-Then she goes, up over the dunes and into the south, and the camp stands easy, and the four coins sit in your hand, thin and bright.
+Then she goes, up the slope and into the south, and the camp turns back to its work, and the four coins sit in your hand, thin and bright.
 [var food -3]
 [var silver 4]
 [log Thyri came with silver and left with three baskets of food.]
@@ -87,6 +87,6 @@ Then she is gone, over the dunes and south, and the copper is here, and there is
 §23
 "No," you say, and the word is small and final out here in all that light.
 She does not argue it. She kneels again, and the coins and the copper and the pot go back into the cloth in the same order they came out of it, and the knots are tied the same way, and none of it is done quickly.
-"Then I will try the next fires," she says, rising. "Somebody down this coast has food and no smith's need." She shoulders the bundle and takes the slope, one slow step set before the next, and she does not look back at the baskets.
+"Then I will try the next camps," she says, rising. "Somebody down this coast has food and no smith's need." She shoulders the bundle and takes the slope, one slow step set before the next, and she does not look back at the baskets.
 The camp watches her over the top of the dunes, and then the camp stops watching. <E> says nothing for a while, and then says, only to you: "The arithmetic was on our side. I know." The sand holds her prints until the wind asks for them, and the afternoon stands easy, and the baskets stand full.
 [log Thyri came asking to buy food, and left with nothing.]
