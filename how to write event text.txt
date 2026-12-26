@@ -63,7 +63,7 @@ Always write in the present tense, except in dialog when characters may speak in
 Dialog must always be explicit speech in quotes - never summarised or described. 
 See style-examples.txt for approved examples and anti-examples.
 Each section must grow to at least double length and contain at least 100 words and no more than 500 words.
-Dialog choices should be written as something the player character could say. 
+Dialog choices should be written as a line the player character could say (in quotes) or do (imperative verb). 
 Verify that nothing important was lost in the rewrite from the fourth draft.
 When the prose text is finished, remove the plot description basic text from phase 3.
 
