@@ -1,4 +1,5 @@
 
+
 // text/workinprogress/runaway2.txt
 // Rewrite of runaway.txt (kept until this rewrite is complete, then replaced).
 // Phase 1: outline. Not yet registered in pool.txt; the old runaway.txt stays
@@ -75,7 +76,7 @@
 The afternoon light lies flat on the water when a stranger comes up the beach, walking now, though the walking has the look of a run spent. Sand sticks to <E his> legs to the knee, and <E his> breathing is loud across the last stretch of firm sand.
 <E He> stops at the edge of your camp, where the tide-worn things of yours are laid out in some order.
 "I am not asking for a share," <E he> says. "I will work. Only let me stay."
-<E He> is young, and fed up in a way this beach has seen before, and there is no waiting in <E him> for a second asking. <F> is the first to move, and does not ask anyone's leave for it. "Sit by the fire. The water is yours too." <F> calls for it, and the others make room without a word, all of it before you have given yours.
+<E He> is young, and fed up in a way this beach has seen before, and there is no waiting in <E him> for a second asking. <F> is the first to move, and does not ask anyone's leave for it. "Sit by the fire. The water is yours too." <F> calls the others over, and they make room without a word, all of it before you have given yours.
 #10 "Why are you here?"
 #15 "How can you help us?"
 
@@ -121,7 +122,7 @@ Nobody laughs at the honesty. Around the fire the others go on with small work, 
 
 §25
 You and <H> go looking for Tyrolf among the scattered camps of the survivors. The name does half the asking: say Battleflame at a fire, and heads come up, and somebody always answers.
-The camps are small and wary, each family keeping its own stretch of beach, and none of them want a feud with a name worth a nickname. But someone points you to one at the foot of the dunes: a lean-to of sailcloth, a fire ring, the leavings of a hasty life. A cup stands by the fire, half full, going cold. The stick is gone from beside the lean-to.
+The camps are small and wary, each family keeping its own stretch of beach, and none of them want a feud with a name worth a nickname. But someone points you to one at the foot of the dunes: a lean-to of sailcloth, a cold fire ring, the leavings of a hasty life. A cup stands by the fire, half full, going cold. In the sand beside the lean-to, fresh prints head back the way you came, and with them the drag of a stick.
 "He took the stick," <H> says. "That is a fact worth the walk. He went armed, and in a hurry."
 Whoever you ask tells it the same: an old man, hard on his feet, asking after a runaway child, going camp to camp.
 <H> looks back the way you came. "If he is out there asking camp to camp, he will find his answer soon enough. The camp should be home when he does. I would rather we were there to answer him than out here answering nobody."
@@ -169,10 +170,11 @@ The two of them stand a spear's length apart with nothing in it but air, and the
 #42 Stand between them
 
 §41
-<E He> stands very still while the words land, and then nods, once.
-"Then I will go," <E he> says, and the voice is level. "I thank you for hearing me out. I would have worked."
+<E He> stands very still while the words land.
+"I am not going back," <E he> says, and the voice is level. "I walked out this morning, and I do not walk back."
+"Then come," the old man says, and closes his hand on <E his> arm. It is not a request.
 "You could keep <E him>," <F> says, quietly, and leaves it there. The sand does not answer, and neither do you.
-There is nothing for it after that. <E> walks down the beach to the old man, who takes <E him> by the arm without a word and without hurry, and the two of them go the way they came, growing smaller along the tide line until the heat takes them.
+There is nothing for it after that. <E> is led down the beach by the arm, looking once at the fire, and the two of them go the way they came, growing smaller along the tide line until the heat takes them.
 The camp stirs back to its work. <F> does not, not right away. <F> stands looking down the empty beach until there is nothing left to see, and then goes back to work alone.
 [person F attitude -3]
 [log <E> came asking for shelter, and was sent away.]
@@ -231,12 +233,12 @@ You speak before anyone's temper can get there first.
 "There is silver in this camp," you say, "and there is food. A man your age did not walk this beach for nothing. Take a fair price for the debt, and walk back richer than you came."
 The old man's face does not change, but he does not leave either.
 "Silver," he says, tasting the word. "And food. For what is mine." He looks past your shoulder at <E>, and his voice gentles, and that is worse than shouting. "It could be done. Speak your offer, then, and let us all see how you value the runaway."
-Behind you, <E> makes a small sound at that and shuts it off. Around the camp the others have gone still, and no one says a number out loud, though every basket in this camp has five mouths waiting on it.
+Behind you, <E> makes a small sound at that and shuts it off. Around the camp the others have gone still, and no one says a number out loud, though every basket in this camp has mouths waiting on it.
 #61 (silver 2?) Count out two silver coins, and all the food he can carry
 #62 (not silver 2?) Offer what little there is
 
 §61
-You count it out into his palm where everyone can see it done honestly: two silver coins, one at a time, and while you do it he asks for the food too, all he can carry. Two baskets from the stores go under his arm.
+You count it out into his palm where everyone can see it done honestly: two silver coins, one at a time, and while you do it he holds out his other hand. "And the food," he says. "All I can carry." Two baskets from the stores go under his arm.
 He weighs a coin, and bites it, and looks at <E> while he does it, and the whole beach holds still for the longest breath of the afternoon.
 "Sold," he says. "The debt is paid. The runaway is yours. Feed <E him>, then, and be fed by <E him>, and may it go better for you than it went for me."
 He tucks the coin away, lifts the baskets, and goes up the beach without looking back, richer than he came, and the sand keeps his footprints all the way to the dunes. The camp lets out its breath when he is gone.
@@ -247,7 +249,7 @@ He tucks the coin away, lifts the baskets, and goes up the beach without looking
 
 §62
 There is not enough in your palm to be called an offer, and Tyrolf knocks it out of your hand, and while you are finding your footing he has the food up, and the rest of it kicked into the sand.
-<F> comes in low, both hands still up, talking all the while. "Old one, enough. Take what is offered and go."
+<F> comes in low, both hands still up. "Old one, enough. Take what is offered and go."
 He gets the answer across the mouth for it, and goes down, and stays down a moment too long.
 Behind you there is a sound the whole camp knows: <G> has the camp's weapon up out of the sand, and is coming for the old man at a walk.
 [var food -1]
