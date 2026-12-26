@@ -156,7 +156,7 @@
 [log <E> came out of the dunes and stayed with the camp.]
 
 §52
-// It is not enough. You raise your fists, and he sees the empty in them: no steel anywhere in the line, only hands and sticks. He moves faster than an old man should, and it is <F> he goes for.
+// It is not enough. You raise your fists, and the words are still in the air when he moves, faster than an old man should, and it is <F> he goes for.
 #70 Fight him
 #53 Try to reason with him
 
