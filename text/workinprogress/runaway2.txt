@@ -49,8 +49,9 @@
 //   own ending; every other path keeps the runaway.
 // Phase 4: full dialog tree. Renumbered for rising paths (argument §40,
 //   rejection §41, claim §42). Ask-chain §11-§12, skills chat §15 (trait-
-//   dependent), commit §26 with its bad alternative §31 (the word taken
-//   back). §60 gates on silver (2, the bribe price). Every section has two or
+//   dependent), commit §26 (camp only) with its bad alternative §31 (the word
+//   taken back). §25: head back, or the continued search ending §27 (too late:
+//   injuries, spoiled food, revenge sworn). §60 gates on silver (2, the bribe price). Every section has two or
 //   three choices, every ending is choiceless; no loop-backs.
 
 // Phase 3 - Basic plot description. Roles before §1; basic story text as //
@@ -110,8 +111,9 @@
 §25
 // You and <H> go looking for Tyrolf among the scattered camps, asking around. The Battleflame name loosens tongues.
 // Someone points you to his camp: a fire, a lean-to, signs of a hasty life. He is not there. He has left, and taken his stick, and everyone says he went looking for <E his> child.
-#26 "<E He> stays, and the camp will stand by it"
+// <H> suggests going back: if he is out there asking camp to camp, the camp should be home to answer him.
 #40 Head back to camp
+#27 Continue searching for Tyrolf
 
 §26
 // You say it plainly: <E> stays, and the camp will stand by it. <F> puts a hand on <E his> shoulder; the others agree without a word.
@@ -127,8 +129,19 @@
 [person F attitude -3]
 [log <E> was promised the camp would stand by <E him>, and then was sent away again.]
 
+§27
+// You go on looking: camp to camp, the dune paths, the tide line. Nobody has seen him. By the time the light is going, you and <H> turn for home at a run.
+// You come into your camp after dark. The stores are torn open, the food spoiled in the sand, and there are hurt people: <F> holds a wrong arm, <G> is bleeding from the temple. Tyrolf is gone.
+// <E> is bruised but standing, and tells it: the old man went berserk when he found <E him> here, wrecked what he could reach, swore revenge, and went. Then <E> offers to help.
+[person F health -40]
+[person G health -25]
+[var food -10]
+[bool tyrolfenemy true]
+[join E]
+[log <E> stayed with the camp after Tyrolf wrecked it and swore revenge.]
+
 §40
-// Later in the afternoon you come back to your camp to a furious argument. Tyrolf stands at the edge of the camp with his stick, aggressive, demanding <E his> child back, calling the runaway his: the child, the work, the debt.
+// Later in the afternoon there is shouting at the edge of the camp: a furious argument. Tyrolf stands there with his stick, aggressive, demanding <E his> child back, calling the runaway his: the child, the work, the debt.
 // <E> stands behind the others and does not answer him. <F> stands between them and tries to calm Tyrolf down. It is not working.
 #41 Send <E him> back with him
 #42 Stand between them
