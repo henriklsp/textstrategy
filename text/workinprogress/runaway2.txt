@@ -114,9 +114,9 @@
 #40 Head back to camp
 
 §26
-// Back at camp you say it plainly: <E> stays, and the camp will stand by it. <F> puts a hand on <E his> shoulder; the others agree without a word.
+// You say it plainly: <E> stays, and the camp will stand by it. <F> puts a hand on <E his> shoulder; the others agree without a word.
 // <E> thanks you once, quietly, and asks nothing more.
-// <H> says the word is already travelling camp to camp, and a name like Tyrolf's travels with it. The afternoon will bring him.
+// <H> says Tyrolf is out there asking camp to camp, and a feeble old man on foot gives you the day; but the name travels faster than he does, and the afternoon will bring him.
 #40 Wait for him to come
 #31 Take back the word before he comes
 
