@@ -1,6 +1,7 @@
 
 
 
+
 // text/workinprogress/runaway2.txt
 // Rewrite of runaway.txt (kept until this rewrite is complete, then replaced).
 // Phase 1: outline. Not yet registered in pool.txt; the old runaway.txt stays
@@ -74,9 +75,13 @@
 *F: harmony
 *G: divinity, -harmony
 *H: magic
-// A young stranger approaches, and stops at the edge of your camp. <F> greets them. After a chat and introductions <F> invites them in. <E He> asks to stay, says <E he> is not asking for charity, <E he> will work.
-// <E He> is fed up and determined: <E he> has walked out of <E his> father's camp this morning and will not go back.
-// <F> tells <E him> to sit by the fire, and calls for water for <E him>. The others agree. <E He> sits.
+The afternoon is half gone, the light gone flat on the water and the tide far out, when a young stranger comes up the beach. <E He> walks steady, but spent: sand stuck to <E his> legs to the knee, breathing loud across the last stretch of firm sand. At the edge of your camp, where your things lie out in their order, <E he> stops and stands.
+
+<F> is up and over the sand first. "Welcome to the fire," <F> says, and gives <F his> own name first. "You have come a long way."
+
+"Far enough." The name that comes back is <E>'s. Then, plainly: "I am asking to stay. Not for charity. I will work for it. I walked out of my father's camp this morning, and I am not going back to it."
+
+There is no arguing in it, and no pleading either. <F> does not reach for reasons. "Then sit by the fire," <F> says. "There is water." <F> calls for it, and a cup is filled and carried over, and around the fire the others nod, one after another. <E He> sits.
 #10 "Why are you here?"
 #15 "How can you help us?"
 
