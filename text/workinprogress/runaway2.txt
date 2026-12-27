@@ -21,7 +21,7 @@
 *F: harmony
 *G: divinity, -harmony
 *H: magic
-The afternoon is wearing thin, the light pale on the ground and the wind easy between the fires. Smoke stands over the camp in thin lines above the lean-tos, and around you the small work of the camp goes on: someone mends a line, someone splits kindling, voices go back and forth over the fire. You watch from your place by the fire when a young stranger comes into view, walking toward the camp with the set of a person who has already decided to arrive. <E His> clothes are dusty to the knee, and <E his> pack is small, tied at the shoulder.
+The afternoon is wearing thin, the light pale on the ground and the wind easy between the fires. Smoke stands over the camp in thin lines above the lean-tos. <G> splits kindling at the edge of the fire, and <H> sits mending a line in <H his> hands. You watch from your place by the fire when a young stranger comes into view, walking toward the camp with the set of a person who has already decided to arrive. <E His> clothes are dusty to the knee, and <E his> pack is small, tied at the shoulder.
 
 At the edge of the camp <E he> stops and stands, looking in. <F> is on <F his> feet first and comes out to meet <E him>. "Welcome," <F> says. "I am <F>." The stranger gives <E his> name, and <F> repeats the welcome wider, to the whole camp. "Who are you walking with?" <F> asks.
 
@@ -31,9 +31,13 @@ The fire ticks. <F> does not look surprised. "Then come in," <F> says. "Sit by t
 
 <E He> does not sit yet. "I am asking to stay," <E he> says, and the words are plain, with no pleading in them and no joking either. "Not for charity. I will work for it." Then, quieter: "I am not going back. There is nothing there but orders, and I am done taking them."
 
-<F> nods once. "Then sit by the fire," <F> says. "There is water." <F> calls for it, and a cup is filled from the pot and carried over, and set down beside <E him>. Around the fire the others look up from their work, and no one objects; someone shifts a log and makes room on it, and the nod goes round the others, one after another.
+<H> has not spoken yet. <H> looks at <E> a long moment, and then asks: "What is his name?"
 
-<E He> sits. The fire is on <E his> face, and <E he> looks at it a long moment. The camp goes on around <E him>, and nobody asks anything more, not yet.
+"You will know it soon enough," <E he> says. "If he comes."
+
+<F> nods once. "Then sit down, and warm your hands," <F> says. "There is water." <F> calls for it, and you fill a cup from the pot and carry it over, and set it down beside <E him>. <G> shifts a log and makes room on it, and <G> nods. <H> nods after a moment.
+
+<E He> sits. The fire is on <E his> face, and <E he> does not look away. The camp goes on around <E him>, and nobody asks anything more, not yet.
 #10 "Why are you here?"
 #15 "How can you help us?"
 
