@@ -74,7 +74,7 @@
 *F: harmony
 *G: divinity, -harmony
 *H: magic
-// A young stranger comes up the beach, spent and winded, and stops at the edge of your camp. <E He> asks to stay, says <E he> is not asking for a share, <E he> will work.
+// A young stranger approaches, and stops at the edge of your camp. <F> greets them. After a chat and introductions <F> invites them in. <E He> asks to stay, says <E he> is not asking for charity, <E he> will work.
 // <E He> is fed up and determined: <E he> has walked out of <E his> father's camp this morning and will not go back.
 // <F> tells <E him> to sit by the fire, and calls for water for <E him>. The others agree. <E He> sits.
 #10 "Why are you here?"
