@@ -21,7 +21,7 @@
 *F: harmony
 *G: divinity, -harmony
 *H: magic
-The afternoon is half gone, the light gone flat and low, when a young stranger comes into view, walking steady but spent. At the edge of your camp, where your things lie out in their order, <E he> stops and stands.
+The afternoon is half gone, the light gone flat and low, when a young stranger comes into view, walking steady but spent. At the edge of your camp, <E he> stops and stands.
 
 <F> is up and on <F his> feet first. "Welcome to the fire," <F> says, and gives <F his> own name first. "You have come a long way."
 
