@@ -91,7 +91,7 @@ So the afternoon is yours, and the camp takes it back, and the fire is fed, and 
 §27
 You go on looking. Camp to camp, path after path, the name over every fire. Nobody has seen him, nobody has heard of him, and the answers get shorter the further the light goes. By the time you and <H> turn for home, the last of the light is grey on the land, and you go at a run.
 You come into your camp after dark, and the sound of it reaches you before the sight does. The stores are torn open. Food lies scattered and spoiled across the ground, stamped in, ruined past saving. <F> sits holding an arm that sits wrong, and <G> is bleeding from the temple and still on <G his> feet. Tyrolf is gone.
-<E> is bruised across the face and still standing, and tells it plainly. "He came in over the dunes. I have never seen a man go berserk the way he did. He wrecked what he could reach, swore revenge, and went. It took all of us to put him off, and he is old."
+<E> is bruised across the face and still standing, and tells it plainly. "He came in out of the dark. I have never seen a man go berserk the way he did. He wrecked what he could reach, swore revenge, and went. It took all of us to put him off, and he is old."
 Then, without waiting to be asked: "Give me work. I will help."
 [person F health -40]
 [person G health -25]
@@ -158,7 +158,7 @@ He turns to <E>, and his voice drops into something almost gentle. "There is a d
 He goes the way he came, without hurry, and does not look back at <E> at all. The camp stands where it is while he goes, and his footprints lead away behind him, a long line in the ground.
 [bool tyrolfenemy true]
 [join E]
-[log <E> came out of the dunes and stayed with the camp.]
+[log <E> came asking for shelter and stayed with the camp.]
 
 §52
 You raise your fists, and the words are still in the air when he moves, faster than an old man should, and it is <F> he goes for.
@@ -177,7 +177,7 @@ It is not done, and the whole camp heard him say it. Two of your own sit on the 
 [person H health -40]
 [bool tyrolfenemy true]
 [join E]
-[log <E> came out of the dunes and stayed with the camp.]
+[log <E> came asking for shelter and stayed with the camp.]
 
 §60
 You speak before anyone's temper can get there first.
@@ -196,7 +196,7 @@ He tucks the coin away, lifts the baskets, and goes off without looking back, ri
 [var silver -2]
 [var food -2]
 [join E]
-[log <E> came out of the dunes and stayed with the camp.]
+[log <E> came asking for shelter and stayed with the camp.]
 
 §62
 There is not enough in your palm to be called an offer, and Tyrolf knocks it out of your hand, and while you are finding your footing he has the food up, and the rest of it kicked across the ground.
@@ -219,7 +219,7 @@ Tyrolf scrambles back and away, and the fear in his face is new. "Thieves," he s
 He goes, fast now, an old man with a long head start, and the camp lets him go and does not follow.
 [bool tyrolfenemy true]
 [join E]
-[log <E> came out of the dunes and stayed with the camp.]
+[log <E> came asking for shelter and stayed with the camp.]
 
 §64
 You do not move, and the swing lands.
@@ -230,7 +230,7 @@ Nobody answers <G>, and <G> goes off alone to wash the blade, and does it slowly
 There is a hole to dig before evening now, and it is the wrong kind of work for a camp this size.
 [person G attitude -5]
 [join E]
-[log <E> came out of the dunes and stayed with the camp.]
+[log <E> came asking for shelter and stayed with the camp.]
 
 §65
 You do not wait on steel or silver: you go at him together, all of you at once, hands and noise and numbers, and an old man alone in front of a whole angry camp is only an old man after all.
@@ -240,7 +240,7 @@ Then he calls it to you: "Keep the runaway. I will come back for what is mine, a
 The voice carries all the way back to the fire, and there is nothing hollow in it.
 [bool tyrolfenemy true]
 [join E]
-[log <E> came out of the dunes and stayed with the camp.]
+[log <E> came asking for shelter and stayed with the camp.]
 
 §70
 It comes to blows fast, and the blows are quick and ugly: arm's length, half on the ground, no order to it at all.
@@ -251,4 +251,4 @@ It is not done, and the whole camp heard him say it. <F> sits bent around <F his
 [person F health -85]
 [bool tyrolfenemy true]
 [join E]
-[log <E> came out of the dunes and stayed with the camp.]
+[log <E> came asking for shelter and stayed with the camp.]
