@@ -1,5 +1,6 @@
 
 
+
 // text/workinprogress/runaway2.txt
 // Rewrite of runaway.txt (kept until this rewrite is complete, then replaced).
 // Phase 1: outline. Not yet registered in pool.txt; the old runaway.txt stays
@@ -73,10 +74,9 @@
 *F: harmony
 *G: divinity, -harmony
 *H: magic
-The afternoon light lies flat on the water when a stranger comes up the beach, walking now, though the walking has the look of a run spent. Sand sticks to <E his> legs to the knee, and <E his> breathing is loud across the last stretch of firm sand.
-<E He> stops at the edge of your camp, where the tide-worn things of yours are laid out in some order.
-"I am not asking for a share," <E he> says. "I will work. Only let me stay."
-<E He> is young, and fed up in a way this beach has seen before, and there is no waiting in <E him> for a second asking. <F> is the first to move, and does not ask anyone's leave for it. "Sit by the fire. The water is yours too." <F> calls the others over, and they make room without a word, all of it before you have given yours.
+// A young stranger comes up the beach, spent and winded, and stops at the edge of your camp. <E He> asks to stay, says <E he> is not asking for a share, <E he> will work.
+// <E He> is fed up and determined: <E he> has walked out of <E his> father's camp this morning and will not go back.
+// <F> tells <E him> to sit by the fire, and calls for water for <E him>. The others agree. <E He> sits.
 #10 "Why are you here?"
 #15 "How can you help us?"
 
