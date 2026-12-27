@@ -1,4 +1,3 @@
-
 // text/workinprogress/runaway2.txt
 // Rewrite of runaway.txt. Not registered in pool.txt; the old runaway.txt stays
 // active until this file is finished and swapped in.
@@ -22,9 +21,19 @@
 *F: harmony
 *G: divinity, -harmony
 *H: magic
-// A young stranger approaches, and stops at the edge of your camp. <F> greets them. After a chat and introductions <F> invites them in. <E He> asks to stay, says <E he> is not asking for charity, <E he> will work.
-// <E He> is fed up and determined: <E he> has walked out of <E his> father's camp this morning and will not go back.
-// <F> tells <E him> to sit by the fire, and calls for water for <E him>. The others agree. <E He> sits.
+The afternoon is wearing thin, the light pale on the ground and the wind easy between the fires. Smoke stands over the camp in thin lines above the lean-tos, and around you the small work of the camp goes on: someone mends a line, someone splits kindling, voices go back and forth over the fire. You watch from your place by the fire when a young stranger comes into view, walking toward the camp with the set of a person who has already decided to arrive. <E His> clothes are dusty to the knee, and <E his> pack is small, tied at the shoulder.
+
+At the edge of the camp <E he> stops and stands, looking in. <F> is on <F his> feet first and comes out to meet <E him>. "Welcome," <F> says. "I am <F>." The stranger gives <E his> name, and <F> repeats the welcome wider, to the whole camp. "Who are you walking with?" <F> asks.
+
+"No one," <E he> says. "I walked out of my father's camp this morning."
+
+The fire ticks. <F> does not look surprised. "Then come in," <F> says. "Sit by the fire. You are welcome here."
+
+<E He> does not sit yet. "I am asking to stay," <E he> says, and the words are plain, with no pleading in them and no joking either. "Not for charity. I will work for it." Then, quieter: "I am not going back. There is nothing there but orders, and I am done taking them."
+
+<F> nods once. "Then sit by the fire," <F> says. "There is water." <F> calls for it, and a cup is filled from the pot and carried over, and set down beside <E him>. Around the fire the others look up from their work, and no one objects; someone shifts a log and makes room on it, and the nod goes round the others, one after another.
+
+<E He> sits. The fire is on <E his> face, and <E he> looks at it a long moment. The camp goes on around <E him>, and nobody asks anything more, not yet.
 #10 "Why are you here?"
 #15 "How can you help us?"
 
