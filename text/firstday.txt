@@ -4,36 +4,10 @@
 // [event firstday 1] at the end of text/intro.txt, so the first day begins the
 // next morning, after the daily update.
 //
-// Stage 1 - Outline:
-// When: The morning after the night ashore, after the wreck of the boat on the reef.
-// Why: Establish the resource management and worker allocation mechanics of the game. Strategy over story.
-// What: The five friends have next to nothing; the player must get them through the first day and divide the work.
-// How: Search the beach, ask the other families for help, or make do with what they have; then focus the work on the short or the long term.
-// But: Nobody shares without payment, wood is scarce, food is scarce, and every hand spent on one thing is missing from another.
-// Who: The five friends, including the player. The friends cannot agree, so the player allocates the work. The person with the life trait always forages, so the work is given out around them.
-// Finally: The day's work is divided; the foraging trip waits in the low-priority pool (text/pool.txt), and day 2 most likely plays the finished construction.
-//
-// Stage 2 - Structure:
-// Main path: §1 -> §40 the work focus -> §50 or §60 -> the ending sections.
-// Main decision in §1: search the beach, ask the other families for help, make do, or decide tomorrow (§70).
-// §10 search the beach (+1 wood). §20 ask for help: refused, but planks for silver; §21 buy the planks (needs silver). §30 make do.
-// §10 can also give the day to rest: §73 (A cuts wood and C forages anyway at an attitude cost; B and D rest; supper ends the day).
-// Work focus in §40: short term (§50) or long term (§60 with wood / §68 without wood).
-// Short term: B, C and D forage; with wood, A builds (§51); with no wood, A cuts wood (§58) or forages too (§59).
-// Long term: A builds; choose the building (§60), then B's work (§61 -> §62 build / §63 cut wood), then D's work (cut wood or forage); endings §64-§67. C always forages.
-// Long term without wood (§68): A and B cut wood, planning to build tomorrow; C and D forage.
-// §70: the decision is put off; the friends explore the new land (the grove) and carry back what it gives:
-// §71 berries = food first (+2 food, +1 wood, bounty -2), §72 deadfall branches = wood first (+2 wood, +1 food, bounty -1).
-// Nobody is assigned to any work; they rest after coming back.
-// Endings: choiceless sections end the dialog.
-//
-// Stage 5 - Prose: all section text rewritten in the final style; effects, choices and structure unchanged.
-// Redone per the amended guide: scenes and quoted dialogue instead of summary, at least 100 words per section.
-// Stage 6 - State: the intro's grab choices echo here. §1 names what was saved (axe / oar / silver / buried catch),
-// §10 knows the salvaged deck planks (planks bool, with [var wood 1] from intro §69), §20 knows the silver,
-// and the forage endings know the buried catch (§58, §59, §64-§68). Everything else stays state-neutral.
-// Stage 7 - Final: per-section basic-text descriptions removed (amended guide: phase-3 basic text goes once the prose is finished);
-// phase-6 variation (<?a;b>) and trait-personality (<X -trait?>) tags present; sections within the 100-500 word bounds.
+// State carried in from the intro: §1 names what was saved (axe / oar / silver /
+// buried catch), §10 knows the salvaged deck planks (planks bool, with [var wood 1]
+// from intro §69), §20 knows the silver, and the forage endings know the buried
+// catch (§58, §59, §64-§68). Everything else stays state-neutral.
 
 *A: divinity
 *B: magic

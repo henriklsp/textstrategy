@@ -1,76 +1,20 @@
-
-
-
-
-
-
 // text/workinprogress/runaway2.txt
-// Rewrite of runaway.txt (kept until this rewrite is complete, then replaced).
-// Phase 1: outline. Not yet registered in pool.txt; the old runaway.txt stays
+// Rewrite of runaway.txt. Not registered in pool.txt; the old runaway.txt stays
 // active until this file is finished and swapped in.
-
-// When: an idle day, once - the lowest-priority pool event.
-// Why: the survivors from the boat are no longer a cohesive group, but scattered
-//   in individual groups and families. This event is the first chance for the
-//   player to expand their group at the expense of someone else's. A new
-//   character is introduced and potentially a new enemy. Also likely the first
-//   risk of serious injury.
-// What: a young stranger arrives, spent and winded, and asks to stay: <E he>
-//   has walked out on <E his> father, not fleeing a death threat but plain fed
-//   up and determined not to go back. The father is Tyrolf, once nicknamed
-//   "Tyrolf Battleflame", a feared and brutal warrior who killed <E his>
-//   mother's first husband in a duel - the resentment of that has never died
-//   out of the family. Now he is a feeble and angry old man with a stick, a
-//   violent bully who has lost everything. He follows at a hard walk, furious,
-//   and at the edge of the camp demands <E his> child back.
-// How: send <E him> back and stay out of it; or stand between them and settle it -
-//   with a threat, with silver, or with force.
-// But: every way out has a price - paying feeds a grievance and empties the
-//   camp's stores, mercy invites a beating, sending <E him> back costs the camp's
-//   soul, and the camp's hard corner may answer in blood if the player lets it.
-// Who: the runaway (a generated newcomer, random gender, with everything to
-//   gain), Tyrolf (wants what he calls his, has never once given anything
-//   away, and trades today on a name the camp may still remember), the camp's
-//   harmony voice against its hard, proud corner; the player's word is the
-//   only one the whole camp waits on.
-// Finally: the runaway joins or is sent back; the old man leaves satisfied,
-//   paid off, beaten and vengeful, or dead by the camp's own hand; the
-//   tyrolfenemy bool is set by every outcome that leaves him alive and angry,
-//   and the camp's harmony character is displeased when the runaway is turned
-//   away.
-
-// Phase 2 - Structure.
-// Event prerequisites: none (pool event, gated by pool.txt registration).
-// Main path: §1 arrival (the harmony voice invites <E him> in, the others
-//   agree) -> §10 why <E he> is here (<H> recognizes the name and predicts
-//   trouble) -> §25 the search for Tyrolf's camp -> §40 the furious argument at
-//   the camp edge (main decision).
-// Main decision (§40): send <E him> back with <E his> father, or stand between
-//   them. The choice is the camp's first act as something more than survivors.
-// Consequences of the main decision:
-//   §41 - <E> is sent back; he leaves satisfied; the camp's harmony voice
-//         grieves quietly (no tyrolfenemy).
-//   §42 - Tyrolf states his claim; sub-decision: threat, payment, or force.
-// Alternative endings: §31 (the word taken back) and §27 (the too-late search)
-//   lead away from the main path to their own endings.
-// Phase 4: full dialog tree. Renumbered for rising paths (argument §40,
-//   rejection §41, claim §42). Ask-chain §11-§12, skills chat §15 (trait-
-//   dependent), commit §26 (camp only) with its bad alternative §31. §25: head
-//   back, or the continued search ending §27 (too late: injuries, spoiled food,
-//   revenge sworn). §60 gates on silver (2, the bribe price). Every section has
-//   two or three choices, every ending is choiceless; no loop-backs.
-
-// Phase 5 - Prose: complete rewrite per how to write event text.txt (stage 5).
-// Roles: E = the runaway, a generated newcomer (*E: new, random gender), never
-//   picked from the cast; F = the camp's harmony voice; G = the camp's hard
-//   corner (positive divinity, negative harmony), whose armed hand is the
-//   murder beat in §62-§64; H = the camp's information voice (magic), who
-//   recognizes the Battleflame name, predicts trouble, and goes along to
-//   Tyrolf's camp.
-// Voices: F (harmony) and G (divinity, -harmony) hold opposite traits and
-//   opposite opinions - F wants the situation resolved peacefully, G is a hawk
-//   eager for a fight; H asks curious questions, states facts, and thinks
-//   out loud. The player is mostly silent; these three carry the camp's talk.
+// Pool event: an idle day, once. Event prerequisites: none (gated by pool.txt).
+//
+// Roles and voices:
+// E = the runaway, a generated newcomer (*E: new, random gender), never from the cast.
+// F = the camp's harmony voice: wants the situation resolved peacefully.
+// G = the camp's hard corner (divinity, -harmony): a hawk eager for a fight;
+//   its armed hand is the murder beat in §62-§64.
+// H = the camp's information voice (magic): asks curious questions, states facts,
+//   thinks out loud; recognizes the Battleflame name and predicts trouble.
+// The player is mostly silent; these three carry the camp's talk.
+//
+// Tyrolf: once "Tyrolf Battleflame", now a feeble and angry old man with a stick,
+// who has never once let anything go. The tyrolfenemy bool is set by every
+// outcome that leaves him alive and angry (§27, §51, §53, §63, §65, §70).
 
 §1
 *E: new
