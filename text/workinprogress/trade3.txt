@@ -19,8 +19,9 @@
 // What: Thyri buys split wood for the far-end camps (old people, wet
 //   ground, no hatchets) at a good price, and sells copper goods (a ladle,
 //   rivets, a bowl) at the standard 2 silver for 2 coins' worth.
-// How: she and <E> state the prices; the player sells two or four stacks,
-//   buys her copper, or refuses.
+// How: one scene - she arrives, opens the bundle, states the prices, and
+//   <E> answers; the player sells two or four stacks, buys her copper, or
+//   refuses (arrival and offer are one section per Henrik, 2026-12-28).
 // But: the wood is the camp's building stock as much as its firewood, and
 //   the grove does not regrow in a day.
 // Who: Thyri, a background figure: she trades and leaves. <E> carries the
@@ -34,20 +35,13 @@
 
 §1
 The afternoon is half gone when Thyri tops the rise out of the south, the cloth bundle on her back and a coil of rope over one shoulder, and the camp knows her walk now the way it knows the weather coming.
-She is thinner than the last visit, or maybe only more worn; the coast does that to a walker in any season. She comes down the slope with the same careful walk and stops at the same distance, and nobody needs to be told who she is.
-"Wood," she says, before anything else, and lets the word sit. "This camp cuts wood. I have seen the stacks from the rise. The camps at the far end of the coast cannot say the same: old people, wet ground, no trees worth the name and no hatchet to take what stands. They burn driftwood when the sea gives it, and the sea has been mean." She sets the bundle down. "I carry what the camps with hatchets can spare to the camps without. Silver for it, or copper goods against silver, whichever way the camp wants the trade to lean."
-<E> is at your shoulder, and this time the whole camp expects it.
-[bool mettrader3 true]
-#10 Hear her offer
-
-§10
-"Show me," you say, and she kneels and opens the cloth.
-The silver comes out first, fewer coins this visit and each one placed where the sun can see it, and beneath it, wrapped in wool, copper goods: a ladle with a long handle, a small coil of copper rivets, a hammered bowl. She lays them out in their line, and puts nothing on top of anything.
-"Two stacks of wood, one silver coin," she says. "Four stacks, two coins. Anybody with a hatchet calls that a good price, and anybody without one calls it the only price. I sell dear at the far end and I buy honest here, because this is the camp I come back to." She folds her hands in her lap. "And the copper is two coins' worth for two silver, if the camp would rather hold metal than coin. The ladle and the rivets and the bowl, all told."
-"The camp cuts its own wood," <E> says quietly, beside you. "Wood is the cheapest thing this camp owns, and silver is not."
+She is thinner than the last visit, or maybe only more worn; the coast does that to a walker in any season. She comes down the slope with the same careful walk and stops at the same distance, and nobody needs to be told who she is. She kneels without being asked, and opens the cloth with the same unhurried care as ever. The silver comes out first, fewer coins this visit and each one placed where the sun can see it, and beneath it, wrapped in wool, copper goods: a ladle with a long handle, a small coil of copper rivets, a hammered bowl. She lays each thing out where the sun can see it, and puts nothing on top of anything.
+"I have come to buy wood," she says. "This camp cuts wood; I have seen the stacks from the rise. The camps at the far end of the coast cannot say the same: old people, wet ground, no trees worth the name and no hatchet to take what stands. They burn driftwood when the sea gives it, and the sea has been mean. So I carry what the camps with hatchets can spare to the camps without. Two stacks of wood, one silver coin. Four stacks, two coins. Anybody with a hatchet calls that a good price, and anybody without one calls it the only price; I sell dear at the far end and I buy honest here, because this is the camp I come back to." She folds her hands in her lap. "And the copper is two coins' worth for two silver, if the camp would rather hold metal than coin. The ladle and the rivets and the bowl, all told."
+"The camp cuts its own wood," <E> says quietly, at your shoulder. "Wood is the cheapest thing this camp owns, and silver is not."
 "Then we agree," she says, "which is the best hour of my working day."
 <silver 2?<E> tips a head toward the copper, low, meant for you alone: "The metal is honest, and two for two is fair, if we want it.";You have no two coins to meet her price for the metal, and <E> lets the copper lie where it is.>
 The afternoon waits on your word, the same as it ever does.
+[bool mettrader3 true]
 #20 (wood 2?) Sell two stacks of wood for one silver coin
 #21 (wood 4?) Sell four stacks of wood for the two silver coins
 #22 (silver 2?) Buy two coins' worth of her copper items for two silver coins

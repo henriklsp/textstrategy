@@ -19,8 +19,9 @@
 // What: Thyri sells two rough-cast iron bars (from before the crossing, her
 //   family's hoard) for two silver, and buys one finished weapon for four
 //   silver, to carry to the afraid camps down the coast.
-// How: she and <E> state the prices; the player sells a weapon, buys the
-//   iron, or refuses.
+// How: one scene - she arrives, opens the bundle, states the prices, and
+//   <E> answers; the player sells a weapon, buys the iron, or refuses
+//   (arrival and offer are one section per Henrik, 2026-12-28).
 // But: a weapon sold is a weapon the camp no longer holds, and iron without
 //   a smith is a beginning of a thing rather than the thing.
 // Who: Thyri, a background figure: she trades and leaves. <E> carries the
@@ -34,20 +35,13 @@
 
 §1
 Thyri comes over the rise out of the south with the bundle riding light, and the lightness of it is the first strange thing; the second is the shape under the cloth, long and square-cornered, nothing in it that rattles.
-She comes down the slope with the same careful walk, and stops at the same distance, and this time she stands a moment before speaking, the way a trader stands when the offer is not the usual kind.
-"Iron," she says. "My family came off the boat with bars of it, from before the crossing, and the bars are still ours. But the craft went down with the smith, and none of us has it. We have iron and cannot make it anything." She lets the bundle down. "And every camp on this coast wants weapons, finished ones, and would pay for them. So: I sell the raw bars to camps that will work them, and I buy finished weapons for the camps that cannot. Silver either way, or the iron against it."
-At your shoulder, <E> is quiet a moment before speaking, and the camp lets the silence be.
-[bool mettrader4 true]
-#10 Hear her offer
-
-§10
-"Show me," you say, and she kneels and opens the cloth.
-Two bars of iron, dark and rough-cast, one laid beside the other on the sand, and under them a small purse of silver coins, fewer than any visit before. She does not display the goods this time; she lets the iron say what it is.
-"Two bars, two silver," she says. "That is the honest weight of it. The Empire prices iron higher, they say, but the Empire is a sea away." She folds her hands in her lap. "And if the camp has a weapon to spare, I will pay four silver for the piece, finished and whole. There are camps down the coast that would give more, if they had more to give."
-"Four silver is a weapon's true price," <E> says quietly, beside you, "and a weapon is not a thing this camp has to spare." A pause, and then, low, meant for you alone: "It is also not a thing this camp cannot replace."
+She comes down the slope with the same careful walk, and stops at the same distance, and kneels without being asked, and opens the cloth. Two bars of iron, dark and rough-cast, one laid beside the other on the sand, and under them a small purse of silver coins, fewer than any visit before. She does not display the goods this time; she lets the iron say what it is.
+"I have come to trade iron," she says. "My family came off the boat with bars of it, from before the crossing, and the bars are still ours. But the craft went down with the smith, and none of us has it. We have iron and cannot make it anything. So: two bars for two silver, the honest weight of it; the Empire prices iron higher, they say, but the Empire is a sea away. And every camp on this coast wants weapons, finished ones. If the camp has a weapon to spare, I will pay four silver for the piece, finished and whole. There are camps down the coast that would give more, if they had more to give."
+"Four silver is a weapon's true price," <E> says quietly, at your shoulder, "and a weapon is not a thing this camp has to spare." A pause, and then, low, meant for you alone: "It is also not a thing this camp cannot replace."
 "Then the camp knows what it owns," she says, "better than most. The offer stands either way."
 <silver 2?<E> tips a head toward the bars, low, meant for you alone: "Two for two is honest iron. If we ever build a smithy of our own, that is the start of it.";You have no two coins for her iron, and <E> lets the bars lie where they are.>
 The afternoon waits on your word.
+[bool mettrader4 true]
 #20 (weapons 1?) Sell one weapon for the four silver coins
 #21 (silver 2?) Buy two iron bars for two silver coins
 #23 Send her off with nothing
