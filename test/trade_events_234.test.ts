@@ -22,6 +22,7 @@ interface EndingSpec {
 
 interface EventSpec {
     name: string;
+    hub?: string; // trade2 has no hub section: arrival and offer are one section (Henrik, 2026-12-28)
     bool: string;
     day: number;
     buyChoices: EndingSpec[]; // she buys these goods from the camp
@@ -43,6 +44,7 @@ const SPECS: EventSpec[] = [
     },
     {
         name: 'workinprogress/trade3',
+        hub: 'Hear her offer',
         bool: 'mettrader3',
         day: 8,
         buyChoices: [
@@ -54,6 +56,7 @@ const SPECS: EventSpec[] = [
     },
     {
         name: 'workinprogress/trade4',
+        hub: 'Hear her offer',
         bool: 'mettrader4',
         day: 12,
         buyChoices: [
@@ -92,6 +95,11 @@ const pick = (gameLoop: GameLoop, fragment: string): void => {
 const hasChoice = (gameLoop: GameLoop, fragment: string): boolean =>
     gameLoop.getCurrentDialog()!.getCurrentChoices()
         .some(c => c.getText().includes(fragment));
+
+// trade2's offer lives in its arrival section, so there is no hub choice to pick
+const pickHub = (gameLoop: GameLoop, spec: EventSpec): void => {
+    if (spec.hub) pick(gameLoop, spec.hub);
+};
 
 describe('Trade events 2-4: files, prerequisites and pool gating', () => {
     for (const spec of SPECS) {
@@ -182,7 +190,7 @@ describe('Trade events 2-4: choice gating and outcomes', () => {
             test(`${spec.name}: "${ending.pick}" applies the exact deltas, sets ${spec.bool}, and logs one entry`, async () => {
                 const resources = { ...BASE, silver: 2 };
                 const { gameLoop, dataModel } = await setup(spec, resources);
-                pick(gameLoop, 'Hear her offer');
+                pickHub(gameLoop, spec);
                 pick(gameLoop, ending.pick);
                 expect(gameLoop.getCurrentDialog()!.getCurrentChoices()).toEqual([]); // choiceless ending
                 gameLoop.endCurrentDialog();
@@ -197,7 +205,7 @@ describe('Trade events 2-4: choice gating and outcomes', () => {
         test(`${spec.name}: refusing changes nothing except ${spec.bool} and a log entry`, async () => {
             const resources = { ...BASE, silver: 2 };
             const { gameLoop, dataModel } = await setup(spec, resources);
-            pick(gameLoop, 'Hear her offer');
+            pickHub(gameLoop, spec);
             pick(gameLoop, spec.refuseFragment);
             gameLoop.endCurrentDialog();
             for (const resource of ['food', 'wood', 'silver', 'copper', 'weapons', 'iron']) {
@@ -210,7 +218,7 @@ describe('Trade events 2-4: choice gating and outcomes', () => {
         test(`${spec.name}: resource-poor gates hide the buy-good choices and silver hides the buy-her-goods choice`, async () => {
             const poor = { ...BASE, silver: 0, food: 0, wood: 0, weapons: 0 };
             const { gameLoop } = await setup(spec, poor);
-            pick(gameLoop, 'Hear her offer');
+            pickHub(gameLoop, spec);
             for (const ending of spec.buyChoices) {
                 expect(hasChoice(gameLoop, ending.pick)).toBe(false);
             }
@@ -223,7 +231,7 @@ describe('Trade events 2-4: choice gating and outcomes', () => {
             const gate = spec.buyChoices[spec.buyChoices.length - 1].gate!;
             const resources = { ...BASE, silver: 0, [gate.resource]: gate.value };
             const { gameLoop, dataModel } = await setup(spec, resources);
-            pick(gameLoop, 'Hear her offer');
+            pickHub(gameLoop, spec);
             pick(gameLoop, spec.buyChoices[spec.buyChoices.length - 1].pick);
             gameLoop.endCurrentDialog();
             expect(dataModel.get(gate.resource)).toBe(0);
@@ -231,12 +239,12 @@ describe('Trade events 2-4: choice gating and outcomes', () => {
 
         test(`${spec.name}: the negotiation renders differently with and without two silver, with no raw tags`, async () => {
             const poor = await setup(spec, { ...BASE, silver: 0 });
-            pick(poor.gameLoop, 'Hear her offer');
+            pickHub(poor.gameLoop, spec);
             const poorText = poor.gameLoop.getCurrentDialog()!.getCurrentText();
             poor.gameLoop.endCurrentDialog();
 
             const rich = await setup(spec, { ...BASE, silver: 2 });
-            pick(rich.gameLoop, 'Hear her offer');
+            pickHub(rich.gameLoop, spec);
             const richText = rich.gameLoop.getCurrentDialog()!.getCurrentText();
             rich.gameLoop.endCurrentDialog();
 

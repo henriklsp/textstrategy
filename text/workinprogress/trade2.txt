@@ -20,8 +20,9 @@
 //   coast), so she pays well for baskets: 2 silver for one, 3 for two. She
 //   also sells copper goods (a pan, boat nails; the arm-ring stays) at the
 //   standard 2 silver for 2 coins' worth.
-// How: she and <E> state the prices plainly; the player sells one or two
-//   baskets, buys her copper, or refuses.
+// How: one scene - she arrives, opens the bundle, states the prices, and
+//   <E> answers; the player sells one or two baskets, buys her copper, or
+//   refuses (arrival and offer are one section per Henrik, 2026-12-28).
 // But: the baskets are the camp's margin, and wood - which she will want
 //   another visit - is the thing the camp owns for free.
 // Who: Thyri, a background figure (no cast role, no join): she trades and
@@ -36,19 +37,13 @@
 §1
 The afternoon is half gone when a figure tops the rise out of the south, and you know the walk before you know the face: one slow step set before the next, a cloth bundle riding her back. Thyri, of the camp past the point. She came this way once before, and the camp watches her come again, down the slope and across the flat ground, and she stops at the same careful distance as the last time.
 She is not starving now. That is the first thing anybody sees, and <E> says it low, beside you, before she has finished the slope: "She walks the walk of somebody who eats." The frame has filled in a little. The bundle rides a straighter back, and her eyes go over the camp the way a trader's eyes go, counting, not begging.
-"Thyri," she says again, by way of a greeting, and sets the bundle down without untying it. "The camp past the point still stands. I still walk the coast. The walking feeds us now, mine and the smith's at the far end, and I have learned what a camp wants before it knows it wants it." She looks at the drying racks a moment longer than the rest of the camp. "This camp wants silver, or will. And I want baskets. I pay well for baskets, this season."
-At your shoulder <E> has appeared, quietly, and this time you are half waiting for it.
-[bool mettrader2 true]
-#10 Hear her offer
-
-§10
-"Show me," you say, and she kneels and opens the cloth with the same unhurried care as the first time.
-The silver comes out first, counted into the sand where the sun can see it, and beneath it, wrapped in wool, copper goods: a pan with a swinging handle, a bundle of boat nails, an arm-ring worked in bands. She lays each thing out where the sun can see it, and puts nothing on top of anything.
-"One basket, two silver," she says. "Two baskets, three. That is better than the camps south of here will do, and I will tell you why. Food is dear this season. The wet took stores all down the coast, not only ours, and everybody with baskets to spare is sitting on them. I am not sitting on mine." She folds her hands in her lap. "And the copper is two coins' worth for two silver, if silver is what you would rather keep in hand. The smith at the far end asks the same and weighs lighter."
+"Thyri," she says again, by way of a greeting, and kneels without being asked, and opens the cloth with the same unhurried care as the first time. The silver comes out first, counted into the sand where the sun can see it, and beneath it, wrapped in wool, copper goods: a pan with a swinging handle, a bundle of boat nails, an arm-ring worked in bands. She lays each thing out where the sun can see it, and puts nothing on top of anything.
+"I have come to buy food," she says. "Food is dear this season. The wet took stores all down the coast, not only ours, and everybody with baskets to spare is sitting on them. I am not sitting on mine. Two silver for one basket, three for two: that is better than the camps south of here will do." She folds her hands in her lap. "And the copper is two coins' worth for two silver, if silver is what you would rather keep in hand. The smith at the far end asks the same and weighs lighter."
 "The racks hold <food amount>," <E> says quietly, beside you, and lets the number do the arguing. "Silver keeps. Baskets keep only until the eating."
 "Then we are agreed on what everything costs," she says, "and the only question left is what this camp can spare."
 <silver 2?<E> tips a head toward the copper, low, meant for you alone: "The metal is honest, and two coins for two is fair, if we want it.";You have no two coins to meet her price for the metal, and <E> lets the copper lie where it is.>
 The afternoon waits on your word, and the goods wait in the sand.
+[bool mettrader2 true]
 #20 (food 1?) Sell one basket of food for the two silver coins
 #21 (food 2?) Sell two baskets of food for the three silver coins
 #22 (silver 2?) Buy two coins' worth of her copper items for two silver coins
