@@ -347,6 +347,30 @@ Context (EffectContext) provides role resolution, choice variable access, and ev
   future construction options.
   Every outcome sets the mettrader bool on arrival, trade or refusal alike:
   the recurring trade events gate on the encounter, not on a completed trade.
+- text/workinprogress/trade2.txt, trade3.txt and trade4.txt complete the
+  commissioned trade-event series (Henrik, 2026-12-27 scope ruling: all
+  three this cycle, in no particular order). Each is registered in the pool
+  manifest at the lowest priority and fires once on an idle day, gated by
+  TWO header prerequisites: event 1's mettrader bool plus its own currentDay
+  threshold (trade2 day 5, trade3 day 8, trade4 day 12). No event of the
+  series chains on another: when several visits are eligible, the pool's
+  random pick within the lowest tier decides which fires first. Per Henrik's
+  2026-12-27 pricing principle, Thyri offers GOOD prices for what she wants
+  to buy and STANDARD prices for what she sells, silver accepted both ways:
+  - trade2 (from day 5): she buys food (2 silver for 1 basket, 3 silver for
+    2) and sells 2 coins' worth of copper items for 2 silver (different
+    goods than event 1's; the arm-ring stays).
+  - trade3 (from day 8): she buys wood (1 silver for 2 stacks, 2 silver for
+    4, Henrik's exact numbers, a good price for a good the camp owns for
+    free) for the far-end camps that cannot cut their own, and sells
+    2 coins' worth of copper items for 2 silver.
+  - trade4 (from day 12): her family has iron but lacks the smithing craft
+    (Henrik's design), so she sells RAW iron bars (2 silver for 2 bars,
+    the standard rate) and buys one finished weapon at a good price
+    (4 silver, gated at zero weapons).
+  Each visit sets its own bool on arrival in every outcome (mettrader2,
+  mettrader3, mettrader4) so a future event may gate on a specific visit;
+  refusing is always allowed and costs nothing but the trade.
 - Standard exchange rate (canon, per Henrik, simple by design): one silver
   coin buys one basket of food, or one coin's worth of copper items. Gold and
   weapons are worth more than one silver coin; wood is not yet priced (Henrik
@@ -358,6 +382,14 @@ Context (EffectContext) provides role resolution, choice variable access, and ev
   offers sit slightly ABOVE it by Henrik's 2026-12-23 ruling - she is willing
   to pay a little extra for baskets of food once <E> has haggled her up from
   her opening offer (3 silver for 2 baskets, 4 silver for 3).
+  Trade3 lands wood's first price (Henrik, 2026-12-27): wood is generally
+  considered worthless - anyone with a hatchet can go out and chop some -
+  but occasionally someone without a hatchet, or without the strength to use
+  it, needs to buy it; Thyri's standing offer is 1 silver for 2 stacks
+  (2 silver for 4), a good price. Trade4 lands iron at the standard rate
+  (2 silver for 2 raw bars, sold by a family that cannot work the metal)
+  and weapons at 4 silver each, above the one-coin standard, per the
+  weapons-are-worth-more canon.
 
 ### Utility Classes
 - **DebugFormatter.ts**: Formats DataModel state for display.

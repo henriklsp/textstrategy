@@ -1,0 +1,88 @@
+// text/workinprogress/trade3.txt
+// Trade event 3 of the commissioned series (Henrik, 2026-12-20, series scope
+// and pairing ruled 2026-12-27): Thyri returns, this visit to BUY wood and
+// SELL copper items (different copper goods than event 1's and event 2's;
+// two coins' worth for two silver, the standard rate). Wood canon (Henrik,
+// 2026-12-27): wood is generally considered worthless - anyone with a
+// hatchet can go out and chop some - but occasionally someone without a
+// hatchet, or without the strength to use it, needs to buy it. So Thyri
+// pays a GOOD price for it here (1 silver for 2 stacks, 2 silver for 4,
+// Henrik's exact numbers) and carries it to the far-end camps that cannot
+// cut their own. Like the other visits, this event gates only on event 1's
+// mettrader bool plus its own currentDay threshold (day 8); the pool's
+// random-within-tier pick orders the eligible visits. mettrader3 is set on
+// arrival in every outcome for any future chaining.
+// When: an idle day, once, from day 8 on, and only after the camp has met
+//   Thyri (event 1's arrival).
+// Why: wood - the camp's cheapest possession - becomes trade goods, and the
+//   worthless-wood canon gets its first mechanical outing.
+// What: Thyri buys split wood for the far-end camps (old people, wet
+//   ground, no hatchets) at a good price, and sells copper goods (a ladle,
+//   rivets, a bowl) at the standard 2 silver for 2 coins' worth.
+// How: she and <E> state the prices; the player sells two or four stacks,
+//   buys her copper, or refuses.
+// But: the wood is the camp's building stock as much as its firewood, and
+//   the grove does not regrow in a day.
+// Who: Thyri, a background figure: she trades and leaves. <E> carries the
+//   camp's side of the bargain.
+// Finally: she leaves with wood or copper sold or nothing; the camp ends
+//   the day holding silver, copper, or its own stacks; mettrader3 is set on
+//   arrival in every outcome.
+(mettrader?)
+(currentDay 8?)
+*E: magic
+
+§1
+The afternoon is half gone when Thyri tops the rise out of the south, the cloth bundle on her back and a coil of rope over one shoulder, and the camp knows her walk now the way it knows the weather coming.
+She is thinner than the last visit, or maybe only more worn; the coast does that to a walker in any season. She comes down the slope with the same careful walk and stops at the same distance, and nobody needs to be told who she is.
+"Wood," she says, before anything else, and lets the word sit. "This camp cuts wood. I have seen the stacks from the rise. The camps at the far end of the coast cannot say the same: old people, wet ground, no trees worth the name and no hatchet to take what stands. They burn driftwood when the sea gives it, and the sea has been mean." She sets the bundle down. "I carry what the camps with hatchets can spare to the camps without. Silver for it, or copper goods against silver, whichever way the camp wants the trade to lean."
+<E> is at your shoulder, and this time the whole camp expects it.
+[bool mettrader3 true]
+#10 Hear her offer
+
+§10
+"Show me," you say, and she kneels and opens the cloth.
+The silver comes out first, fewer coins this visit and each one placed where the sun can see it, and beneath it, wrapped in wool, copper goods: a ladle with a long handle, a small coil of copper rivets, a hammered bowl. She lays them out in their line, and puts nothing on top of anything.
+"Two stacks of wood, one silver coin," she says. "Four stacks, two coins. Anybody with a hatchet calls that a good price, and anybody without one calls it the only price. I sell dear at the far end and I buy honest here, because this is the camp I come back to." She folds her hands in her lap. "And the copper is two coins' worth for two silver, if the camp would rather hold metal than coin. The ladle and the rivets and the bowl, all told."
+"The camp cuts its own wood," <E> says quietly, beside you. "Wood is the cheapest thing this camp owns, and silver is not."
+"Then we agree," she says, "which is the best hour of my working day."
+<silver 2?<E> tips a head toward the copper, low, meant for you alone: "The metal is honest, and two for two is fair, if we want it.";You have no two coins to meet her price for the metal, and <E> lets the copper lie where it is.>
+The afternoon waits on your word, the same as it ever does.
+#20 (wood 2?) Sell two stacks of wood for one silver coin
+#21 (wood 4?) Sell four stacks of wood for the two silver coins
+#22 (silver 2?) Buy two coins' worth of her copper items for two silver coins
+#23 Send her on with nothing
+
+§20
+"Two stacks," you say, and she nods and takes up one coin.
+The silver passes into your hand, one worn piece, lighter than it looks, and she watches you turn it once. Then you bring the wood: two stacks lashed with her rope, good dry split wood, and she sets them on the bundle frame and laces them tight beside the cloth. It is a heavy load for one walker, and she takes it standing, the way she takes everything.
+"The old woman at the far end will weep over this," she says. "She has cooked over wet roots since the spring storms took her roof. She will not weep over the coin I ask for it." She shoulders the whole of it, the rope creaking. "A good price, this camp. I said it before and it held true."
+Then she goes, over the rise and into the south, slow under the weight, and the camp stands easy, and the coin sits in your hand, thin and bright, paid for a thing the grove gives up for the swing of a hatchet.
+[var wood -2]
+[var silver 1]
+[log Thyri came to buy wood and left with two stacks.]
+
+§21
+"Four stacks, and the two silver," you say, and she stands, easier than she knelt.
+The coins come over one at a time, counted out loud, each named as it lands, and then the two of you build the load together: four stacks, lashed in two tiers on the bundle frame, balanced twice and lashed again, until it stands half a head taller than she does. She takes it up with a breath and a settling of the straps, and the rope groans and holds.
+"This is a week of someone else's cooking," she says from under the load. "The far-end camps will burn warm and pay warm, and the walking feeds us twice: once there, and once back." She looks back once at the stacks by the tree line, at what is left of them, and does not try to haggle any further over anything.
+Then she goes, over the rise and into the south, slow on the slope with the weight, and the camp turns back to its work, and the two coins sit in your hand, thin and bright, paid for deadfall the grove sheds for nothing.
+[var wood -4]
+[var silver 2]
+[log Thyri came to buy wood and left with four stacks.]
+
+§22
+"The copper," you say, and her hands still on the cloth.
+You set two silver coins where she can see them, and she looks at them, and at you, and takes her time about answering. "Two coins' worth," she says at last, and pushes the ladle, the rivets and the bowl across the sand together. "All three, that is the worth of it. A smith would ask three for the bowl alone, if there were a smith."
+"Then it is a fair trade," you agree, and <E> hands over the coins and takes the goods: a ladle that will reach the bottom of any pot the camp owns, rivets for a boat that does not exist yet, a bowl that rings when it is set down, honest weight, all three.
+She tucks the silver away somewhere out of sight and pulls the bundle straps tight. "The far-end camps will try to buy the bowl off me before I am through the door," she says, and there is almost a smile in it. Then she is gone, over the rise and into the south, and the copper is here, and there is a day ahead when the camp will be glad of it.
+[var silver -2]
+[var copper 2]
+[log Thyri sold two coins' worth of copper goods for two silver coins.]
+
+§23
+"No," you say, and she does not argue it.
+The coins and the copper go back into the cloth in the order they came out, the knots retied the way they were tied, and none of it is done quickly.
+"There are camps north of here with more wood than they know what to do with," she says, rising, and shoulders the bundle. "I will try them, and the walking is the same walking." She takes the slope, one slow step set before the next, and she does not look back at the stacks.
+<E> watches her over the top of the rise, and then says, only to you: "Wood for silver is a trade the grove makes for us. The next time she comes, the price will not be better." The afternoon stands easy, and the camp keeps what it keeps.
+[log Thyri came to buy wood and left with nothing.]

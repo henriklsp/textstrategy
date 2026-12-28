@@ -16,12 +16,22 @@ describe('Pool manifest parsing', () => {
         expect(gameLoop.getPool()).toEqual([]);
     });
 
-    test('the game pool manifest registers the foraging trip and the trade event at the lowest priority', async () => {
+    test('the game pool manifest registers the foraging trip and the trade events at the lowest priority', async () => {
         const gameLoop = new GameLoop({ show: () => {} });
         await gameLoop.loadPoolManifest('text/pool.txt');
         // Listed without a priority header: lowest priority, fired on an idle day.
         // The runaway event was removed from the pool per Henrik (2026-12-22).
-        expect(gameLoop.getPool()).toEqual(['workinprogress/foraging', 'workinprogress/trade']);
+        // The trade events 2-4 (the returning Thyri, Henrik's commissioned
+        // series, 2026-12-20/27) sit alongside event 1; each gates on the
+        // mettrader bool plus its own currentDay threshold, so their order
+        // among themselves is the pool's random-within-tier pick.
+        expect(gameLoop.getPool()).toEqual([
+            'workinprogress/foraging',
+            'workinprogress/trade',
+            'workinprogress/trade2',
+            'workinprogress/trade3',
+            'workinprogress/trade4',
+        ]);
     });
 });
 
