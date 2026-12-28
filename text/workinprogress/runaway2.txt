@@ -46,7 +46,9 @@ The fire ticks. <F> does not look surprised. "Then come in," <F> says. "Sit by t
 "This morning," <E he> says. "I took my own bundle and I walked out. His orders, his errands, his temper, and nothing of it ever asks. Today there was one order more. That one I did not take."
 "Why this camp, of all of them?" <H> asks.
 <E He> shrugs. "It is the nearest one that would hear me out."
-Asked about the father, <E he> says only the name: "Tyrolf."
+"And your father?" <H> asks.
+
+"Tyrolf," <E he> says, and only the name.
 <H> looks up from the fire at that, and thinks out loud. "Tyrolf. There were men who called that one Battleflame, before the boats left. I thought the name had died with the wars." <H> turns the fact over a while longer. "A man with a name worth a nickname does not lose what he calls his. He will come."
 Around the fire, nobody argues with it.
 #11 "What of your family?"
