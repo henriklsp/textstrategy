@@ -56,8 +56,8 @@ Around the fire, nobody argues with it.
 
 §11
 <E> is quiet a moment, and the fire works in the silence.
-"My mother is dead," <E he> says then. "Three years now. Her first husband was killed. A duel. The man who killed him took her for his own after, and that man is my father."
-<E He> does not soften any of it in the telling. "His kin, her kin, it made no difference. Her people never came near us again. The resentment of that duel never died out of the family, and I grew up inside it."
+"My mother is dead," <E he> says then. "Three years now. That is one thing. The other is older than I am."
+<E He> does not soften any of it in the telling. "Before I was born, her first husband was killed. A duel. The man who killed him took her for his own after, and that man is my father. His kin, her kin, it made no difference. Her people never came near us again, and the resentment of that duel never died out of the family. I grew up inside it."
 "So you grew under the hand that won her," <H> says, and thinks on a little longer, and does not push.
 "I grew up, and I left," <E he> says. "Today. He is a feeble old bully now. But I have hated him since before I could walk, and I will not dress that up either."
 Nobody at the fire has anything to add to it.
