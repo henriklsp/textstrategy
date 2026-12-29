@@ -7,16 +7,16 @@
 // Placeholder event text - we will polish it later.
 
 §1
-The afternoon is half gone when the last lashings are tightened, and the raft lies finished above the tide line, lashed planks and a rough mast-step, crude and whole. You put a hand on it and it does not shift. The others come down to look, tools still in hand, and nobody says anything for a while, because there it is: something on this coast that you have built rather than salvaged or buried, and the first thing here that floats.
-"So," one of them says at last, looking at the raft and then out at the water. "Now do we go anywhere on it?"
-That is the question of the afternoon, and it is yours to answer.
+The day is well into its second half when the last lashings are tightened, and the raft lies finished above the tide line, lashed planks and a rough mast-step, crude and whole. You put a hand on it and it does not shift. The others come down to look, tools still in hand, and for a while nobody finds a word for it: a thing built here rather than salvaged or dug out of the ground, and the first thing here that floats.
+At last somebody puts it into words, looking at the raft and then out at the water. "Now do we go anywhere on it?"
+The question rides with you for the rest of the afternoon, and the answer will be yours to give.
 [log The camp finished building the raft.]
 #2 Call the others together about the next build
 #3 Leave the deciding for later
 
 §2
-You call them together there above the tide line, and the talk starts at once: what to raise next, and who should decide it. Before long the talk has made itself a council, the way talks do, and you sit down to it properly.
+You gather them there above the tide line, and the talk is on its feet at once: what should be raised next, and whose call it should be. Before the sun has moved much, the talk has shaped itself into a council, and you settle into it properly.
 [event workinprogress/council 0]
 
 §3
-The light is still good for a while yet, and you let the day finish itself. The deciding can wait for a day when deciding is needed. The raft stays where it lies, above the tide line, to wait.
+There is daylight left yet, and you let the day run itself out. The deciding will keep, until a day comes that needs it. The raft stays where it lies, above the tide line, to wait.

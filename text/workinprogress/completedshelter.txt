@@ -7,16 +7,16 @@
 // Placeholder event text - we will polish it later.
 
 §1
-The afternoon is half gone when the last knot is tied, and the shelter stands finished at the edge of the dunes. Rough planks, home-twisted cord, a low roof of sail cloth and branches: crude, exactly as crude as it was meant to be, and whole. You walk around it once with your hand on the wood. The others drift over, tools still in hand, and nobody says anything for a while, because there it is: something on this coast that you have built rather than salvaged or buried.
-"So," one of them says at last, looking at the shelter and then out at the treeline. "Now what?"
-That is the question of the afternoon, and it is yours to answer.
+The afternoon has worn well down when the last knot is tied, and the shelter stands finished at the edge of the dunes. Rough planks, home-twisted cord, a low roof of sail cloth and branches: crude, exactly as crude as it was meant to be, and whole. You walk around it once with your hand on the wood. The others drift over, tools still in hand, and for a space nobody has anything to say, because there it is: the first thing on this coast you have raised rather than salvaged or buried.
+Then one of them puts it plainly, looking from the shelter to the treeline beyond. "Now what?"
+That is what the afternoon is asking, and it waits on you.
 [log The camp finished building the shelter.]
 #2 Call the others together about the next build
 #3 Leave the deciding for later
 
 §2
-You call them together there in the shade of the new shelter, and the talk starts at once: what to raise next, and who should decide it. Before long the talk has made itself a council, the way talks do, and you sit down to it properly.
+You bring them together there in the shade of the new shelter, and the question opens itself immediately: what the next build should be, and who is to choose it. The talk rounds itself into a council before anybody names it one, and you take your place in it.
 [event workinprogress/council 0]
 
 §3
-The light is still good for a while yet, and you let the day finish itself. The work of the day sorts itself out the way it always does, and the deciding can wait for a day when deciding is needed. The shelter is up. The rest is not going anywhere.
+There is light enough left, and you let the day spend it. The work finds its own level, the way water does, and the deciding can wait until a day asks for it. The shelter is up, and tomorrow it will still be.
