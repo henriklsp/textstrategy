@@ -59,7 +59,7 @@ Then she goes, over the rise and into the south, and the camp stands easy, and t
 "The iron," you say, and she pushes both bars across the sand together.
 You set two silver coins where she can see them, and she takes them up and counts them once, and the trade is done before the afternoon has moved. The bars are cold and heavier than they look, rough-cast, honest metal with the mold's skin still on them, and the camp has iron now and no craft to work it, which is a beginning of a thing rather than the thing.
 "Bars want a smith," she says, knotting the cloth lighter. "My family held ours for three years waiting on a smith that never came. Do not wait that long." She shoulders the bundle, and it rides easy now, nearly empty. "The smithy the coast keeps talking about, some camp will build it. That camp should be holding iron when it does."
-Then she is gone, over the rise and into the south, and the iron is here, dark in the shade of the stores, and there is a day ahead when the camp will be glad of it.
+Then she is gone, over the rise and into the south, and the iron is here, dark in the shade of the stores, and some camp on this coast will be glad of it, and it may as well be this one.
 [var silver -2]
 [var iron 2]
 [log Thyri sold two iron bars to the camp for two silver coins.]
@@ -68,5 +68,5 @@ Then she is gone, over the rise and into the south, and the iron is here, dark i
 "No," you say, and she takes the word without argument, this visit too.
 The bars go back into the cloth, and the purse under them, and the knots are tied the way they were tied. She stands, and looks at the camp once, straight, the way she has never bothered to look at it before.
 "Iron keeps," she says. "So do I. Somebody on this coast will build a smithy someday, and on that day my family's bars are worth ten of what I ask now, and that day is not this day. And the weapons, somebody will sell me one before winter." She shoulders the bundle and takes the slope, one slow step set before the next, and does not look back.
-<E> watches her over the top of the rise, and then says, only to you: "Iron we cannot work, for silver we already hold. That trade keeps a camp exactly as rich as it is." The afternoon stands easy, and the camp keeps what it keeps.
+<E> follows the rise with his eyes until it is empty, and then says, only to you: "Iron we cannot work, for silver we already hold. That trade keeps a camp exactly as rich as it is." The afternoon wears on toward evening, and the stores keep the count they kept.
 [log Thyri came to buy weapons and left with nothing.]

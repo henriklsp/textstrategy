@@ -373,8 +373,7 @@ Context (EffectContext) provides role resolution, choice variable access, and ev
   refusing is always allowed and costs nothing but the trade.
 - Standard exchange rate (canon, per Henrik, simple by design): one silver
   coin buys one basket of food, or one coin's worth of copper items. Gold and
-  weapons are worth more than one silver coin; wood is not yet priced (Henrik
-  is unsure - to be ruled when it first trades). Copper is counted in ITEMS
+  weapons are worth more than one silver coin. Copper is counted in ITEMS
   for now (a pot, a fist of nails, an adze - each roughly one coin's worth);
   "copper bars" is retired until a furnace exists for smelting, and a better
   unit may replace "items" later. trade.txt's copper purchase sits exactly at

@@ -39,7 +39,7 @@ She is thinner than the last visit, or maybe only more worn; the coast does that
 "I have come to buy wood," she says. "This camp cuts wood; I have seen the stacks from the rise. The camps at the far end of the coast cannot say the same: old people, wet ground, no trees worth the name and no hatchet to take what stands. They burn driftwood when the sea gives it, and the sea has been mean. So I carry what the camps with hatchets can spare to the camps without. Two stacks of wood, one silver coin. Four stacks, two coins. Anybody with a hatchet calls that a good price, and anybody without one calls it the only price; I sell dear at the far end and I buy honest here, because this is the camp I come back to." She folds her hands in her lap. "And the copper is two coins' worth for two silver, if the camp would rather hold metal than coin. The ladle and the rivets and the bowl, all told."
 "The camp cuts its own wood," <E> says quietly, at your shoulder. "Wood is the cheapest thing this camp owns, and silver is not."
 "Then we agree," she says, "which is the best hour of my working day."
-<silver 2?<E> tips a head toward the copper, low, meant for you alone: "The metal is honest, and two for two is fair, if we want it.";You have no two coins to meet her price for the metal, and <E> lets the copper lie where it is.>
+<silver 2?<E> weighs the copper goods with a look before answering, low, beside you: "Metal against metal, even, and nobody wronged, if we want it.";You cannot raise two coins for the copper, and <E> says no more about the metal.>
 The afternoon waits on your word, the same as it ever does.
 [bool mettrader3 true]
 #20 (wood 2?) Sell two stacks of wood for one silver coin
@@ -66,10 +66,10 @@ Then she goes, over the rise and into the south, slow on the slope with the weig
 [log Thyri came to buy wood and left with four stacks.]
 
 §22
-"The copper," you say, and her hands still on the cloth.
-You set two silver coins where she can see them, and she looks at them, and at you, and takes her time about answering. "Two coins' worth," she says at last, and pushes the ladle, the rivets and the bowl across the sand together. "All three, that is the worth of it. A smith would ask three for the bowl alone, if there were a smith."
+"The metal, then," you say, and her fingers stay on the bundle's knot.
+You lay the pair of silver down against the copper where both can be seen, and she looks from the coins to the goods and back, unhurried as ever about the answer. "All three," she says, and pushes the ladle, the rivets and the bowl across the sand together. "All three, that is the worth of it. A smith would ask three for the bowl alone, if there were a smith."
 "Then it is a fair trade," you agree, and <E> hands over the coins and takes the goods: a ladle that will reach the bottom of any pot the camp owns, rivets for a boat that does not exist yet, a bowl that rings when it is set down, honest weight, all three.
-She tucks the silver away somewhere out of sight and pulls the bundle straps tight. "The far-end camps will try to buy the bowl off me before I am through the door," she says, and there is almost a smile in it. Then she is gone, over the rise and into the south, and the copper is here, and there is a day ahead when the camp will be glad of it.
+She tucks the silver away somewhere out of sight and pulls the bundle straps tight. "The far-end camps will try to buy the bowl off me before I am through the door," she says, and there is almost a smile in it. Then she is gone, over the rise and into the south, and the copper is here, and there will be a pot wanting a ladle before the week is out.
 [var silver -2]
 [var copper 2]
 [log Thyri sold two coins' worth of copper goods for two silver coins.]
@@ -78,5 +78,5 @@ She tucks the silver away somewhere out of sight and pulls the bundle straps tig
 "No," you say, and she does not argue it.
 The coins and the copper go back into the cloth in the order they came out, the knots retied the way they were tied, and none of it is done quickly.
 "There are camps north of here with more wood than they know what to do with," she says, rising, and shoulders the bundle. "I will try them, and the walking is the same walking." She takes the slope, one slow step set before the next, and she does not look back at the stacks.
-<E> watches her over the top of the rise, and then says, only to you: "Wood for silver is a trade the grove makes for us. The next time she comes, the price will not be better." The afternoon stands easy, and the camp keeps what it keeps.
+<E> looks after the rise a while after she is gone over it, and then says, only to you: "Wood for silver is a trade the grove makes for us. The next time she comes, the price will not be better." The day goes on the way it was, and nothing the camp owns is lighter for it.
 [log Thyri came to buy wood and left with nothing.]
