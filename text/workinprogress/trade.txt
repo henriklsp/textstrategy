@@ -41,7 +41,7 @@ At your shoulder <E> has appeared, quietly, before anybody marked the coming.
 #10 Ask what she can pay
 
 §10
-"Show me," you say, and she kneels, unhurried about it, and opens the cloth on the sand. Silver coins, worn thin and bright, and beneath them a pot of good copper, a fist of nails, a small adze with a straight haft. She lays each thing out where the sun can see it, and puts nothing on top of anything.
+"Show me," you say, and she kneels, unhurried about it, and opens the cloth on the sand. Silver coins, worn thin, every one of them bright, and beneath them a pot of good copper, a fist of nails, a small adze with a straight haft. She lays each thing out where the sun can see it, and puts nothing on top of anything.
 "Two baskets," she says. "Two silver. That is the offer I made three camps back, and nobody bettered it."
 "Two silver is the honest price for one basket, in a camp that eats well," <E> says, and lets it sit. "You said it yourself: your stores went bad. Ours did not."
 She looks at the drying racks longer than she needs to. "One coin more," she says at last. "Two baskets, three silver. I will not go past it."
@@ -68,7 +68,7 @@ Then she goes, up over the dunes, slow on the slope, into the south, and the cam
 "Four silver, and three baskets," you say, and something goes out of her shoulders, the good way.
 The coins pass over four at a time, and she counts them out loud, unhurried, each one named as it lands. Then you load her: three baskets, the day's margin and the next day's, and she takes the weight without a word, the way people take what they have paid for. She cinches the straps with hands that have done harder work than this, and takes a breath before the weight comes up.
 "Three days," she says. "Three days is a long time when the stores go bad. You have fed them past it." She looks at the racks once more, at what is left there, and does not try to haggle any further over anything.
-Then she goes, up the slope and into the south, and the camp turns back to its work, and the four coins sit in your hand, thin and bright.
+Then she goes, up the slope and into the south, and the camp turns back to its work, and the four coins sit in your hand, bright in the palm.
 [var food -3]
 [var silver 4]
 [log Thyri came with silver and left with three baskets of food.]
