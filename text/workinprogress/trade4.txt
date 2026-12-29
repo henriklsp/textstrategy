@@ -34,13 +34,14 @@
 *E: magic
 
 §1
-Thyri comes over the rise out of the south with the bundle riding light, and the lightness of it is the first strange thing; the second is the shape under the cloth, long and square-cornered, nothing in it that rattles.
+Thyri comes over the rise out of the south while the sand is still cold with the night, the bundle riding light on her back, and the lightness of it is the first strange thing; the second is the shape under the cloth, long and square-cornered, nothing in it that rattles.
 She makes the slope at the same careful pace, and stops where she stopped before, and lowers herself to the sand, and opens the cloth. Two bars of iron, dark and rough-cast, one laid beside the other on the sand, and under them a small purse of silver coins, fewer than any visit before. She does not display the goods this time; she lets the iron say what it is.
 "I have come to trade iron," she says. "My family came off the boat with bars of it, from before the crossing, and the bars are still ours. But the craft went down with the smith, and none of us has it. We have iron and cannot make it anything. So: two bars for two silver, the honest weight of it; the Empire prices iron higher, they say, but the Empire is a sea away. And every camp on this coast wants weapons, finished ones. If the camp has a weapon to spare, I will pay four silver for the piece, finished and whole. There are camps down the coast that would give more, if they had more to give."
 "Four silver is a weapon's true price," <E> says, quiet at your shoulder, "and a weapon is not a thing this camp has to spare." A pause, and then, low, meant for you alone: "It is also not a thing this camp cannot replace."
+"Four silver and not five," she says. "Five is what fear pays. I would rather be paid four by a camp that is not afraid."
 "Then the camp knows what it owns," she says, "better than most. The offer stands either way."
 <silver 2?<E> glances toward the bars before speaking: "Two for two is honest iron. If we ever build a smithy of our own, that is the start of it.";You have no two coins for her iron, and <E> lets the bars lie where they are.>
-The afternoon waits to hear it.
+The morning waits to hear it.
 [bool mettrader4 true]
 #20 (weapons 1?) Sell one weapon for the four silver coins
 #21 (silver 2?) Buy two iron bars for two silver coins
@@ -50,14 +51,14 @@ The afternoon waits to hear it.
 "The weapon," you say, and <E> says nothing at all this time, which is its own kind of speaking.
 She counts four silver coins into your hand, one at a time, naming each as it lands, and the four of them together are the heaviest thing the camp has been paid all season. Then you bring her the weapon, and she takes it with both hands, and turns it once in the light, the way somebody turns a thing whose working she cannot judge but whose worth she knows.
 "It will go to the camp at the narrows," she says. "They fish and they are afraid, and they have been afraid since the spring. This will sleep under a roof again." She wraps it in the wool beside the second iron bar and pulls the cloth tight. "A fair trade, camp. I will say that every time I come, because it keeps being true."
-Then she goes, south over the rise, and the afternoon holds its ease, and the four coins sit in your hand, small and bright and heavy with everything they just bought.
+Then she goes, south over the rise, and the morning holds its ease, and the four coins rest in your hand, small and bright and heavy with everything they just bought.
 [var weapons -1]
 [var silver 4]
 [log Thyri bought a weapon from the camp for four silver coins.]
 
 §21
 "The iron," you say, and she slides both bars across the sand to you.
-You count out her two silver onto the sand, and she takes them up and goes over them once, and the trade is done before the afternoon has moved. The bars are cold and heavier than they look, rough-cast, honest metal with the mold's skin still on them, and the camp has iron now and no craft to work it, which is a beginning of a thing rather than the thing.
+You count out her two silver onto the sand, and she takes them up and goes over them once, and the trade is done before the morning has moved. The bars are cold and heavier than they look, rough-cast, honest metal with the mold's skin still on them, and the camp has iron now and no craft to work it, which is a beginning of a thing rather than the thing.
 "Bars want a smith," she says, knotting the cloth lighter. "My family held ours for three years waiting on a smith that never came. Do not wait that long." She shoulders the bundle, and it rides easy now, nearly empty. "The smithy the coast keeps talking about, some camp will build it. That camp should be holding iron when it does."
 Then she is gone south over the rise, and the iron is here, dark in the shade of the stores, and some camp on this coast will be glad of it, and it may as well be this one.
 [var silver -2]
@@ -67,6 +68,6 @@ Then she is gone south over the rise, and the iron is here, dark in the shade of
 §23
 "No," you say, and she accepts the refusal as plainly as she took the offer, this visit too.
 The bars go back into the cloth, and the purse under them, and the knots are tied the way they were tied. She stands, and looks at the camp once, straight, the way she has never bothered to look at it before.
-"Iron keeps," she says. "So do I. Somebody on this coast will build a smithy someday, and on that day my family's bars are worth ten of what I ask now, and that day is not this day. And the weapons, somebody will sell me one before winter." She shoulders the bundle and starts up the slope at her deliberate pace, and does not look back.
-<E> follows the rise with his eyes until it is empty, and then says, only to you: "Iron we cannot work, for silver we already hold. That trade keeps a camp exactly as rich as it is." The afternoon wears on toward evening, and the stores keep the count they kept.
+"Iron keeps," she says. "So do I. Somebody on this coast will build a smithy someday, and on that day my family's bars are worth ten of what I ask now, and that day is not this day. And the weapons, somebody will sell me one before winter. The camp at the narrows will be afraid until then." She shoulders the bundle and starts up the slope at her deliberate pace, and the bars knock together once inside the cloth, and then are still.
+<E> follows the rise with his eyes until it is empty, and then says, only to you: "Iron we cannot work, for silver we already hold. That trade keeps a camp exactly as rich as it is." The morning wears on toward midday, and the stores keep the count they kept.
 [log Thyri came to buy weapons and left with nothing.]

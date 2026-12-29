@@ -40,6 +40,8 @@ She is not starving now. That is the first thing anybody sees, and <E> says it l
 "Thyri," she says again, by way of a greeting, and kneels without being asked, and opens the cloth with the same unhurried care as the first time. The silver comes out first, counted out into the open sand, and beneath it, wrapped in wool, copper goods: a pan with a swinging handle, a bundle of boat nails, an arm-ring worked in bands. She sets each thing out in its own patch of light, and nothing stacked on anything.
 "I have come to buy food," she says. "Food is dear this season. The wet took stores all down the coast, not only ours, and everybody with baskets to spare is sitting on them. I am not sitting on mine. Two silver for one basket, three for two: that is better than the camps south of here will do." She lays her hands together in her lap. "And the copper is two coins' worth for two silver, if silver is what you would rather keep in hand. The smith at the far end asks the same and weighs lighter."
 At your shoulder, <E> says it quietly: "The racks hold <food amount>," and lets the number do the arguing. "Silver keeps. Baskets keep only until the eating."
+"Two silver for one basket," <E> says. "That is a friend's price, and you are a trader."
+"This was the first door I came to," she says. "First doors get first prices."
 "Then we are agreed on what everything costs," she says, "and the only question left is what this camp can spare."
 <silver 2?<E> eyes the copper a moment, low, meant for you alone: "The metal is honest, and two coins for two is fair, if we want it.";You cannot find two coins for her metal, and <E> leaves the copper where it lies.>
 The afternoon waits on your word, and the goods wait in the sand.
@@ -50,8 +52,8 @@ The afternoon waits on your word, and the goods wait in the sand.
 #23 Send her off with nothing
 
 §20
-"One basket," you say, and she nods and takes up the coins.
-The silver passes from her hand to yours, two worn pieces, lighter in the hand than the eye would guess, and she counts them into your palm one at a time. Then you fill her arms with the basket, and she settles it across her back among the bundle straps with the ease of somebody who has hauled loads all her life.
+"One basket," you say, and she nods and stands back from the cloth.
+Then you fill her arms with the basket, and she settles it across her back among the bundle straps with the ease of somebody who has hauled loads all her life, and only when the load is settled does the silver pass from her hand to yours, two worn pieces, lighter in the hand than the eye would guess, counted into your palm one at a time.
 "A fair price," she says. "I will say that for this camp: the prices here are argued, but they are kept." She takes the slope with the basket riding easy, and at the top she stops, half turned. "There is wood in some camps and none in others. If I come again, it may be wood I ask after." Then she goes, over the rise and away south, and the camp settles back to its ease, and the silver sits in your hand, slight and shining.
 [var food -1]
 [var silver 2]
@@ -68,7 +70,7 @@ Then she goes, up over the rise and south, and the camp goes back to what it was
 
 §22
 "The copper goods," you say, and her hands rest on the cloth.
-You put the two silver where she can see them, and she looks from the coins to you and back, taking her time as she takes it over everything. "Two coins' worth," she says, and lifts the pan and the boat nails out of the line, keeping the arm-ring back. "The ring stays. A woman alone on a coast wants one bright thing that is hers."
+You put the two silver on the sand beside the cloth, and she looks from the coins to you and back, taking her time as she takes it over everything. "Two coins' worth," she says, and lifts the pan and the boat nails out of the line, keeping the arm-ring back. "The ring stays. A woman alone on a coast wants one bright thing that is hers."
 "The pan and the nails, then," you agree, and <E> passes over the coins and takes them in: a pan that will hold a supper, a bundle of good nails, honest weight, both of them.
 She hides the silver away, and the bundle rides easier on her back without it. "The smith at the far end will want to know where the nails went," she says, and there is nearly a smile in it. "I will tell him the coast eats them." Then she is gone over the rise and away south, and the copper is here, and the camp will find its uses for it before the day is out.
 [var silver -2]
@@ -78,6 +80,6 @@ She hides the silver away, and the bundle rides easier on her back without it. "
 §23
 "No," you say, and she takes the word without argument.
 She kneels, and everything goes back the way it came: coins into the cloth, copper over them, the knots again as they were. None of it is done quickly.
-"The camps south of here will take the price," she says, getting to her feet, and shoulders the bundle. "Maybe the season turns and yours does too. I walk the coast either way." She takes the slope in her own slow way, and she does not look back at the racks.
-<E> watches her over the top of the rise, and then says, only to you: "The price was a good one. That is the trouble with refusals: sometimes the arithmetic argues for the other side." The afternoon keeps its ease, the racks keep their count, and the camp keeps what it keeps.
+"The camps south of here will take the price," she says, getting to her feet, and shoulders the bundle. "Maybe the season turns and yours does too. I walk the coast either way." She takes the slope in her own slow way, and turns her face from the camp as she goes.
+<E> watches her over the top of the rise, and then says, only to you: "The price was a good one. That is the trouble with refusals: sometimes the reckoning argues for the other side." The afternoon keeps its ease, the racks keep their count, and the camp keeps what it keeps.
 [log Thyri came back to buy food and left with nothing.]
