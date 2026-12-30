@@ -27,10 +27,10 @@ describe('Pool manifest parsing', () => {
         // among themselves is the pool's random-within-tier pick.
         expect(gameLoop.getPool()).toEqual([
             'workinprogress/foraging',
-            'workinprogress/trade',
-            'workinprogress/trade2',
-            'workinprogress/trade3',
-            'workinprogress/trade4',
+            'trade',
+            'trade2',
+            'trade3',
+            'trade4',
         ]);
     });
 });

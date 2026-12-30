@@ -16,7 +16,7 @@ What now?
 #3 Leave it for now
 
 §2
-You call the others together, right there where one of you is sitting in the sand, and the talk starts at once: the work is too much for too few, someone says, and someone else says the food is too little for anyone to be strong on it. Before long the talk has made itself a council, the way talks do, and you sit down to it properly.
+You call the others together, right there where one of you is sitting in the sand, and the talk starts at once: the work is too much for too few, someone says, and someone else says the food is too little for anyone to be strong on it. Nobody calls it a council, but that is what it turns into, and everyone sits down to it as if it were one.
 [event workinprogress/council 0]
 
 §3

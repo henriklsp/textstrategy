@@ -15,7 +15,7 @@ describe('Trade event 1: file, pool and gating', () => {
 
     test('the trade event file parses cleanly with sections and a header prerequisite', async () => {
         const parser = new EventParser();
-        const event = await parser.loadEvent('workinprogress/trade');
+        const event = await parser.loadEvent('trade');
         expect(parser.getIssues().length).toBe(0);
         expect(event.getSections().length).toBeGreaterThan(0);
         // The excess-food trigger rides the header prerequisite
@@ -25,7 +25,7 @@ describe('Trade event 1: file, pool and gating', () => {
     test('the excess-food prerequisite is met at 4 baskets and not below', async () => {
         const gameLoop = new GameLoop(ui);
         const dataModel = gameLoop.getDataModel();
-        const event = await gameLoop.getParser().loadEvent('workinprogress/trade');
+        const event = await gameLoop.getParser().loadEvent('trade');
 
         dataModel.set('food', 3);
         expect(event.arePrerequisitesMet(dataModel)).toBe(false);
@@ -40,9 +40,9 @@ describe('Trade event 1: file, pool and gating', () => {
         dataModel.set('currentDay', 1);
         dataModel.set('population', 5);
         dataModel.set('food', 6); // one day's consumption still leaves >= 4
-        const event = await gameLoop.getParser().loadEvent('workinprogress/trade');
-        gameLoop.registerEvent('workinprogress/trade', event);
-        gameLoop.registerPoolEvent('workinprogress/trade');
+        const event = await gameLoop.getParser().loadEvent('trade');
+        gameLoop.registerEvent('trade', event);
+        gameLoop.registerPoolEvent('trade');
 
         gameLoop.next();
         // The pool event fired for today: the dialog is running
@@ -60,9 +60,9 @@ describe('Trade event 1: file, pool and gating', () => {
         dataModel.set('population', 5);
         dataModel.set('food', 2); // below the excess-food threshold
         const parser = gameLoop.getParser();
-        const trade = await parser.loadEvent('workinprogress/trade');
-        gameLoop.registerEvent('workinprogress/trade', trade);
-        gameLoop.registerPoolEvent('workinprogress/trade');
+        const trade = await parser.loadEvent('trade');
+        gameLoop.registerEvent('trade', trade);
+        gameLoop.registerPoolEvent('trade');
         const foraging = parser.parseText('§1\nForaging event');
         expect(parser.getIssues().length).toBe(0);
         gameLoop.registerEvent('workinprogress/foraging', foraging);
@@ -71,7 +71,7 @@ describe('Trade event 1: file, pool and gating', () => {
         gameLoop.next();
         // The ungated foraging event fired; the trade event did not
         expect(gameLoop.getCurrentDialog()!.getCurrentText()).toContain('Foraging event');
-        expect(gameLoop.getPool()).toEqual(['workinprogress/trade']);
+        expect(gameLoop.getPool()).toEqual(['trade']);
         gameLoop.endCurrentDialog();
     });
 });
@@ -86,7 +86,7 @@ describe('Trade event 1: choice gating and outcomes', () => {
         dataModel.set('population', 5);
         dataModel.set('food', food);
         dataModel.set('silver', silver);
-        const event = await gameLoop.getParser().loadEvent('workinprogress/trade');
+        const event = await gameLoop.getParser().loadEvent('trade');
         expect(gameLoop.getParser().getIssues().length).toBe(0);
         // Loaded directly (not through the pool) so the food-3 sale gates can
         // be exercised below the header's excess-food threshold too

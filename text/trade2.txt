@@ -1,0 +1,89 @@
+// text/trade2.txt
+// Trade event 2 of the commissioned series (Henrik, 2026-12-20, series scope
+// and pairing ruled 2026-12-27): the same woman, Thyri, returns trading
+// DIFFERENT resources, always willing to trade in silver. This visit she
+// comes to BUY food (a good price: 2 silver for one basket, 3 silver for
+// two) and to SELL copper items (two coins' worth for two silver, the
+// standard rate; different goods than event 1 sold). No event of the series
+// depends on another: each gates only on the mettrader bool set by event 1
+// on arrival, trade or refusal alike, plus its own currentDay threshold;
+// when several visits are eligible, the pool's random pick within the
+// lowest tier decides which fires first ("no particular order" is a pool
+// mechanic, not authored sequencing). mettrader2 is set on arrival here in
+// every outcome, so a future event may gate on this visit too.
+// When: an idle day, once, from day 5 on, and only after the camp has met
+//   Thyri (event 1's arrival).
+// Why: silver gains a use and surplus food trades again; a returning trader
+//   gives the coast continuity.
+// What: Thyri, no longer starving, walks the coast camps as a small
+//   go-between. Food is dear this season (the wet took stores all down the
+//   coast), so she pays well for baskets: 2 silver for one, 3 for two. She
+//   also sells copper goods (a pan, boat nails; the arm-ring stays) at the
+//   standard 2 silver for 2 coins' worth.
+// How: one scene - she arrives, opens the bundle, states the prices, and
+//   <E> answers; the player sells one or two baskets, buys her copper, or
+//   refuses (arrival and offer are one section per Henrik, 2026-12-28).
+// But: the baskets are the camp's margin, and wood - which she will want
+//   another visit - is the thing the camp owns for free.
+// Who: Thyri, a background figure (no cast role, no join): she trades and
+//   leaves. <E> (harmony, the talker) carries the camp's side of the bargain.
+// 2026-12-29 (Henrik): the negotiator is the camp's harmony voice, not its
+//   magic one - <E> hosts Thyri (seat by the fire, talk) rather than
+//   appraising; prices, choices and effects unchanged.
+// Finally: she leaves with food or copper sold or nothing; the camp ends the
+//   day holding silver, copper, or its own baskets; mettrader2 is set on
+//   arrival in every outcome.
+(mettrader?)
+(currentDay 5?)
+*E: harmony
+
+§1
+The day is past its middle when she tops the rise out of the south, and you know the walk before you know the face: each step put down slowly and in its own time, a cloth bundle riding her back. Thyri, of the camp past the point. She came this way once before, and the camp watches her come again, down the slope and across the flat ground, and she stops at the same careful distance as the last time.
+She is not starving now. That is the first thing anybody sees, and <E> says it low, beside you, before she has finished the slope: "She is eating now. Then she can be a guest first, and a trader after." The frame has filled in a little. The bundle rides a straighter back, and her eyes go over the camp the way a trader's eyes go, counting, not begging.
+"Thyri," she says again, by way of a greeting, and kneels without being asked, and opens the cloth with the same unhurried care as the first time. The silver comes out first, counted out into the open sand, and beneath it, wrapped in wool, copper goods: a pan with a swinging handle, a bundle of boat nails, an arm-ring worked in bands. She sets each thing out in its own patch of light, and nothing stacked on anything.
+"I have come to buy food," she says. "Food is dear this season. The wet took stores all down the coast, not only ours, and everybody with baskets to spare is sitting on them. I am not sitting on mine. Two silver for one basket, three for two: that is better than the camps south of here will do." She lays her hands together in her lap. "And the copper is two coins' worth for two silver, if silver is what you would rather keep in hand. The smith at the far end asks the same and weighs lighter."
+At your shoulder, <E> says it quietly: "There is food enough to spare here, and a fire to sit her at, whatever you decide."
+"Two silver for one basket," <E> says. "That is a friend's price. Sit with us by the fire first, and tell us the news of the coast. The silver will keep."
+"This was the first door I came to," she says. "First doors get first prices."
+"Then we are agreed on what everything costs," she says, "and the only question left is what this camp can spare."
+<silver 2?<E> eyes the copper a moment, low, meant for you alone: "The metal is honest, and two coins for two is fair, if we want it.";You cannot find two coins for her metal, and <E> leaves the copper where it lies.>
+The afternoon waits on your word, and the goods wait in the sand.
+[bool mettrader2 true]
+#20 (food 1?) Sell one basket of food for the two silver coins
+#21 (food 2?) Sell two baskets of food for the three silver coins
+#22 (silver 2?) Buy two coins' worth of her copper items for two silver coins
+#23 Send her off with nothing
+
+§20
+"One basket," you say, and she nods and stands back from the cloth.
+Then you fill her arms with the basket, and she settles it across her back among the bundle straps with the ease of somebody who has hauled loads all her life, and only when the load is settled does the silver pass from her hand to yours, two worn pieces, lighter in the hand than the eye would guess, counted into your palm one at a time.
+"A fair price," she says. "I will say that for this camp: the prices here are argued, but they are kept." She sits with <E> by the fire a while before she goes, loaded as she is, and the talk is the easy kind, the camps she has passed and what the wet has left them, and it is late in the afternoon before she gets up. She takes the slope with the basket riding easy, and at the top she stops, half turned. "There is wood in some camps and none in others. If I come again, it may be wood I ask after." Then she goes, over the rise and away south, and the camp settles back to its ease, and the silver sits in your hand, slight and shining.
+[var food -1]
+[var silver 2]
+[log Thyri came back to buy food and left with one basket.]
+
+§21
+"Two baskets, and the three silver," you say, and she comes up off her knees without hurry.
+Three coins come over one after another, each named out loud as it lands in your palm, and she takes her time about it, unhurried as ever. Then you load her: two baskets, and she sets them one atop the other and laces the cloth over both, and pulls the straps tight, and steadies herself under the weight before she stands.
+"Two baskets is two days of somebody's life somewhere down this coast," she says. "The wet took the stores past the point, and it took the stores of the camps beyond that, and food is what everybody is short of this season. I buy where the price is honest." She gives the racks one last look, at what is left there, and lets the last of it be.
+Then <E> keeps her at the fire a while, and the talk runs to the far camps and their troubles, and she rests before she takes up the walking again.
+Then she goes, up over the rise and south, and the camp goes back to what it was doing, and the three coins sit light in your hand.
+[var food -2]
+[var silver 3]
+[log Thyri came back to buy food and left with two baskets.]
+
+§22
+"The copper goods," you say, and her hands rest on the cloth.
+You put the two silver on the sand beside the cloth, and she looks from the coins to you and back, taking her time as she takes it over everything. "Two coins' worth," she says, and lifts the pan and the boat nails out of the line, keeping the arm-ring back. "The ring stays. A woman alone on a coast wants one bright thing that is hers."
+"The pan and the nails, then," you agree, and <E> passes over the coins and takes them in: a pan that will hold a supper, a bundle of good nails, honest weight, both of them.
+She hides the silver away, and the bundle rides easier on her back without it. "The smith at the far end will want to know where the nails went," she says, and there is nearly a smile in it. "I will tell him the coast eats them." Then she is gone over the rise and away south, and the copper is here, and the camp will find its uses for it before the day is out.
+[var silver -2]
+[var copper 2]
+[log Thyri sold two coins' worth of copper goods for two silver coins.]
+
+§23
+"No," you say, and she takes the word without argument.
+She kneels, and everything goes back the way it came: coins into the cloth, copper over them, the knots again as they were. None of it is done quickly.
+"The camps south of here will take the price," she says, getting to her feet, and shoulders the bundle. "Maybe the season turns and yours does too. I walk the coast either way." She takes the slope in her own slow way, and turns her face from the camp as she goes.
+<E> watches her over the top of the rise, and then says, only to you: "The price was a good one, and there was room for her at the fire. That is the trouble with refusals: more than the bargain goes over the rise." The afternoon keeps its ease, the racks keep their count, and the camp keeps what it keeps.
+[log Thyri came back to buy food and left with nothing.]

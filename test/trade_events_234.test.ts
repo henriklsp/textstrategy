@@ -34,7 +34,7 @@ interface EventSpec {
 
 const SPECS: EventSpec[] = [
     {
-        name: 'workinprogress/trade2',
+        name: 'trade2',
         bool: 'mettrader2',
         day: 5,
         buyChoices: [
@@ -45,7 +45,7 @@ const SPECS: EventSpec[] = [
         refuseFragment: 'Send her off',
     },
     {
-        name: 'workinprogress/trade3',
+        name: 'trade3',
         bool: 'mettrader3',
         day: 8,
         buyChoices: [
@@ -56,7 +56,7 @@ const SPECS: EventSpec[] = [
         refuseFragment: 'Send her on',
     },
     {
-        name: 'workinprogress/trade4',
+        name: 'trade4',
         bool: 'mettrader4',
         day: 12,
         buyChoices: [

@@ -327,10 +327,10 @@ describe('Pool registration of the runaway event', () => {
         // Lowest tier, foraging and the trade events 1-4, all without a priority header
         expect(gameLoop.getPool()).toEqual([
             'workinprogress/foraging',
-            'workinprogress/trade',
-            'workinprogress/trade2',
-            'workinprogress/trade3',
-            'workinprogress/trade4',
+            'trade',
+            'trade2',
+            'trade3',
+            'trade4',
         ]);
     });
 });

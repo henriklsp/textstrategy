@@ -334,7 +334,7 @@ Context (EffectContext) provides role resolution, choice variable access, and ev
   [bool tyrantenemy true] for the losing outcomes, consumed by future events).
   The runaway event is NOT currently registered in the pool: it was removed from
   text/pool.txt per Henrik (2026-12-22) while he rewrites it (runaway2.txt, his WIP).
-- text/workinprogress/trade.txt is registered in the pool manifest at the lowest
+- text/trade.txt is registered in the pool manifest at the lowest
   priority and fires once on an idle day, but only with excess food: a
   (food 4?) header prerequisite (four baskets of stores for a camp eating one
   basket a day) keeps a hungry camp from selling its margin. Thyri, the
@@ -347,7 +347,7 @@ Context (EffectContext) provides role resolution, choice variable access, and ev
   future construction options.
   Every outcome sets the mettrader bool on arrival, trade or refusal alike:
   the recurring trade events gate on the encounter, not on a completed trade.
-- text/workinprogress/trade2.txt, trade3.txt and trade4.txt complete the
+- text/trade2.txt, trade3.txt and trade4.txt complete the
   commissioned trade-event series (Henrik, 2026-12-27 scope ruling: all
   three this cycle, in no particular order). Each is registered in the pool
   manifest at the lowest priority and fires once on an idle day, gated by
