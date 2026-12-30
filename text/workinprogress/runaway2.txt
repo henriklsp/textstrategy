@@ -55,12 +55,14 @@ Around the fire, nobody argues with it.
 #25 "Let's have a word with Tyrolf"
 
 §11
-<E> is quiet a moment, and the fire works in the silence.
-"My mother is dead," <E he> says then. "Three years now. That is one thing. The other is older than I am."
-<E He> does not soften any of it in the telling. "Before I was born, her first husband was killed. A duel. The man who killed him took her for his own after, and that man is my father. His kin, her kin, it made no difference. Her people never came near us again, and the resentment of that duel never died out of the family. I grew up inside it."
-"So you grew under the hand that won her," <H> says, and thinks on a little longer, and does not push.
-"I grew up, and I left," <E he> says. "Today. He is a feeble old bully now. But I have hated him since before I could walk, and I will not dress that up either."
-Nobody at the fire has anything to add to it.
+<E> answers short and true.
+"My father," <E he> says. "He is the only one left."
+"And your mother?" <F> asks, gently.
+"She died on the voyage," <E he> says. "I meant to leave the moment we made land. Today was the first morning I could."
+"What was he like?" <F> asks. "Your father?"
+<E He> does not soften it. "Not a happy marriage. Not ever, so far as I could see. There was always something underneath, and we all felt it."
+"Something from before," <H> says. "Her first husband."
+"A duel," <E he> says. "He killed him, and took her for his own after. Her people never came near us again, and his never let it go. The resentment never died out of the family. I grew up inside it."
 #12 "What was this morning's order?"
 #25 "Let's have a word with Tyrolf"
 
