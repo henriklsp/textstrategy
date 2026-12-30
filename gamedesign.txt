@@ -156,14 +156,14 @@ Settlers will be tested by natural hazards, beasts, deaths, personal rivalries, 
 Randomly generated. As interactive fiction, character development is important. All will have complex traits, skills, goals, flaws, and relations to the player.
 Characters will grow over time, increase their skills and sometimes pursue their own goals.
 Person traits, personalities and abilities largely depend on the god they follow: 
- - Divinity: those touched by the magnificence of the greater gods are proud, ambitious, brave and determined to pursue their destiny. Blessed with great willpower.
- - Negative divinity: those following the lesser gods are humble, and unambitious, friendly and in touch with their humanity. Content to do mundane tasks.
- - Magic: those delving in magic are thinkers who plan ahead and prefer to use cunning and intelligence over brute force.
- - Negative magic: simple, physical people who prefer straightforward tasks and brute force solutions.
- - Life: those following the gods of life are blessed with health, strength and fertility. They are in touch with nature, plants and animals.
- - Negative life: followers of the death gods are cold and cynical. Glum and unsentimental.
- - Harmony: those blessed with harmony bind society together and keep things in order. They are cooperative, serene, peaceful and easy to get along with.
- - Negative harmony: followers of the chaos gods thrive in conflict, war and danger. Their can be reckless and impatient.
+ - Divinity: those touched by the magnificence of the greater gods are proud, ambitious, brave and determined to pursue their destiny. Blessed with great willpower. They speak assertively.
+ - Negative divinity: those following the lesser gods are humble, and unambitious, friendly and in touch with their humanity. Content to do mundane tasks. They speak cautiously.
+ - Magic: those delving in magic are thinkers who plan ahead and prefer to use cunning and intelligence over brute force. They speak eloquently and pensively.
+ - Negative magic: simple, physical people who prefer straightforward tasks and brute force solutions. They speak tersely.
+ - Life: those following the gods of life are blessed with health, strength and fertility. They are in touch with nature, plants and animals. They speak and act with passion and emotion, prose and poetry.
+ - Negative life: followers of the death gods are cold and cynical. Glum and unsentimental. More interested in objects than in people and living creatures. They speak calmly.
+ - Harmony: those blessed with harmony bind society together and keep things in order. They are cooperative, serene, peaceful and easy to get along with. They speak cordially and cheerfully.
+ - Negative harmony: followers of the chaos gods thrive in conflict, war and danger. They can be reckless and impatient. They speak bluntly and gruffly.
 
 ## Society:
 Dark age themed, society revolves around families and clans. Unusually open-minded with a place for everyone and for different lifestyles. 
@@ -191,6 +191,7 @@ Followers of each god gain small benefits according to their god's aspects.
 God of Perfection.
 Symbol: Sun
 Role: A follower dedicates themselves to perfecting their calling and becoming the best, unsurpassed in their skill.
+Bonus: Gains double experience in their highest skill, with a penalty to all others.
 
 +divinity -life
 Darkness and Death.
@@ -211,7 +212,7 @@ Role: Teacher, sage, merchant
 Bonus: magical luck
 
 +magic -life
-Artifacts
+Artifacts and non-living objects.
 Symbol: Snowflake
 Role: crafts, smith, metalworking
 Bonus: able to craft magic items
@@ -230,7 +231,7 @@ Bonus: Farming skill
 
 +life -magic
 Health
-Role: Manual labor, athlete, runner, miner, woodcutter
+Role: Manual labor, athlete, runner, woodcutter
 Bonus: double health regeneration speed
 
 +life -harmony 
