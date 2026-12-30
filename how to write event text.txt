@@ -75,11 +75,18 @@ Replace all gender pronouns with <A He> <him> <his> etc.
 
 7: Proofreading
 Finally, read the whole event text for syntax validation and correctness and logical consistency.
-All facts are consistent throughout.
-Things happen in a meaningful order for any path through the sections.
-Check that all characters present are consistent (not present in one section and mysteriously absent in the next) and their actions described. 
-Character behavior makes sense in the context given their traits. Even irrational behaviour can be explained. 
-Writing matches style guide. All text is good prose, and no basic text in the style of the third draft remains.
 All character names are in <A> <B> tags.
 All gendered pronouns are in <he> <her> tags.
 Once again, check that all established rules from phase 1 to 6 are still fulfilled. 
+
+Run test/e2e_event.test.ts for the event. Read the generated log file with the eye of a book critic:
+- All facts are consistent throughout.
+- Things happen in a meaningful order for any path through the sections.
+- Check that all characters present are consistent (not present in one section and mysteriously absent in the next) and their actions described. 
+Character behavior, rational or irrational, makes sense in the context given their traits.
+- Writing matches style guide. All text is good prose, and no basic text in the style of the third draft remains.
+- Narrative and storytelling work well. 
+
+Write a report of the findings and suggestions for improvements. 
+ 
+(8: Optional, Final Edits - fix the suggested improvements, if any)
