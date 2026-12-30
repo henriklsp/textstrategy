@@ -1,5 +1,5 @@
 // End-to-end test: single-event playthrough log.
-// Loads one event file (default: text/workinprogress/runaway2.txt), builds a
+// Loads one event file (default: text/runaway2.txt), builds a
 // fresh random world (random cast with all role traits covered, random
 // resources and variables), and plays the event three times with different
 // choice strategies: always-first, always-last, and seeded-random. Every
@@ -20,7 +20,7 @@ import { DataModel } from '../src/classes/DataModel.ts';
 import { Person } from '../src/classes/Person.ts';
 import { Choice } from '../src/classes/Choice.ts';
 
-const EVENT_FILE = process.env.E2E_EVENT ?? 'text/workinprogress/runaway2.txt';
+const EVENT_FILE = process.env.E2E_EVENT ?? 'text/runaway2.txt';
 const SEED = parseInt(process.env.E2E_EVENT_SEED ?? '7', 10);
 const LOG_FILE = process.env.E2E_EVENT_LOG_FILE ?? path.join(process.cwd(), 'test-output', 'e2e_event.log');
 
@@ -140,3 +140,4 @@ describe('End-to-end: single event playthrough log', () => {
         expect(content.length).toBeGreaterThan(0);
     }, 10000);
 });
+

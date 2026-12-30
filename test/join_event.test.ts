@@ -11,9 +11,10 @@ import { IGameUI } from '../src/classes/UI.ts';
 // The generated-character join event (population growth, first slice):
 // *E: new role lines create a fresh Person instead of scoring the cast,
 // and the [join E] effect adds that person to the group (cast + population).
-// The tyrantenemy bool is set by every outcome that leaves the old man alive
-// and dissatisfied (Henrik's 2026-12-13 ruling): all outcomes except the
-// unstopped murder (he is dead) and the reject (he leaves satisfied).
+// The tyrolfenemy bool is set by every outcome that leaves Tyrolf alive
+// and angry (runaway2 §27, §51, §53, §63, §65, §70): all outcomes except the
+// unstopped murder (§64, he is dead), the successful bribe (§61, he leaves
+// paid) and the reject (§41, he leaves with his child).
 // Engine behavior only, no prose assertions.
 
 describe('Generated-character roles (*E: new)', () => {
@@ -92,7 +93,7 @@ describe('The [join E] effect', () => {
         dataModel.set('currentDay', 1);
         dataModel.set('population', 5);
         dataModel.set('food', 10);
-        const event = await gameLoop.getParser().loadEvent('workinprogress/runaway');
+        const event = await gameLoop.getParser().loadEvent('runaway2');
         expect(gameLoop.getParser().getIssues().length).toBe(0);
 
         const castBefore = dataModel.getCast().length;
@@ -101,17 +102,24 @@ describe('The [join E] effect', () => {
             .find(p => p.hasPositiveTrait('harmony'))!.getAttitude();
         gameLoop.addEvent(event, 1);
         gameLoop.next();
+        const pick = (fragment: string): void => {
+            const choice = gameLoop.getCurrentDialog()!.getCurrentChoices()
+                .find(c => c.getText().includes(fragment))!;
+            expect(choice).toBeDefined();
+            gameLoop.dialogChoiceSelected(choice);
+        };
+        // §1 arrival -> questions -> the search -> Tyrolf arrives at the camp
+        pick('Why are you here?');
+        pick("Let's have a word with Tyrolf");
+        pick('Head back to camp');
 
         // Refuse the runaway: nothing changes except the harmony voice's mood
-        const send = gameLoop.getCurrentDialog()!.getCurrentChoices()
-            .find(c => c.getText().startsWith('Send'))!;
-        expect(send).toBeDefined();
-        gameLoop.dialogChoiceSelected(send);
+        pick('Send');
         expect(gameLoop.getCurrentDialog()!.getCurrentChoices()).toEqual([]); // choiceless ending
         gameLoop.endCurrentDialog();
         expect(dataModel.getCast().length).toBe(castBefore);
         expect(dataModel.get('population')).toBe(5);
-        expect(dataModel.isSet('tyrantenemy')).toBe(false);
+        expect(dataModel.isSet('tyrolfenemy')).toBe(false);
         const harmonyAfter = dataModel.getCast()
             .find(p => p.hasPositiveTrait('harmony'))!.getAttitude();
         expect(harmonyAfter).toBe(harmonyBefore - 3);
@@ -123,8 +131,8 @@ describe('The [join E] effect', () => {
         dataModel.set('currentDay', 1);
         dataModel.set('population', 5);
         dataModel.set('food', 10);
-        dataModel.set('weapons', 1); // intimidation can succeed
-        const event = await gameLoop.getParser().loadEvent('workinprogress/runaway');
+        dataModel.set('weapons', 1); // the armed threat can succeed
+        const event = await gameLoop.getParser().loadEvent('runaway2');
         gameLoop.addEvent(event, 1);
         gameLoop.next();
 
@@ -135,15 +143,18 @@ describe('The [join E] effect', () => {
             expect(choice).toBeDefined();
             gameLoop.dialogChoiceSelected(choice);
         };
+        pick('Why are you here?');
+        pick("Let's have a word with Tyrolf");
+        pick('Head back to camp');
         pick('Stand between');
         pick('Threaten');
-        pick('blade finish'); // weapons 1 path
+        pick('Raise your weapon'); // weapons 1 path
 
         // The intimidation-success section joins the runaway; the old man
         // leaves humiliated and grudging, so the grudge bool is set
         expect(dataModel.getCast().length).toBe(castBefore + 1);
         expect(dataModel.get('population')).toBe(6);
-        expect(dataModel.isSet('tyrantenemy')).toBe(true);
+        expect(dataModel.isSet('tyrolfenemy')).toBe(true);
         expect(gameLoop.getCurrentDialog()!.getCurrentChoices()).toEqual([]);
 
         // The newcomer persists through serialization
@@ -202,21 +213,26 @@ describe('Runaway event outcomes', () => {
         dataModel.set('currentDay', 1);
         dataModel.set('population', 5);
         dataModel.set('food', 10);
-        const event = await gameLoop.getParser().loadEvent('workinprogress/runaway');
+        const event = await gameLoop.getParser().loadEvent('runaway2');
         gameLoop.addEvent(event, 1);
         gameLoop.next();
+        // Walk the arrival: questions, the search for Tyrolf, then his arrival
+        pick('Why are you here?');
+        pick("Let's have a word with Tyrolf");
+        pick('Head back to camp');
         pick('Stand between');
     });
 
-    test('unsuccessful intimidation: serious injury, a new enemy, and the runaway joins', () => {
+    test('unarmed threat: the fists path ends in the fight, a new enemy, and the runaway joins', () => {
         dataModel.set('weapons', 0);
         pick('Threaten');
-        // Unarmed: the blade choice is hidden, the voice choice is offered
+        // Unarmed: the weapon choice is hidden, fists and reason remain
         const choices = gameLoop.getCurrentDialog()!.getCurrentChoices().map(c => c.getText());
-        expect(choices.length).toBe(1);
-        pick('nothing but your voice');
+        expect(choices.length).toBe(2);
+        pick('fists');
+        pick('Fight him');
 
-        expect(dataModel.isSet('tyrantenemy')).toBe(true);
+        expect(dataModel.isSet('tyrolfenemy')).toBe(true);
         expect(dataModel.getCast().length).toBe(6); // default cast of five + the runaway
         expect(dataModel.get('population')).toBe(6);
 
@@ -240,13 +256,16 @@ describe('Runaway event outcomes', () => {
         dataModel.set('silver', 3);
         dataModel.set('food', 5);
         pick('Offer');
-        pick('Count out the silver');
-        expect(dataModel.get('silver')).toBe(2);
-        expect(dataModel.get('food')).toBe(4);
+        // silver 2+ : only the full-price bribe is offered
+        const choices = gameLoop.getCurrentDialog()!.getCurrentChoices().map(c => c.getText());
+        expect(choices.length).toBe(1);
+        pick('Count out two silver coins');
+        expect(dataModel.get('silver')).toBe(1);
+        expect(dataModel.get('food')).toBe(3);
         expect(dataModel.getCast().length).toBe(6);
         expect(dataModel.get('population')).toBe(6);
-        // He leaves paid but angry and spiteful (Henrik's ruling): grudge set
-        expect(dataModel.isSet('tyrantenemy')).toBe(true);
+        // He leaves paid and satisfied: no grudge
+        expect(dataModel.isSet('tyrolfenemy')).toBe(false);
         expect(gameLoop.getCurrentDialog()!.getCurrentChoices()).toEqual([]);
     });
 
@@ -254,14 +273,17 @@ describe('Runaway event outcomes', () => {
         dataModel.set('silver', 0);
         dataModel.set('food', 5);
         pick('Offer');
-        pick('what little there is');
-
-        // Without a qualifying avenger+weapon, only the drive-him-off choice shows
+        // No silver for the full price: only the meagre offer remains
         const choices = gameLoop.getCurrentDialog()!.getCurrentChoices().map(c => c.getText());
         expect(choices.length).toBe(1);
+        pick('what little there is');
+
+        // Without a weapon in camp, only the drive-him-off choice shows
+        const after = gameLoop.getCurrentDialog()!.getCurrentChoices().map(c => c.getText());
+        expect(after.length).toBe(1);
         pick('Drive him off');
 
-        expect(dataModel.isSet('tyrantenemy')).toBe(true);
+        expect(dataModel.isSet('tyrolfenemy')).toBe(true);
         expect(dataModel.get('food')).toBe(4); // the spoiled basket
         expect(dataModel.getCast().length).toBe(6);
 
@@ -285,7 +307,7 @@ describe('Runaway event outcomes', () => {
         expect(texts.length).toBe(3); // Stop, Let, Drive him off
 
         pick('Stop');
-        expect(dataModel.isSet('tyrantenemy')).toBe(true);
+        expect(dataModel.isSet('tyrolfenemy')).toBe(true);
         expect(dataModel.getCast().length).toBe(6);
         expect(gameLoop.getCurrentDialog()!.getCurrentChoices()).toEqual([]);
     });
@@ -297,7 +319,7 @@ describe('Runaway event outcomes', () => {
         pick('Offer');
         pick('what little there is');
         pick('Let');
-        expect(dataModel.isSet('tyrantenemy')).toBe(false); // he does not come back
+        expect(dataModel.isSet('tyrolfenemy')).toBe(false); // he does not come back
         expect(dataModel.getCast().length).toBe(6);
         // The avenger pays a mood cost
         const avenger = dataModel.getCast().find(p => p.hasPositiveTrait('divinity') && p.hasNegativeTrait('harmony'))!;
@@ -306,9 +328,9 @@ describe('Runaway event outcomes', () => {
         expect(gameLoop.getCurrentDialog()!.getCurrentChoices()).toEqual([]);
     });
 
-    test('the fight: serious injury, a new enemy, and the runaway joins', () => {
-        pick('fists');
-        expect(dataModel.isSet('tyrantenemy')).toBe(true);
+    test('the brawl: serious injury, a new enemy, and the runaway joins', () => {
+        pick('Punch him');
+        expect(dataModel.isSet('tyrolfenemy')).toBe(true);
         expect(dataModel.getCast().length).toBe(6);
         expect(dataModel.get('population')).toBe(6);
         const injured = dataModel.getCast().find(p => p.hasPositiveTrait('harmony') && p.getHealth() < 100)!;
@@ -320,13 +342,15 @@ describe('Runaway event outcomes', () => {
 
 describe('Pool registration of the runaway event', () => {
 
-    test('the runaway event is no longer registered in the pool (removed per Henrik, 2026-12-22)', async () => {
+    test('the finished runaway2 event is registered in the pool at the lowest priority (swap-in 2026-12-31)', async () => {
         const gameLoop = new GameLoop({ show: () => {} } as IGameUI);
         await gameLoop.loadPoolManifest('text/pool.txt');
         expect(gameLoop.getPool()).not.toContain('workinprogress/runaway');
-        // Lowest tier, foraging and the trade events 1-4, all without a priority header
+        expect(gameLoop.getPool()).not.toContain('workinprogress/runaway2');
+        // Lowest tier, foraging, runaway2 and the trade events 1-4, all without a priority header
         expect(gameLoop.getPool()).toEqual([
             'workinprogress/foraging',
+            'runaway2',
             'trade',
             'trade2',
             'trade3',

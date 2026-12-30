@@ -39,10 +39,11 @@ describe('[log ...] parsing', () => {
     });
 
     test('all event files using [log] parse with no issues', () => {
-        for (const name of ['council', 'runaway', 'starving', 'weak',
-            'completedshelter', 'completedfence', 'completedraft']) {
+        for (const name of ['workinprogress/council', 'runaway2', 'workinprogress/starving',
+            'workinprogress/weak', 'workinprogress/completedshelter',
+            'workinprogress/completedfence', 'workinprogress/completedraft']) {
             const parser = new EventParser();
-            parser.parseFileSync(parser.eventPath('workinprogress/' + name));
+            parser.parseFileSync(parser.eventPath(name));
             expect(parser.getIssues()).toEqual([]);
         }
     });
@@ -197,15 +198,21 @@ describe('The council recent-events report', () => {
         const gameLoop = newCouncilLoop();
         const dataModel = gameLoop.getDataModel();
 
-        // Play the runaway event and refuse the newcomer: the reject ending
-        // logs the visit with the generated name substituted in
-        const runaway = await gameLoop.getParser().loadEvent('workinprogress/runaway');
+        // Play the runaway2 event and send the newcomer back with the father:
+        // the reject ending logs the visit with the generated name substituted in
+        const runaway = await gameLoop.getParser().loadEvent('runaway2');
         gameLoop.addEvent(runaway, dataModel.getCurrentDay());
         gameLoop.next();
-        const sendAway = gameLoop.getCurrentDialog()!.getCurrentChoices()
-            .find(c => c.getText().startsWith('Send'))!;
-        expect(sendAway).toBeDefined();
-        gameLoop.dialogChoiceSelected(sendAway);
+        const pick = (fragment: string): void => {
+            const choice = gameLoop.getCurrentDialog()!.getCurrentChoices()
+                .find(c => c.getText().includes(fragment))!;
+            expect(choice).toBeDefined();
+            gameLoop.dialogChoiceSelected(choice);
+        };
+        pick('Why are you here?');
+        pick("Let's have a word with Tyrolf");
+        pick('Head back to camp');
+        pick('Send');
         gameLoop.endCurrentDialog();
 
         const entries = dataModel.getEventLogEntries();
@@ -229,3 +236,4 @@ describe('The council recent-events report', () => {
         gameLoop.endCurrentDialog();
     });
 });
+

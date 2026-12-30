@@ -221,7 +221,8 @@ export class Dialog implements EffectContext, TextSubstitutionContext, Prerequis
     // Generated-character roles (*E: new) do not participate in the scoring:
     // instead the engine creates a fresh Person for them (NamePool: a name not
     // used by the cast or another role of this dialog, a random gender, and
-    // exactly the set traits). The generated Person then behaves as a normal
+    // exactly one positive, one negative and one tertiary trait, three different
+    // aspects). The generated Person then behaves as a normal
     // role, and because roleToPerson persists across sections, later sections
     // (and the [join role] effect) keep referring to the same newcomer.
     // For the remaining roles: find the assignment of Persons with the highest
@@ -280,3 +281,4 @@ export class Dialog implements EffectContext, TextSubstitutionContext, Prerequis
         }
     }
 }
+

@@ -312,13 +312,18 @@ Context (EffectContext) provides role resolution, choice variable access, and ev
   (the seeded e2e run replaces it, so generated newcomers stay reproducible).
   A name is never one already used by the cast or another role of the same dialog;
   an exhausted pool falls back to a "the Younger" suffix instead of throwing.
+  Every generated character is dealt exactly one positive, one negative and one
+  tertiary trait from the four aspects, never the same aspect twice: traits set
+  in the role line (*E: new -life) keep their slot, empty slots get a random
+  unused aspect.
 
 ## GENERATION (NEWCOMERS AND POPULATION GROWTH)
 - A generated role line (*E: new, optionally with up to two set traits: *E: new -life, harmony)
   does not score the cast: Dialog creates a fresh Person for it instead - random name from
-  NamePool (filtered against existing names), random gender, exactly the set traits
-  (unset trait slots stay empty; <E trait?> renders its false arm like for any person
-  lacking the trait). The generated Person behaves as a normal role: <E>, <E he>,
+  NamePool (filtered against existing names), random gender, and exactly one positive,
+  one negative and one tertiary trait, always three different aspects (role-line set
+  traits keep their slot; empty slots are dealt a random unused aspect). The
+  generated Person behaves as a normal role: <E>, <E he>,
   quoted dialogue, choices, prerequisites. It is created on the role's first section
   and persists for the whole dialog (roleToPerson), so later sections and effects
   keep referring to the same newcomer.
@@ -328,12 +333,13 @@ Context (EffectContext) provides role resolution, choice variable access, and ev
   two can never drift apart). A refused newcomer simply never joins: cast and population
   are unchanged. A joined Person is fully serialized in DataModel toJSON/fromJSON.
 - Population growth events live in the pool (text/pool.txt, lowest priority, fires once
-  on an idle day): workinprogress/runaway is the first - a young person fleeing a
-  tyrannical grandfather, whose confrontation resolves through existing blocks only
-  (gated choices, (weapons n?), [person ... health -n] injury, [var ...] costs,
-  [bool tyrantenemy true] for the losing outcomes, consumed by future events).
-  The runaway event is NOT currently registered in the pool: it was removed from
-  text/pool.txt per Henrik (2026-12-22) while he rewrites it (runaway2.txt, his WIP).
+  on an idle day): runaway2 is the first - a young person fleeing a tyrannical father,
+  whose confrontation resolves through existing blocks only (gated choices, (weapons n?),
+  (silver 2?), the (G divinity?)(G -harmony?)(weapons 1?) murder beat, [person ...
+  health -n] injury, [var ...] costs, [bool tyrolfenemy true] for the outcomes that
+  leave the old man alive and vengeful, consumed by future events). runaway2 is the
+  finished rewrite of runaway.txt (the old file is deleted) and lives at
+  text/runaway2.txt, registered in the pool manifest (swap-in 2026-12-31).
 - text/trade.txt is registered in the pool manifest at the lowest
   priority and fires once on an idle day, but only with excess food: a
   (food 4?) header prerequisite (four baskets of stores for a camp eating one
