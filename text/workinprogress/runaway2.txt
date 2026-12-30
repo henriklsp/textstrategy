@@ -21,7 +21,7 @@
 *F: harmony
 *G: divinity, -harmony
 *H: magic
-The afternoon is wearing thin, the light pale on the ground and the wind easy between the fires. Smoke stands over the camp in thin lines above the lean-tos. <G> splits kindling at the edge of the fire, and <H> sits mending a line in <H his> hands. You watch from your place by the fire when a young stranger comes into view, walking toward the camp with the set of a person who has already decided to arrive. <E His> clothes are dusty to the knee, and <E his> pack is small, tied at the shoulder.
+The afternoon is wearing thin, the light pale on the ground and the wind easy between the fires. Smoke stands over the camp in thin lines above the lean-tos. <G> splits kindling at the edge of the fire, and <H> sits mending a line in <H his> hands. You watch from your place by the fire when a young stranger comes into view, walking toward the camp already set on arriving. <E His> clothes are dusty to the knee, and <E his> pack is small, tied at the shoulder.
 
 At the edge of the camp <E he> stops and stands, looking in. <F> is on <F his> feet first and comes out to meet <E him>. "Welcome," <F> says. "I am <F>." The stranger gives <E his> name, and <F> repeats the welcome wider, to the whole camp. "Who are you walking with?" <F> asks.
 
@@ -29,13 +29,13 @@ At the edge of the camp <E he> stops and stands, looking in. <F> is on <F his> f
 
 The fire ticks. <F> does not look surprised. "Then come in," <F> says. "Sit by the fire. You are welcome here."
 
-<E He> does not sit yet. "I am asking to stay," <E he> says, and the words are plain, with no pleading in them and no joking either. "Not for charity. I will work for it." Then, quieter: "I am not going back. There is nothing there but orders, and I am done taking them."
+<E He> does not sit yet. "I am asking to stay," <E he> says, and there is no pleading in it and no joking either. "Not for charity. I will work for it." Then, quieter: "I am not going back. There is nothing there but orders, and I am done taking them."
 
 <H> has not spoken yet. <H> looks at <E> a long moment, and then asks: "What is his name?"
 
 "You will know it soon enough," <E he> says. "If he comes."
 
-<F> nods once. "Then sit down, and warm your hands," <F> says. "There is water." <F> calls for it, and you fill a cup from the pot and carry it over, and set it down beside <E him>. <G> shifts a log and makes room on it, and <G> nods. <H> nods after a moment.
+<F> nods once. "Then sit down, and warm your hands," <F> says. "There is water." <F> calls for it, and you fill a cup from the pot and carry it over, and set it down beside <E him>. <G> shifts a log and makes room on it, and nods. <H> nods after a moment.
 
 <E He> sits. The fire is on <E his> face, and <E he> does not look away. The camp goes on around <E him>, and nobody asks anything more, not yet.
 #10 "Why are you here?"
@@ -43,7 +43,7 @@ The fire ticks. <F> does not look surprised. "Then come in," <F> says. "Sit by t
 
 §10
 <E> sits with the water and answers questions, a few words at a time, not one long telling.
-"This morning," <E he> says. "I took my own bundle and I walked out. His orders, his errands, his temper, and nothing of it ever asks. Today there was one order more. That one I did not take."
+"This morning," <E he> says. "I took my own bundle and I walked out. His orders, his errands, his temper, and not one of them ever asks why. Today there was one order more. That one I did not take."
 "Why this camp, of all of them?" <H> asks.
 <E He> shrugs. "It is the nearest one that would hear me out."
 "And your father?" <H> asks.
@@ -63,31 +63,28 @@ Around the fire, nobody argues with it.
 <E He> does not soften it. "Not a happy marriage. Not ever, so far as I could see. There was always something underneath, and we all felt it."
 "Something from before," <H> says. "Her first husband."
 "A duel," <E he> says. "He killed him, and took her for his own after. Her people never came near us again, and his never let it go. The resentment never died out of the family. I grew up inside it."
-#12 "What was this morning's order?"
-#25 "Let's have a word with Tyrolf"
 
-§12
-<E he> tells it plainly. An order about nothing that mattered, where the water should be carried, how the firewood should lie, and the stick coming down on the ground when <E he> was slow about it. One order on top of a lifetime of orders.
+An order about nothing that mattered, where the water should be carried, how the firewood should lie, and the stick coming down on the ground when <E he> was slow about it. One order on top of a lifetime of orders.
 "So I took my bundle and walked," <E he> says.
 "And where will you go, if not here?" <F> asks.
 "Camp to camp. There is no going back to him. There never was. I just had not walked yet."
 <F> asks the next one gently. "Will he follow?"
-<E He> does not hesitate. "He has never once let anything go. Not a coin, not a grudge, not me. He is old now, and he still has not let anything go."
+<E He> does not hesitate. "He has never once let anything go. Not a coin, not a grudge, not me."
 #25 "Let's have a word with Tyrolf"
-#26 "<E He> stays, and the camp will stand by it"
+#26 "You are welcome to stay"
 
 §15
-<E he> answers that one plainly too, and does not dress it up.
+<E> considers the question a moment.
 "Nothing out of the ordinary," <E he> says. "Hands that learn. A back that carries. I am no smith, no sailor, nothing with a name to it."
-Nobody laughs at the honesty. Around the fire the others go on with small work, and the listening is the kind that leaves a person room to talk or not talk. <E He> takes that room, and gives the rest the same way <E he> gave the first: plain, with no case made for it.
+Nobody laughs at the honesty. Around the fire the others go on with small work, and the listening is the kind that leaves a person room to talk or not talk. <E He> takes that room, and gives the rest the same way <E he> gave the first, with no case made for it.
 <E divinity?"I know the rites," <E he> says. "The words for sowing, for a birth, for the dead. Good enough for a field and a feast day.";><E magic?"I have the knack for small workings," <E he> says. "A woven charm that holds, if it is woven right. I can show you, and you can judge.";><E life?"I know plants," <E he> says. "And weather in the teeth. Gathered, not taught.";><E harmony?"I read people," <E he> says. "And I can keep a peace, given a fair chance and room to try.";>
 "Out here," <F> says, "a willing pair of hands is worth more than a trade. We landed with less."
-#25 "Let's have a word with Tyrolf"
-#26 "<E He> stays, and the camp will stand by it"
+#25 "Let's have a word with your father"
+#26 "You are welcome to stay"
 
 §25
 You and <H> go looking for Tyrolf among the scattered camps of the survivors. The name does half the asking: say Battleflame at a fire, and heads come up, and somebody always answers.
-The camps are small and wary, each family keeping its own stretch of ground, and none of them want a feud with a name worth a nickname. But someone points you to one set apart from the others: a lean-to of sailcloth, a cold fire ring, the leavings of a hasty life. A cup stands by the fire, half full, going cold. In the ground beside the lean-to, fresh prints head back the way you came, and with them the drag of a stick.
+The camps are small and wary, each family keeping its own stretch of ground, and none of them want a feud with a name worth a nickname. But someone points you to one set apart from the others: a lean-to of sailcloth, a cold fire ring, the leavings of a hasty departure. A cup stands by the fire, half full, going cold. In the ground beside the lean-to, fresh prints head back the way you came, and with them the drag of a stick.
 "He took the stick," <H> says. "That is a fact worth the walk. He went armed, and in a hurry."
 Whoever you ask tells it the same: an old man, hard on his feet, asking after a runaway child, going camp to camp.
 <H> looks back the way you came. "If he is out there asking camp to camp, he will find his answer soon enough. The camp should be home when he does. I would rather we were there to answer him than out here answering nobody."
@@ -105,7 +102,7 @@ So the afternoon is yours, and the camp takes it back, and the fire is fed, and 
 §27
 You go on looking. Camp to camp, path after path, the name over every fire. Nobody has seen him, nobody has heard of him, and the answers get shorter the further the light goes. By the time you and <H> turn for home, the last of the light is grey on the land, and you go at a run.
 You come into your camp after dark, and the sound of it reaches you before the sight does. The stores are torn open. Food lies scattered and spoiled across the ground, stamped in, ruined past saving. <F> sits holding an arm that sits wrong, and <G> is bleeding from the temple and still on <G his> feet. Tyrolf is gone.
-<E> is bruised across the face and still standing, and tells it plainly. "He came in out of the dark. I have never seen a man go berserk the way he did. He wrecked what he could reach, swore revenge, and went. It took all of us to put him off, and he is old."
+<E> is bruised across the face and still standing. "He came in out of the dark. I have never seen a man go berserk the way he did. He wrecked what he could reach, swore revenge, and went. It took all of us to put him off, and he is old."
 Then, without waiting to be asked: "Give me work. I will help."
 [person F health -40]
 [person G health -25]
@@ -121,7 +118,7 @@ Nobody answers <F>, and the work gets loud after that, and nobody stops for talk
 Tyrolf never comes. But the word does, camp to camp, the way words travel between camps, and it loses nothing in the travelling: a camp here promised shelter and took the promise back before sunset.
 The camp is quiet by dark, and no one raises it at the fire again.
 [person F attitude -3]
-[log <E> was promised the camp would stand by <E him>, and then was sent away again.]
+[log <E> was welcomed to stay, and then was sent away again.]
 
 §40
 Later in the afternoon there is shouting at the edge of the camp, and by the time you are on your feet it is a furious argument.
@@ -130,7 +127,7 @@ Tyrolf stands there with his stick, and up close he is smaller than his voice, d
 <E> stands behind the others and does not answer him.
 <F> steps into the space between them, hands open and low. "Old one, you are shouting at your own blood. Hear the camp out before you decide what it is."
 "There is nothing to hear," <G> calls from behind you, and comes forward a step. "A man comes to our camp and makes demands. Let him make them, then. I have wanted something to do since we landed."
-The two of them stand a spear's length apart with nothing in it but air, and the argument is not calming.
+The two of them stand a spear's length apart, and the argument is not calming.
 #41 Send <E him> back with him
 #42 Stand between them
 
@@ -138,7 +135,7 @@ The two of them stand a spear's length apart with nothing in it but air, and the
 <E He> stands very still while the words land.
 "I am not going back," <E he> says, and the voice is level. "I walked out this morning, and I do not walk back."
 "Then come," the old man says, and closes his hand on <E his> arm. It is not a request.
-"You could keep <E him>," <F> says, quietly, and leaves it there. The fire does not answer, and neither do you.
+"You could keep <E him>," <F> says quietly, and leaves it there. The fire does not answer, and neither do you.
 There is nothing for it after that. <E> is led away by the arm, looking once at the fire, and the two of them go the way they came, growing smaller down the path until the distance takes them.
 The camp stirs back to its work. <F> does not, not right away. <F> stands looking down the empty path until there is nothing left to see, and then goes back to work alone.
 [person F attitude -3]
@@ -149,20 +146,21 @@ You step between them, and the camp comes in behind you, and Tyrolf stops with t
 He states his claim. "The child. The work. The debt. All mine," he says. "I will have it back whole, or in pieces, as it pleases me."
 <E> says nothing at all, and <E his> hands have closed at <E his> sides.
 "Whatever is owed here, it is not a person," <F> says.
-"No," the old man says, and shows half a mouthful of teeth. "That is why they stay poor."
+"No," the old man says, and shows half a mouthful of teeth. "That is why folk stay poor."
 Behind you, <G> rolls <G his> shoulders once, and does not trouble to hide it. Around you the others wait on your word.
 #50 Threaten him
 #60 Offer him silver and food
 #70 Punch him
 
 §50
-You let the silence sit until the fire fills it, and then you speak, and your voice is the one that has given orders in this camp since the wreck.
+You let the silence sit until the fire fills it, and then you speak.
 "Turn around. No one standing here is yours."
 The old man's eyes go along the camp, face by face, hand by hand, unhurried, and he gives nothing back.
 "Big words," he says at last. "I have heard big words on every coast I ever walked. They cost nothing to say. What I have never once heard is a big word standing between me and mine when it got dear."
-The fire works at its wood behind you. Somewhere at your back somebody shifts their weight, and the old man hears it, and his head tilts a fraction at the sound.
+The fire works at its wood behind you. Somewhere behind you somebody shifts their weight, and the old man hears it, and his head tilts a fraction at the sound.
 #51 (weapons 1?) Raise your weapon
 #52 (not weapons 1?) Raise your fists
+#53 Try to reason with him
 
 §51
 You raise your weapon, and the camp steps forward with you, and the line of you closes, shoulder to shoulder, without a word.

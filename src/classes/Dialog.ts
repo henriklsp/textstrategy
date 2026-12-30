@@ -132,19 +132,25 @@ export class Dialog implements EffectContext, TextSubstitutionContext, Prerequis
         return this.substitution.substitute(this.currentSection.getText());
     }
 
-    // Get available choices for the current section with role substitutions (<A>, <B>, ...).
+    // Get available choices for the current section with the same tag substitution
+    // as section text (roles, pronouns like <E him>, variables). The UI renders the
+    // text as returned and does not substitute anything itself.
     // Choices that contain unassigned roles are hidden (treated as if prerequisites are false).
-    // Other variable types are not processed in choices.
     // An empty list means the dialog is at its end (see endDialog).
     public getCurrentChoices(): Choice[] {
         if (!this.currentSection) return [];
         return this.getVisibleChoices(this.currentSection)
+            .filter(choice => {
+                // Hide choices that contain unassigned role tags (checked on the raw text)
+                const roleTagMatch = choice.getText().match(/<([A-Za-z]\w*)>/);
+                if (roleTagMatch && !this.roleToPerson.has(roleTagMatch[1])) {
+                    return false;
+                }
+                return true;
+            })
             .map(choice => {
                 const originalText = choice.getText();
-                const processedText = originalText.replace(/<([A-Za-z]\w*)>/g, (match, roleName) => {
-                    const person = this.roleToPerson.get(roleName);
-                    return person ? person.getName() : match;
-                });
+                const processedText = this.substitution.substitute(originalText);
 
                 // If the text changed, create a new Choice with the processed text
                 // Keep the same prerequisites and section reference
@@ -152,19 +158,6 @@ export class Dialog implements EffectContext, TextSubstitutionContext, Prerequis
                     return new Choice(processedText, choice.getPrerequisites(), choice.getSection());
                 }
                 return choice;
-            })
-            .filter(choice => {
-                // Hide choices that contain unassigned role tags
-                const text = choice.getText();
-                const roleTagMatch = text.match(/<([A-Za-z]\w*)>/);
-                if (roleTagMatch) {
-                    const roleName = roleTagMatch[1];
-                    // If the role is not assigned, hide this choice
-                    if (!this.roleToPerson.has(roleName)) {
-                        return false;
-                    }
-                }
-                return true;
             });
     }
 
