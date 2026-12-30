@@ -61,10 +61,10 @@ Around the fire, nobody argues with it.
 "She died on the voyage," <E he> says. "I meant to leave the moment we made land. Today was the first morning I could."
 "What was he like?" <F> asks. "Your father?"
 <E He> does not soften it. "Not a happy marriage. Not ever, so far as I could see. There was always something underneath, and we all felt it." <E -life?<E He> says it flat, and does not look at anyone while <E he> says it.>
-"Something from before," <H> says. "Her first husband."
-"A duel," <E he> says. "He killed him, and took her for his own after. Her people never came near us again, and his never let it go. The resentment never died out of the family. I grew up inside it."
+"She had a first husband, before my father," <E he> says. "A duel."
+"My father killed him, and took her for his own after. Her people never came near us again, and his never let it go. The resentment never died out of the family. I grew up inside it."
 
-An order about nothing that mattered, where the water should be carried, how the firewood should lie, and the stick coming down on the ground when <E he> was slow about it. One order on top of a lifetime of orders.
+"An order about nothing that mattered," <E he> says. "Where the water should be carried. How the firewood should lie. And the stick coming down on the ground when I was slow about it. One order on top of a lifetime of orders."
 "So I took my bundle and walked," <E he> says.
 "And where will you go, if not here?" <F> asks.
 "Camp to camp. There is no going back to him. There never was. I just had not walked yet."
