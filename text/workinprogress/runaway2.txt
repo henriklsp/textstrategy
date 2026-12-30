@@ -50,7 +50,7 @@ The fire ticks. <F> does not look surprised. "Then come in," <F> says. "Sit by t
 "And your father?" <H> asks.
 
 "Tyrolf," <E he> says, and only the name. <E -divinity?<E He> says it plain, with no flourish on it at all.>
-<H> looks up from the fire at that, and thinks out loud. "Tyrolf. There were men who called that one Battleflame, before the boats left. I thought the name had died with the wars." <H> turns the fact over a while longer. <H -harmony?<H> says the name once more, quieter, and lets it lie;<H> makes a small warding sign, and does not explain it.>"A man with a name worth a nickname does not lose what he calls his. He will come."
+<H> looks up from the fire at that, and thinks out loud. "Tyrolf. There were men who called that one Battleflame, before the boats left. I thought the name had died with the wars." <H> turns the fact over a while longer. <H -harmony?<H> says the name once more, quieter, and lets it lie;<H> makes a small warding sign, and does not explain it.> "A man with a name worth a nickname does not lose what he calls his. He will come."
 Around the fire, nobody argues with it.
 #11 "What of your family?"
 #25 "Let's have a word with Tyrolf"
@@ -122,7 +122,7 @@ The camp is quiet by dark, and no one raises it at the fire again.
 [log <E> was welcomed to stay, and then was sent away again.]
 
 §40
-Later in the afternoon there is shouting at the edge of the camp, and by the time you are on your feet it is a furious argument.
+Later, there is shouting at the edge of the camp, and by the time you are on your feet it is a furious argument.
 Tyrolf stands there with his stick, and up close he is smaller than his voice, <?dry and weathered brown;raw-boned and grey through the face>, an old rope's strength still knotted in the shoulders. He pays the camp no courtesy at all.
 "There," he says, and the stick comes up to point. "The child. The work. The debt. All mine, and I will have it back."
 <E> stands behind the others and does not answer him.
@@ -265,4 +265,5 @@ It is not done, and the whole camp heard him say it. <F> sits bent around <F his
 [bool tyrolfenemy true]
 [join E]
 [log <E> came asking for shelter and stayed with the camp.]
+
 
