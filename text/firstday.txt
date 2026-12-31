@@ -80,7 +80,7 @@ So the five of you keep to yourselves and make do, and sit close around the box 
 §40
 You have hardly finished saying it before the answer comes twice at once, over itself: <C>'s face turned to the green land, <B>'s to the grey water, and neither at the other.
 "Food first," says <C>. "Hunger does not wait for anything we can raise. There is food out there for anyone who goes looking, and I am going looking."
-"And when the weather turns again?" says <B>. "Tonight, or in ten days, it will turn. We were lucky once, and luck does not keep. Build first. What we raise this morning is what stands between us and the next storm." <B -life?There is no love of any growing thing in the argument, only the arithmetic of what stands and what falls.;>
+"And when the weather turns again?" says <B>. "Tonight, or in ten days, it will turn. We were lucky once, and luck does not keep. Build first. What we raise this morning is what stands between us and the next storm." <B -life?There is no love of any growing thing in the argument, only the counting of what stands and what falls.;>
 "Food is also what stands between us and the next storm," says <C>. "The shorter one."
 <A> listens to all of it, and then says it plainly. "Both are right. That is what is wrong with today. Whatever we choose, we choose a thing and lose a thing. A day spent foraging is a day nothing grows out of the sand. A day spent building is a day the food does not gather itself. Every hand given to one thing is missing from another."
 <D> looks from one face to the next, and then at you. "Then let us choose it together and carry it together," <D> says. "A day the five of us do not agree on is worse than a day spent wrong."
