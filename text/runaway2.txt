@@ -49,7 +49,7 @@ The fire ticks. <F> does not look surprised. "Then come in," <F> says. "Sit by t
 "And your father?" <H> asks.
 
 "Tyrolf," <E he> says, and only the name. <E -divinity?<E He> says it plain, with no flourish on it at all.>
-<H> looks up from the fire at that, and thinks out loud. "Tyrolf. There were men who called that one Battleflame, before the boats left. I thought the name had died with the wars." <H> turns the fact over a while longer. <H -harmony?There is appetite in the turning of it. "Battleflame," <H he> says again, to hear how it sounds. "If the old man wants one more fight, there are worse evenings for it.;<H> does not like where the thought goes. "A name out of the wars, come to a quiet camp," <H he> says. "That kind of name does not come for the peace.> "A man with a name worth a nickname does not lose what he calls his. He will come."
+<H> looks up from the fire at that, and thinks out loud. "Tyrolf. There were men who called that one Battleflame, before the boats left. I thought the name had died with the wars." <H> turns the fact over a while longer. <H -harmony?<H he> says the name once more, to hear how it sounds. "Battleflame. If the old man wants one more fight, there are worse evenings for it.;<H> shakes <H his> head over it. "A name out of the wars, come to a quiet camp," <H he> says. "That kind of name does not come for the peace.> "A man with a name worth a nickname does not lose what he calls his. He will come."
 Around the fire, nobody argues with it.
 #11 "What of your family?"
 #25 "Let's have a word with Tyrolf"
