@@ -108,6 +108,10 @@ src/browser.ts (browser) or src/index.ts (Node)
   - Role references: `<A>`, `<B>` -> person name
   - Numeric variables: `<food>` -> current value as string
   - Amount phrases: `<food amount>` -> "no food" / "one basket of food" / "2 baskets of food"
+  - Person-task phrases: `<A task>` / `<A working>` -> the bound person's current task as
+    prose ("cutting wood"), `<A task original>` -> the task the engine remembers them for
+    (their pre-rest task, falling back to the current task); visible-tag fallback if the
+    role is unbound
     (one is spelled out, every other amount is digits)
   - Boolean checks: `<hasDoneIt?>` -> "true"/"false"
   - Conditional logic: `<food 2?a;b>` -> a if food >= 2, else b
@@ -215,6 +219,12 @@ Context (EffectContext) provides role resolution, choice variable access, and ev
 - **Prerequisite.ts**: Generic condition wrapper. Base class for all prerequisites.
   Implements isMet(dataModel) method. Used for dialog choices, text conditionals, and
   event prerequisites (Event header, checked by GameLoop when the event comes due).
+  Recognized condition families include boolean variables (hasDoneIt), numeric
+  comparisons (gold 5, gold>>1), building/constructing states, can-do-task (can fish),
+  person traits (A life, B -magic), person-task ability (D can fish) and person stats
+  (B injured: at or below the person's forced-rest threshold; B health 25, B attitude
+  50: >= semantics). Stat conditions on an unbound role are never met, and an unbound
+  role's conditional tag renders empty (the engine's unbound-role rule).
 - **PrerequisiteParser.ts**: Parses condition expressions into Prerequisites. Single entry
   point used for all condition sites (choices, <cond?a;b>, event headers). A "not " prefix
   negates the rest of the expression (not food 2, not hasdoneit, not A magic); "not" may
@@ -461,11 +471,14 @@ generic, so future triggers can reuse it without redesign:
   lives in one place next to the trigger code: adding a building means adding its
   event file, nothing else. consumePendingTriggers() hands the triggers out once.
 - Two crisis triggers come from the daily update itself, each with its own event
-  file (placeholder quality): applyConsumption's starvation branch queues
-  workinprogress/starving on the first starving day of an episode (food below what
-  the population needs), and enforceForcedRest queues workinprogress/weak the
-  first time in an episode a character is demoted to rest by health (at or below
-  their forced rest threshold; a healthy benched builder is not a health demotion).
+  file: applyConsumption's starvation branch queues workinprogress/starving on the
+  first starving day of an episode (food below what the population needs), and
+  enforceForcedRest queues workinprogress/weak the first time in an episode a
+  character is demoted to rest by health (at or below their forced rest threshold;
+  a healthy benched builder is not a health demotion, and a person already resting
+  never triggers it). The weak trigger carries the day's demotions as a payload:
+  a list of {person, formerTask}, worst off first (health ascending, ties by cast
+  order), so the event can name who went down and what work stopped.
 - Episode semantics: each crisis trigger fires once per contiguous episode, never
   every day of an ongoing crisis. DataModel keeps two transient episode flags
   (starvingEpisodeAnnounced, weakEpisodeAnnounced, never serialized): the starving
@@ -477,6 +490,11 @@ generic, so future triggers can reuse it without redesign:
   each as a named event due that same day (delay 0): the completion event plays in
   the afternoon of the day the build finished, after anything already scheduled
   for the day. Missing event files hit the existing unknown-event skip.
+- For the weak trigger, GameLoop binds the demotion payload to the event's roles
+  before the dialog starts: role A is pinned to the worst-off demoted person, role
+  B to the second (pinned unbound if only one went down), so the prose never has
+  to resolve a collapsed person by trait scoring. Dialog's resolvePersonSelections
+  binds pinned roles first and scores only the rest.
 
 ## STARVATION, HEALTH AND REST
 - One unit of food is a basket that feeds a family for a day: each day the settlement eats 0.2 food per character
@@ -487,6 +505,10 @@ generic, so future triggers can reuse it without redesign:
 - Characters at or below their forced rest threshold (default 25%) are moved to the rest task at the start of the daily update;
   healthy builders benched because nothing is under construction are remembered in formerBuilders
   and auto-resume the build task when the next construction starts (player-assigned other work wins)
+- Health demotions to rest are remembered the same way, per person, in formerTasks (serialized):
+  the demoted person auto-resumes their remembered task once they are fit for it again, a player
+  assignment always wins (and drops the memory), and a remembered task they can no longer perform
+  keeps the memory without forcing anything
 - Trait modifiers: positive life heals 1.5x, negative life heals 0.5x; positive divinity keeps working down to 30% health
   and is only forced to rest at 15%, negative divinity gives up earlier (75% / 37.5%) and takes 1.25x starvation damage;
   positive harmony loses half attitude from starvation, negative harmony loses double
@@ -495,7 +517,10 @@ generic, so future triggers can reuse it without redesign:
   Starvation drains the health/attitude of the named cast only.
 - The crisis appears in prose as well: the first starving day of an episode schedules
   workinprogress/starving and the first health demotion to forced rest schedules
-  workinprogress/weak (see ENGINE-TRIGGERED EVENTS for the episode semantics).
+  workinprogress/weak (see ENGINE-TRIGGERED EVENTS for the episode semantics and the
+  demotion payload / role binding). Both are prose-complete camp-level events:
+  starving names no individual sufferer (the camp starves as one), weak names the
+  collapsed person(s) via the engine-bound roles A and B.
 - Starvation consumes no food (stores are already empty)
 - Death at 0 health is intentionally not implemented yet
 - A feast food sink (council spending surplus food to raise health and attitude) is deferred (see todo.txt)

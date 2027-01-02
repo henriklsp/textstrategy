@@ -1,5 +1,5 @@
 === Textstrategy end-to-end story log ===
-Seed: 2 | Target day: 20 | Started: 2026-12-22T06:51:41.310Z
+Seed: 2 | Target day: 20 | Started: 2027-01-02T01:47:59.644Z
 
 
 The sun is low in the west, and the sea beneath it turns from bronze to iron. The wind is warm and salt, with no rain in it yet. The light is going, but slowly; the evening will be long. This is the last boat. She is old and salt-blanched, and she carries more than she was built to carry: refugees and everything they own, bundles and children and cooking pots lashed down between the benches. The storm took the sail days ago, and the sea kept it. Since then everyone rows in turns, and the oars keep their slow rhythm on the water, hour upon hour, patient beyond the patience of any crew. Everyone is tired. The fresh water is nearly gone; there is only what the rains give, and the rains have been few. The food from home is long gone too: the bread went first, weeks ago, then everything else that could keep, and for a long time now everyone has lived on what the fishing lines bring up, raw fish and rain water, the catch of one day against the hunger of the next. There is no land in sight, in any direction. There is no way back. Among the rowers are your three friends: proud and determined Arik, glum and cynical Bearn, and clever Eya. Near you, your fourth friend Agnar sleeps under a tarp, worn hollow by the voyage. You decide not to wake him. Let the sleeping sleep. Your own turn at the oars is over, and Arik's turn has ended too. He is exhausted, but too proud to show it, and keeps rowing, reluctant to hand over the oar. Behind you, the next rowers settle into their seats, and the strokes go on.
@@ -17,7 +17,7 @@ Arik is quiet. The oars fill the silence with their patient rhythm. The mast cre
 Later, Bearn's turn at the oars ends. He sits down heavily beside you and does not speak for a long time. His hands lie open in his lap, and they do not move. The rowing has taken everything; there is nothing left in him, and he makes no pretense otherwise. "I am done," he finally says. "Not tired-done. Done all the way through." He is quiet again. Then he says: "Maybe we should have knelt while we could. The Emperor would have left us our village. Instead we have this boat." He looks at Arik across the deck, at all that undimmed certainty. Then at you. What do you say?
 > Say little - just listen
 
-You sit close and say nothing. Bearn does not talk the way Arik talks; words cost him something. So you share the silence instead, the old kind, the kind that does not need filling. After a while he leans back and closes his eyes, and the sounds of the boat go on around you both: oar, rope, sea, breath. A word or two passes his lips, the old words that go with the setting of a keel, and then he is quiet again.
+You sit close and say nothing. Bearn does not talk the way Arik talks; words cost him something. So you share the silence instead, the old kind, the kind that does not need filling. After a while he leans back and closes his eyes, and the sounds of the boat go on around you both: oar, rope, sea, breath. Once, quietly, he says a name, one of the ones the sea took, and nothing more.A word or two passes his lips, the old words that go with the setting of a keel, and then he is quiet again.
 > Sit in silence
 
 Last, Eya's turn at the oars ends. She sits down beside you, pulls a blanket over you both, and looks up at the sky, where the first stars come out between the clouds. "Weed in the water today," says Eya. "Fresh weed, torn off rocks, not old floating stuff. And gulls at noon - gulls do not come this far out unless there is land. I think there is a coast ahead of us. I cannot promise it." The words settle over the benches. Somewhere behind you, someone repeats them, quietly, to someone else. Hope moves through this boat the same way: one bench at a time. What do you say?
@@ -79,64 +79,77 @@ You saw no one, but the land did not feel empty. Before you part, Bearn asks wha
 Bearn will spend tomorrow cutting wood, and you both agree to tell the others what you saw, and what to watch for. The new land watches you back, and you do not yet know what watches. TODO: camp reactions to what you found, bounty changes, follow-up event with the inhabitants.
 > End
 
-Arik Eya Agnar Bearn gather for council meeting. Bearn reports. He says "We have 2 baskets of food and 13 stacks of wood." Arik gives his report on military status. TODO... Eya explains no ongoing construction. Agnar reports the days behind: little has happened. Bearn explains who is doing what. He says "Agnar is scavenging. Eya and Elrid are resting. And Arik and I are cutting wood." Which task should we assign people to do?
-> Resting
+The afternoon has gone long and low, and there is a first cool in the air that makes the fires matter again. Smoke stands over the camp in thin lines above the lean-tos. Arik stacks the new-cut kindling, and Eya sits mending a line in her hands. You watch from your place by the fire when a young stranger comes into view, walking toward the camp already set on arriving. His clothes are dusty to the knee, and his pack is small, tied at the shoulder.
 
-Resting produces nothing, but it is the only way to recover health. Who should we tell to rest and gather their strength? Agnar says that the weak and weary must be spared the day's work.
-> Agnar
+At the edge of the camp he stops and stands, looking in. Bearn is on his feet first and comes out to meet him. "Welcome," Bearn says. "I am Bearn." The stranger gives his name, and Bearn repeats the welcome wider, to the whole camp. "Who are you walking with?" Bearn asks.
 
-Agnar will spend the day resting. The council turns to other matters.
-> Back to business
+"No one," he says. "I walked out of my father's camp this morning."
 
-Arik Eya Agnar Bearn gather for council meeting. Bearn reports. He says "We have 2 baskets of food and 13 stacks of wood." Arik gives his report on military status. TODO... Eya explains no ongoing construction. Agnar reports the days behind: little has happened. Bearn explains who is doing what. He says "Agnar, Eya and Elrid are resting. And Arik and I are cutting wood." Which task should we assign people to do?
-> Resting
+The fire ticks. Bearn does not look surprised. "Then come in," Bearn says. "Sit by the fire. You are welcome here."
 
-Resting produces nothing, but it is the only way to recover health. Who should we tell to rest and gather their strength? Agnar says that the weak and weary must be spared the day's work.
-> Arik
+He does not sit yet. "I am asking to stay," he says, and there is no pleading in it and no joking either. "Not for charity. I will work for it." Then, quieter: "I am not going back. There is nothing there but orders, and I am done taking them."
 
-Arik will spend the day resting. The council turns to other matters.
-> Back to business
+Eya has not spoken yet. Eya looks at Halvard a long moment, and then asks: "What is his name?"
 
-Arik Eya Agnar Bearn gather for council meeting. Bearn reports. He says "We have 2 baskets of food and 13 stacks of wood." Arik gives his report on military status. TODO... Eya explains no ongoing construction. Agnar reports the days behind: little has happened. Bearn explains who is doing what. He says "Agnar, Arik, Eya and Elrid are resting. And I am cutting wood." Which task should we assign people to do?
-> Nothing. All is good.
+"You will know it soon enough," he says. "If he comes."
 
-That is all for now. The council will meet again in ten days.
-> Council adjourned.
+Bearn nods once. "Then sit down, and warm your hands," Bearn says. "There is water." Bearn calls for it, and you fill a cup from the pot and carry it over, and set it down beside him. Bearn passes it on without a word over it, and does not meet his eyes while he does Arik shifts a log and makes room on it, and nods. Eya nods after a moment.
 
-The afternoon meal is a small one, and then there is none. The baskets stand empty, turned out and shaken, and the sand at the bottom of the last one is the closest thing to food the camp owns. You look at the empty baskets and then at the people, and they look back, and nobody says the word hungry, because nobody needs to. The sea is there and the green is there and neither of them hands anything over for free. Tomorrow something must be gathered, caught, found or traded, or tomorrow's meal will be smaller than today's. What now?
-> Call the others together
+He sits. The fire is on his face, and he does not look away. The camp goes on around him, and nobody asks anything more, not yet.
+> "How can you help us?"
 
-You call them together around the empty baskets, and there is no waiting for anyone to ask why. The talk starts at once: who walks where tomorrow, who takes what work, what is worth trying first. Before long the talk has made itself a council, the way talks do, and you sit down to it properly.
+Halvard considers the question a moment. "Nothing out of the ordinary," he says. "Hands that learn. A back that carries. I am no smith, no sailor, nothing with a name to it." Nobody laughs at the honesty. Around the fire the others go on with small work, and the listening is the kind that leaves a person room to talk or not talk. He takes that room, and gives the rest the same way he gave the first, with no case made for it. "I know plants," he says, and warms to it. "Which leaf feeds, which one kills, where the deer bed down, when the berries will come in. Put me in the green and I will feed you all. Gathered, not taught." "Out here," Bearn says, "a willing pair of hands is worth more than a trade. We landed with less."
+> "Let's have a word with your father"
+
+You and Eya go looking for Tyrolf among the scattered camps of the survivors. The name does half the asking: say Battleflame at a fire, and heads come up, and somebody always answers. The camps are small and wary, each family keeping its own stretch of ground, and none of them want a feud with a name worth a nickname. But someone points you to one set apart from the others: a lean-to of sailcloth, a cold fire ring, the leavings of a hasty departure. A cup stands by the fire, half full, going cold. In the ground beside the lean-to, fresh prints head back the way you came, and with them the drag of a stick. "He took the stick," Eya says. "That is a fact worth the walk. He went armed, and in a hurry." Whoever you ask tells it the same: an old man, hard on his feet, asking after a runaway child, going camp to camp. Eya looks back the way you came. "If he is out there asking camp to camp, he will find his answer soon enough. The camp should be home when he does. I would rather we were there to answer him than out here answering nobody."
+> Continue searching for Tyrolf
+
+You go on looking. Camp to camp, path after path, the name over every fire. Nobody has seen him, nobody has heard of him, and the answers get shorter the further the light goes. By the time you and Eya turn for home, the last of the light is grey on the land, and you go at a run. You come into your camp after dark, and the sound of it reaches you before the sight does. The stores are torn open. Food lies scattered and spoiled across the ground, stamped in, ruined past saving. Bearn sits holding an arm that sits wrong, and Arik is bleeding from the temple and still on his feet. Tyrolf is gone. Halvard is bruised across the face and still standing. "He came in out of the dark. I have never seen a man go berserk the way he did. He wrecked what he could reach, swore revenge, and went. It took all of us to put him off, and he is old." Then, without waiting to be asked: "Give me work. I will help."
 
 
-Arik Eya Agnar Bearn gather for council meeting. Bearn reports. He says "We have 0 baskets of food and 16 stacks of wood." Arik gives his report on military status. TODO... Eya explains no ongoing construction. Agnar reports the days behind: The camp ran out of food, and the baskets stood empty. Bearn explains who is doing what. He says "Agnar, Arik, Eya and Elrid are resting. And I am cutting wood." Which task should we assign people to do?
-> Nothing. All is good.
+The afternoon meal is counted out and does not reach around. The last basket goes from hand to hand, each portion smaller than the one before it, and then it is empty, turned upside down and shaken over the cloth, and what comes down is sand and a couple of husks. Somebody passes the basket back to you, and you hold it a moment, because there is nothing else to do with your hands. The camp goes quiet around the empty racks. Faces turn toward them, then away. A child is given water and told it is supper, and drinks it slowly, to make it last. Out to the west the sea lies flat with all its weather in it, and the green stands on the far side of the dunes, and neither one hands anything over unearned."Then we share the work of not starving," says Bearn, and the words are meant to be caught and passed along. "More hands out tomorrow, and nobody carries the worry alone. That is the whole of the plan, and it is enough." Tomorrow something must be gathered, found or fished, or tomorrow's count will come up smaller than today's. What now?
+> Leave it for now
 
-That is all for now. The council will meet again in ten days.
-> Council adjourned.
+You say nothing, and the camp goes quiet around the empty racks. Anyone can see what tomorrow is for; the hunger will do the organizing, and it organizes without being asked. Before the light is gone the work of the evening is done at half speed, the tools seen to, the baskets set upright for the morning, everything made ready for a day that has not been agreed on out loud and is understood all the same. The people move through the dusk slowly, saving their strength where they think nobody is watching, and the racks stand empty in the last of the light, and the sea keeps its distance.
 
-Arik Eya Agnar Bearn gather for council meeting. Bearn reports. He says "We have 0 baskets of food and 18 stacks of wood." Arik gives his report on military status. TODO... Eya explains no ongoing construction. Agnar reports the days behind: little has happened. Bearn explains who is doing what. He says "Agnar, Arik, Eya and Elrid are resting. And I am cutting wood." Which task should we assign people to do?
-> Nothing. All is good.
 
-That is all for now. The council will meet again in ten days.
-> Council adjourned.
-
-Arik Eya Agnar Bearn gather for council meeting. Bearn reports. He says "We have 0 baskets of food and 18 stacks of wood." Arik gives his report on military status. TODO... Eya explains no ongoing construction. Agnar reports the days behind: little has happened. Bearn explains who is doing what. He says "Agnar, Arik, Eya and Elrid are resting. And I am cutting wood." Which task should we assign people to do?
+Arik Eya Agnar Bearn gather for council meeting. Bearn reports. He says "We have 0 baskets of food and 13 stacks of wood." Arik gives his report on military status. TODO... Eya explains no ongoing construction. Agnar reports the days behind: Halvard stayed with the camp after Tyrolf wrecked it and swore revenge. The camp ran out of food, and the baskets stood empty. Bearn explains who is doing what. He says "Agnar is scavenging. Eya, Elrid and Halvard are resting. And Arik and I are cutting wood." Which task should we assign people to do?
 > Woodcutting
 
 Woodcutting provides wood. Who should we assign to cut wood? Arik wants to be in charge of woodcutting, because the best axe is his.
-> Arik
+> Eya
 
-Arik will spend the day cutting wood. The council turns to other matters.
+Eya will spend the day cutting wood. The council turns to other matters.
 > Back to business
 
-Arik Eya Agnar Bearn gather for council meeting. Bearn reports. He says "We have 0 baskets of food and 18 stacks of wood." Arik gives his report on military status. TODO... Eya explains no ongoing construction. Agnar reports the days behind: little has happened. Bearn explains who is doing what. He says "Agnar, Eya and Elrid are resting. And Arik and I are cutting wood." Which task should we assign people to do?
+Arik Eya Agnar Bearn gather for council meeting. Bearn reports. He says "We have 0 baskets of food and 13 stacks of wood." Arik gives his report on military status. TODO... Eya explains no ongoing construction. Agnar reports the days behind: Halvard stayed with the camp after Tyrolf wrecked it and swore revenge. The camp ran out of food, and the baskets stood empty. Bearn explains who is doing what. He says "Agnar is scavenging. Elrid and Halvard are resting. And Arik, Eya and I are cutting wood." Which task should we assign people to do?
 > Order construction of a building
 
-We have 18 stacks of wood. What should we build?
+We have 13 stacks of wood. What should we build?
 > Nothing for now.
 
-Arik Eya Agnar Bearn gather for council meeting. Bearn reports. He says "We have 0 baskets of food and 18 stacks of wood." Arik gives his report on military status. TODO... Eya explains no ongoing construction. Agnar reports the days behind: little has happened. Bearn explains who is doing what. He says "Agnar, Eya and Elrid are resting. And Arik and I are cutting wood." Which task should we assign people to do?
+Arik Eya Agnar Bearn gather for council meeting. Bearn reports. He says "We have 0 baskets of food and 13 stacks of wood." Arik gives his report on military status. TODO... Eya explains no ongoing construction. Agnar reports the days behind: Halvard stayed with the camp after Tyrolf wrecked it and swore revenge. The camp ran out of food, and the baskets stood empty. Bearn explains who is doing what. He says "Agnar is scavenging. Elrid and Halvard are resting. And Arik, Eya and I are cutting wood." Which task should we assign people to do?
+> Nothing. All is good.
+
+That is all for now. The council will meet again in ten days.
+> Council adjourned.
+
+The work stops before the day does. Bearn is cutting wood and has been at it since morning, and then a step is meant and not made, and he goes down to one knee in the sand with the breath coming wrong. The hands are still willing. The rest of him is not. A cup of water is brought, and drunk, and asked for again, and drunk to the bottom, and when he tries to rise the trying stops halfway and does not restart. You have seen this before, on the march and on the water both: a body that spends faster than it eats. It does not mend on its own and it does not mend quickly. Rest is the whole of the cure there is, and rest is already his: nothing about the day moves Bearn back to any work, today or tomorrow, and no choice you have changes it. "Enough," says Arik, before anything else can be said, and there is no arguing built into the word. "The work waits a day. It does not spoil. Get him into the shade first." The abandoned work waits where Bearn left it, half done or not begun, and the camp looks to you over the top of it. What now?
+> Leave it for now
+
+You let the day look after itself, and it does. Nobody is ordered anywhere. The work Bearn left is picked up by whoever passes nearest to it, a little at a time and without a word spent on the doing, and the shape of the camp closes gently around Bearn, who sleeps through the whole of it. No talk of sending Bearn back to anything comes up over the evening meal, and none will tomorrow: rest is not argued with, it is granted, and the camp grants it. What gets divided, quietly, is the work itself, and the dividing is enough, and the night comes on without anybody having decided anything out loud.
+
+
+Arik Eya Agnar Bearn gather for council meeting. Bearn reports. He says "We have 0 baskets of food and 27 stacks of wood." Arik gives his report on military status. TODO... Eya explains no ongoing construction. Agnar reports the days behind: Bearn was hurt or worn down to rest and the work was given to other hands. Bearn explains who is doing what. He says "Arik is cutting wood. And Agnar, Eya, Elrid, Halvard and I are resting." Which task should we assign people to do?
+> Woodcutting
+
+Woodcutting provides wood. Who should we assign to cut wood? Arik wants to be in charge of woodcutting, because the best axe is his.
+> Elrid
+
+Elrid will spend the day cutting wood. The council turns to other matters.
+> Back to business
+
+Arik Eya Agnar Bearn gather for council meeting. Bearn reports. He says "We have 0 baskets of food and 27 stacks of wood." Arik gives his report on military status. TODO... Eya explains no ongoing construction. Agnar reports the days behind: Bearn was hurt or worn down to rest and the work was given to other hands. Bearn explains who is doing what. He says "Arik and Elrid are cutting wood. And Agnar, Eya, Halvard and I are resting." Which task should we assign people to do?
 > Nothing. All is good.
 
 That is all for now. The council will meet again in ten days.
@@ -144,4 +157,4 @@ That is all for now. The council will meet again in ten days.
 
 === End of run ===
 Reason: reached target day 20
-Days played: 24
+Days played: 26

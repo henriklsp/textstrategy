@@ -118,9 +118,19 @@ interface TaskAssignment {
     taskType: TaskType;
 }
 
+// A person the engine moved to forced rest on a given day, with the task they
+// were doing at the time (or null if unknown): the payload of the weak trigger.
+export interface WeakDemotion {
+    person: string;
+    formerTask: TaskType | null;
+}
+
 // An engine-triggered story event waiting to be scheduled by GameLoop.
 export interface EngineTrigger {
     eventName: string;
+    // The day's forced-rest demotions (the weak trigger only): ordered by
+    // health ascending, ties by cast order, so the first entry is the worst off.
+    demotions?: WeakDemotion[];
 }
 
 // Serializable representation of the full data model state
@@ -132,6 +142,11 @@ export interface SerializedDataModel {
     buildingsUnderConstruction: BuildingConstruction[];
     completedBuildings: BuildingType[];
     formerBuilders: string[];
+    // Task each person was doing when the engine moved them to forced rest
+    // (their remembered former task). They auto-return to it once they are fit
+    // for work again and still resting (a player assignment always wins),
+    // mirroring formerBuilders. Serialized so the memory survives a save.
+    formerTasks: [string, TaskType][];
     eventLog: string[];
 }
 
@@ -145,6 +160,11 @@ export class DataModel {
     // Builders the forced-rest fallback moved to rest when a construction finished:
     // they auto-resume the build task when the next construction starts.
     private formerBuilders: string[];
+    // The task each person was doing when the engine moved them to forced rest
+    // (their remembered former task, by name). When the daily update later finds
+    // them healthy again and still resting, they go back to it automatically;
+    // a player-assigned task always wins and clears the memory. Serialized.
+    private formerTasks: Map<string, TaskType>;
     // One-line summaries of recent story events, logged by the [log ...] text
     // effect so the council's recent-events report can mention what happened
     // since the last council. Consumed at council adjourn ([log clear]).
@@ -173,6 +193,7 @@ export class DataModel {
         this.buildingsUnderConstruction = [];
         this.completedBuildings = new Set<BuildingType>();
         this.formerBuilders = [];
+        this.formerTasks = new Map();
         this.eventLog = [];
         this.pendingTriggers = [];
         this.starvingEpisodeAnnounced = false;
@@ -735,12 +756,16 @@ export class DataModel {
 
     // Move every character at or below their forced rest threshold (who is not
     // already resting) to the rest task. Called at the start of each daily update.
+    // A health demotion remembers the person's former task (see formerTasks),
+    // and the day's demotions are carried on the weak trigger so the event can
+    // name who went down and what work stopped.
     private enforceForcedRest(): void {
         // A day where everyone is above their forced rest threshold ends any
         // weak episode, so a later collapse can announce itself again.
         if (this.castOfCharacters.every(person => this.isFitForWork(person))) {
             this.weakEpisodeAnnounced = false;
         }
+        const demotions: WeakDemotion[] = [];
         for (const assignment of [...this.taskAssignments]) {
             if (assignment.taskType === 'rest') continue;
             if (!this.canPersonPerformTask(assignment.personName, assignment.taskType)) {
@@ -754,16 +779,65 @@ export class DataModel {
                     && !this.formerBuilders.includes(assignment.personName)) {
                     this.formerBuilders.push(assignment.personName);
                 }
-                // The engine announces a collapse in prose the first time a
-                // character is demoted to rest by health (not a benched builder)
-                // in an episode (workinprogress/weak), once per episode.
-                if (isHealthDemotion && !this.weakEpisodeAnnounced) {
-                    this.weakEpisodeAnnounced = true;
-                    this.pendingTriggers.push({ eventName: 'workinprogress/weak' });
+                if (isHealthDemotion) {
+                    // The engine remembers what the collapsed person was doing,
+                    // so they can return to it when they are healthy again and
+                    // the weak event can speak of the abandoned work truthfully.
+                    this.formerTasks.set(assignment.personName, assignment.taskType);
+                    demotions.push({ person: assignment.personName, formerTask: assignment.taskType });
                 }
                 this.assignPersonToTask(assignment.personName, 'rest');
             }
         }
+
+        // The engine announces a collapse in prose the first time a character
+        // is demoted to rest by health (not a benched builder) in an episode
+        // (workinprogress/weak), once per episode. The trigger carries the
+        // day's demotions, ordered by health ascending (worst off first), ties
+        // by cast order, so the event's roles name the two worst off.
+        if (demotions.length > 0 && !this.weakEpisodeAnnounced) {
+            this.weakEpisodeAnnounced = true;
+            const castOrder = new Map(this.castOfCharacters.map((p, i) => [p.getName(), i]));
+            demotions.sort((a, b) => {
+                const pa = this.getPersonByName(a.person)!;
+                const pb = this.getPersonByName(b.person)!;
+                const byHealth = pa.getHealth() - pb.getHealth();
+                if (byHealth !== 0) return byHealth;
+                return (castOrder.get(a.person) ?? 0) - (castOrder.get(b.person) ?? 0);
+            });
+            this.pendingTriggers.push({ eventName: 'workinprogress/weak', demotions });
+        }
+
+        // Former-task resume: a person the engine moved to rest goes back to
+        // their remembered task once the update finds them fit for work again.
+        // A player-assigned task always wins (the memory is dropped); somebody
+        // still resting is resumed. A task that cannot be performed right now
+        // (e.g. build with no construction site) keeps its memory until the
+        // work exists again, the same way formerBuilders is kept.
+        for (const [name, task] of [...this.formerTasks.entries()]) {
+            const person = this.getPersonByName(name);
+            if (person === null) {
+                this.formerTasks.delete(name); // left the cast
+                continue;
+            }
+            const currentTask = this.getTaskForPerson(name);
+            if (currentTask !== 'rest') {
+                this.formerTasks.delete(name); // the player decided otherwise
+                continue;
+            }
+            if (!this.isFitForWork(person)) continue; // still recovering
+            if (this.canPersonPerformTask(name, task)) {
+                this.assignPersonToTask(name, task);
+                this.formerTasks.delete(name);
+            }
+        }
+    }
+
+    // The task this person was doing when the engine moved them to forced rest,
+    // or null if no such memory exists (see enforceForcedRest). Used by the
+    // <A task original> text substitution.
+    public getFormerTaskForPerson(personName: string): TaskType | null {
+        return this.formerTasks.get(personName) ?? null;
     }
 
     // Work efficiency of a person: 1.0 at or above their work penalty threshold,
@@ -854,6 +928,7 @@ export class DataModel {
             buildingsUnderConstruction: this.buildingsUnderConstruction.map(b => ({ ...b })),
             completedBuildings: Array.from(this.completedBuildings),
             formerBuilders: [...this.formerBuilders],
+            formerTasks: Array.from(this.formerTasks.entries()),
             eventLog: [...this.eventLog]
         };
     }
@@ -881,6 +956,10 @@ export class DataModel {
         }
         for (const name of data.formerBuilders ?? []) {
             model.formerBuilders.push(name);
+        }
+        // Tolerant restore: an old save has no former tasks
+        for (const [name, task] of data.formerTasks ?? []) {
+            model.formerTasks.set(name, task);
         }
         // Tolerant restore: an old save has no event log, and a foreign or
         // hand-edited save may exceed the cap, so the same last-10 rule as

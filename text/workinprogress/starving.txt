@@ -5,19 +5,27 @@
 // update empties the stores (food below what the camp needs). Once per
 // contiguous episode: it does not fire again on the following starving days,
 // and a well-fed day ends the episode.
-// Placeholder event text - we will polish it later.
+// Camp-level register by Henrik's ruling (2026-12-31): starvation belongs to
+// the whole group, and the event names no individual sufferer. The way out
+// is the camp's own work: more hands on scavenging, and fishing when the
+// camp can fish (the <can fish?...;> arm renders only with a raft). Hunting
+// is not implemented, and no such choice is offered. Assigning people is
+// the council's business (§2 chains there).
+
+*C:
 
 §1
-The afternoon meal is a small one, and then there is none. The baskets stand empty, turned out and shaken, and the sand at the bottom of the last one is the closest thing to food the camp owns. You look at the empty baskets and then at the people, and they look back, and nobody says the word hungry, because nobody needs to.
-The sea is there and the green is there and neither of them hands anything over for free. Tomorrow something must be gathered, caught, found or traded, or tomorrow's meal will be smaller than today's.
+The afternoon meal is counted out and does not reach around. The last basket goes from hand to hand, each portion smaller than the one before it, and then it is empty, turned upside down and shaken over the cloth, and what comes down is sand and a couple of husks. Somebody passes the basket back to you, and you hold it a moment, because there is nothing else to do with your hands.
+The camp goes quiet around the empty racks. Faces turn toward them, then away. A child is given water and told it is supper, and drinks it slowly, to make it last. Out to the west the sea lies flat with all its weather in it, and the green stands on the far side of the dunes, and neither one hands anything over unearned.<C divinity?"We will not sit here and be hungry," says <C>, and there is no arguing in the words, only instruction. "Tomorrow the beach pays back what it owes. We have to be there early enough to collect.";><C magic?<C> counts it out quietly where the rest can hear, mouths against baskets, then the tide hours, then the hands. "Two more on the scavenging tomorrow, and the count turns. It always turns.";><C life?"The green is standing there full of food, asking nobody's leave," says <C>, looking past the dunes. "Somebody has to go and do the asking. I would start tonight if the light would let me.";><C harmony?"Then we share the work of not starving," says <C>, and the words are meant to be caught and passed along. "More hands out tomorrow, and nobody carries the worry alone. That is the whole of the plan, and it is enough.";>
+Tomorrow something must be gathered, found or fished<can fish?, from the raft, out on the water where the fish are;>, or tomorrow's count will come up smaller than today's.
 What now?
 [log The camp ran out of food, and the baskets stood empty.]
 #2 Call the others together
 #3 Leave it for now
 
 §2
-You call them together around the empty baskets, and there is no waiting for anyone to ask why. The talk starts at once: who walks where tomorrow, who takes what work, what is worth trying first. Before long the talk has made itself a council, the way talks do, and you sit down to it properly.
+You call them together around the empty racks, and there is no waiting for anyone to ask why. The talk starts at once and goes straight at tomorrow: who walks where, who takes what work, what is worth trying first, the tide line or the green or the water. The hunger has already made the list, and the list is short. What begins as talking in clusters becomes a sitting in a ring, unannounced, and the camp settles to divide the day to come, and the dividing is taken slowly and seriously, because tomorrow is the day this count has to come out right.
 [event workinprogress/council 0]
 
 §3
-You say nothing, and the camp goes quiet around the empty baskets. Anyone can see what tomorrow is for; the hunger will do the organizing, the way it always does. The evening comes on, and the people move through it slowly, saving their strength, and the sea keeps its distance.
+You say nothing, and the camp goes quiet around the empty racks. Anyone can see what tomorrow is for; the hunger will do the organizing, and it organizes without being asked. Before the light is gone the work of the evening is done at half speed, the tools seen to, the baskets set upright for the morning, everything made ready for a day that has not been agreed on out loud and is understood all the same. The people move through the dusk slowly, saving their strength where they think nobody is watching, and the racks stand empty in the last of the light, and the sea keeps its distance.

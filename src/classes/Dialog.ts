@@ -33,6 +33,12 @@ export class Dialog implements EffectContext, TextSubstitutionContext, Prerequis
     private effectScheduler: EffectScheduler | null = null;
     private isActive: boolean = false;
     private roleToPerson: Map<string, Person>;
+    // Role bindings pinned before any role scoring (role letter -> person name,
+    // or null for a role pinned unbound). Engine triggers use this so an event
+    // can be about a specific cast member the engine itself chose, e.g. the
+    // weak trigger binds its collapsed persons to roles A and B. A role pinned
+    // unbound (null) is never scored and stays unassigned for this dialog.
+    private readonly preassignedRoles: ReadonlyMap<string, string | null>;
     private readonly substitution: TextSubstitution;
     // Random subsection picks (<?a;b>) for the current section, by order of occurrence.
     // Picked once when the section is entered, so showing the text again does not change it.
@@ -42,11 +48,13 @@ export class Dialog implements EffectContext, TextSubstitutionContext, Prerequis
     private choiceVariables: Map<string, string> = new Map();
     private pendingChoiceCapture: string | null = null;
 
-    constructor(event: Event, dataModel: DataModel, callback: DialogCallback) {
+    constructor(event: Event, dataModel: DataModel, callback: DialogCallback,
+                preassignedRoles?: { role: string; person: string | null }[]) {
         this.event = event;
         this.dataModel = dataModel;
         this.callback = callback;
         this.roleToPerson = new Map<string, Person>();
+        this.preassignedRoles = new Map((preassignedRoles ?? []).map(b => [b.role, b.person]));
         this.substitution = new TextSubstitution(this);
     }
 
@@ -255,9 +263,29 @@ export class Dialog implements EffectContext, TextSubstitutionContext, Prerequis
 
         if (normal.length === 0) return;
 
-        const cast = this.dataModel.getCast();
-        const best = RoleAssigner.findBestAssignment(normal, cast, this.dataModel);
-        normal.forEach((selection, i) => {
+        // Engine-provided role bindings win over scoring (see preassignedRoles).
+        // The bound person takes the role and is not available to the other
+        // roles' scoring; a role pinned unbound stays unassigned. A binding to
+        // a person who is not in the cast pins the role unbound as well.
+        const boundPersons: Person[] = [];
+        for (const selection of normal) {
+            const roleName = selection.getRoleName();
+            if (!this.preassignedRoles.has(roleName)) continue;
+            const boundName = this.preassignedRoles.get(roleName)!;
+            const person = boundName === null ? null : this.dataModel.getPersonByName(boundName);
+            if (person === null) {
+                this.roleToPerson.delete(roleName);
+                continue;
+            }
+            this.roleToPerson.set(roleName, person);
+            boundPersons.push(person);
+        }
+        const toScore = normal.filter(selection => !this.preassignedRoles.has(selection.getRoleName()));
+        if (toScore.length === 0) return;
+
+        const cast = this.dataModel.getCast().filter(p => !boundPersons.includes(p));
+        const best = RoleAssigner.findBestAssignment(toScore, cast, this.dataModel);
+        toScore.forEach((selection, i) => {
             const person = best[i];
             if (person) {
                 this.roleToPerson.set(selection.getRoleName(), person);

@@ -39,6 +39,12 @@ export interface TextSubstitutionContext extends PrerequisiteContext {
 //   <A -magic?a;b>      a if the person in role A has negative trait magic
 //   <food amount>       natural-language quantity of a resource ("no food",
 //                       "one basket of food", "2 stacks of wood"; see AmountPhrases)
+//   <A task>            the current task of the person in role A, as prose
+//                       ("cutting wood", "fishing", "resting"; see TaskPhrases)
+//   <A working>         the same as <A task>
+//   <A task original>   the task the engine remembers for the person in role A
+//                       (what they were doing when moved to forced rest); falls
+//                       back to the current task when no memory exists
 //   <working fish>      "Ada and Bea are fishing." - who is doing the task
 //                       (empty if nobody; task name fuzzy-matched like fish->fishing).
 //                       The current role's person becomes first person: "I am fishing."
@@ -108,6 +114,33 @@ export class TextSubstitution {
                 if (pronounResult !== null) {
                     this.currentRole = roleName; // Update current role
                     return pronounResult;
+                }
+            }
+
+            // <A task> / <A working> / <A task original>: the person in role A's
+            // current task as prose, or the engine-remembered former task (what
+            // they were doing when the engine moved them to forced rest, see
+            // DataModel.formerTasks). An unassigned role keeps the tag visible.
+            if (spaceIndex > 0) {
+                const roleName = trimmed.substring(0, spaceIndex).trim();
+                const taskWords = trimmed.substring(spaceIndex + 1).trim();
+                if (/^[A-Za-z]\w*$/.test(roleName)
+                    && (taskWords === 'task' || taskWords === 'working' || taskWords === 'task original')) {
+                    const person = this.context.getPersonForRole(roleName);
+                    if (person) {
+                        this.currentRole = roleName; // Update current role
+                        const dataModel = this.context.dataModel;
+                        if (taskWords === 'task original') {
+                            const former = dataModel.getFormerTaskForPerson(person.getName());
+                            const task = former !== null ? former : dataModel.getTaskForPerson(person.getName());
+                            if (task !== null) return TaskPhrases.getPhrase(task, dataModel);
+                        } else {
+                            const task = dataModel.getTaskForPerson(person.getName());
+                            if (task !== null) return TaskPhrases.getPhrase(task, dataModel);
+                        }
+                    }
+                    // Unassigned role: keep the tag visible so the mistake is easy to spot
+                    return `<${inner}>`;
                 }
             }
 

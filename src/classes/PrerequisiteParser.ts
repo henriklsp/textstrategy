@@ -2,6 +2,7 @@ import { Prerequisite } from './Prerequisite';
 import { VariablePrerequisite } from './VariablePrerequisite';
 import { CanDoTaskPrerequisite } from './CanDoTaskPrerequisite';
 import { PersonCanTaskPrerequisite } from './PersonCanTaskPrerequisite';
+import { PersonStatPrerequisite } from './PersonStatPrerequisite';
 import { PersonTraitPrerequisite } from './PersonTraitPrerequisite';
 import { BuildingStatePrerequisite } from './BuildingStatePrerequisite';
 import { CanBuildPrerequisite } from './CanBuildPrerequisite';
@@ -24,18 +25,21 @@ export class PrerequisiteParser {
     // "constructing" is not read as an (unknown) numeric variable.
     // PersonCanTaskPrerequisite ("D can fish") cannot collide with either,
     // but is kept next to CanDoTaskPrerequisite for readability.
+    // PersonStatPrerequisite ("B injured", "B health 25") must come before
+    // PersonTraitPrerequisite, so "B injured" is not read as a trait condition.
     private static readonly parsers: ((condition: string) => Prerequisite | null)[] = [
         BuildingStatePrerequisite.parseCondition,
         CanBuildPrerequisite.parseCondition,
         VariablePrerequisite.parseCondition,
         CanDoTaskPrerequisite.parseCondition,
         PersonCanTaskPrerequisite.parseCondition,
+        PersonStatPrerequisite.parseCondition,
         PersonTraitPrerequisite.parseCondition,
     ];
 
     // Parse a condition expression (without parentheses or trailing '?')
     // into a Prerequisite, e.g. "hasDoneIt", "gold 5", "can fish", "built shelter", "constructing", "canbuild mine",
-    // "D can fish", "A life", "B -magic" (person trait conditions).
+    // "D can fish", "A life", "B -magic" (person trait conditions), "B injured", "B health 25" (person stat conditions).
     // A "not " prefix negates the rest of the expression: "not food 2" is met
     // when food is below 2, "not hasDoneIt" when the flag is not set,
     // "not A magic" when role A does not have the magic trait.

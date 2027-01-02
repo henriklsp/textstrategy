@@ -14,6 +14,11 @@ interface ScheduledEvent {
     day: number;
     event?: Event;
     eventName?: string;
+    // Role bindings an engine trigger pins to specific cast members (role
+    // letter -> person name, or null for a role pinned unbound), e.g. the weak
+    // trigger's collapsed persons as roles A and B. Absent for player-scheduled
+    // events: their roles resolve through the normal scoring.
+    roleBindings?: { role: string; person: string | null }[];
 }
 
 // Days may pass while only pool events remain; never advance more than this
@@ -94,13 +99,16 @@ export class GameLoop implements DialogCallback {
     // Called by EventEffect: schedule a named event in delayDays days.
     // Uses the registry, otherwise loads text/<name>.txt (in Node right away,
     // in the browser in the background so it is ready when the day comes).
-    public scheduleEventByName(eventName: string, delayDays: number): void {
+    // roleBindings pins dialog roles to specific cast members (engine triggers).
+    public scheduleEventByName(eventName: string, delayDays: number,
+                              roleBindings?: { role: string; person: string | null }[]): void {
         this.ensureEventLoaded(eventName);
         if (!this.parser.isBrowserEnvironment() && !this.eventRegistry.has(eventName)) {
             this.recordError(`Unknown event '${eventName}', not scheduled`);
             return;
         }
-        this.enqueue({ day: this.dataModel.getCurrentDay() + Math.max(0, delayDays), eventName });
+        this.enqueue({ day: this.dataModel.getCurrentDay() + Math.max(0, delayDays), eventName,
+                       ...(roleBindings ? { roleBindings } : {}) });
     }
 
     private ensureEventLoaded(eventName: string): void {
@@ -122,7 +130,12 @@ export class GameLoop implements DialogCallback {
 
     // Queued events with their scheduled day (copy, for inspection/debugging)
     public getEventQueue(): { day: number; event?: Event; eventName?: string }[] {
-        return this.eventQueue.map(e => ({ ...e }));
+        return this.eventQueue.map(e => ({
+            day: e.day,
+            ...(e.event ? { event: e.event } : {}),
+            ...(e.eventName ? { eventName: e.eventName } : {}),
+            ...(e.roleBindings ? { roleBindings: e.roleBindings.map(b => ({ ...b })) } : {})
+        }));
     }
 
     // The parser used by the game; its EventEffects put events on this game's queue
@@ -244,7 +257,7 @@ export class GameLoop implements DialogCallback {
             console.log(`Event '${entry.eventName ?? 'event'}' prerequisites not met, moved to day ${entry.day}`);
             return this.startNextDueEvent();
         }
-        this.startDialog(theEvent);
+        this.startDialog(theEvent, entry.roleBindings);
         return true;
     }
 
@@ -315,8 +328,9 @@ export class GameLoop implements DialogCallback {
         this.errors = [];
     }
 
-    // Start a new dialog from an event
-    private startDialog(event: Event): void {
+    // Start a new dialog from an event. roleBindings (engine triggers only)
+    // pins dialog roles to specific cast members before any role scoring.
+    private startDialog(event: Event, roleBindings?: { role: string; person: string | null }[]): void {
         try {
             // Create dialog callback that includes error reporting
             const dialogCallback: DialogCallback = {
@@ -324,7 +338,7 @@ export class GameLoop implements DialogCallback {
                 onDialogUpdated: () => this.onDialogUpdated(),
                 onError: (error) => this.recordError(error)
             };
-            this.currentDialog = new Dialog(event, this.dataModel, dialogCallback);
+            this.currentDialog = new Dialog(event, this.dataModel, dialogCallback, roleBindings);
             this.currentDialog.setEffectScheduler((eventName, delayDays) => this.scheduleEventByName(eventName, delayDays));
             this.currentDialog.start();
             this.updateUI();
@@ -379,8 +393,21 @@ export class GameLoop implements DialogCallback {
             // today. An event name without an event file is recorded and
             // skipped by scheduleEventByName's unknown-event handling, so a
             // building type without a completion event cannot wedge the loop.
+            // A trigger with demotions (the weak event) also pins its roles:
+            // A is the day's worst-off collapsed person, B the second one, and
+            // B is pinned unbound when only one person went down, so the event
+            // names the collapsed truthfully and its second-person prose stays hidden.
             for (const trigger of this.dataModel.consumePendingTriggers()) {
-                this.scheduleEventByName(trigger.eventName, 0);
+                const demotions = trigger.demotions ?? [];
+                if (demotions.length === 0) {
+                    this.scheduleEventByName(trigger.eventName, 0);
+                    continue;
+                }
+                const roleBindings = [
+                    { role: 'A', person: demotions[0]?.person ?? null },
+                    { role: 'B', person: demotions[1]?.person ?? null }
+                ];
+                this.scheduleEventByName(trigger.eventName, 0, roleBindings);
             }
         } catch (error) {
             this.recordError(error as Error);

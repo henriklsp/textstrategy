@@ -7,17 +7,27 @@ import { EventParser } from '../src/classes/EventParser';
 // lines, [effect] lines, *role* headers, and #choice lines are excluded
 // (the parser already separates them from the section's text). Substitution
 // tags (<...>) are stripped before counting; variation arms count as written.
+// A section under 100 words is invalid content (Henrik, 2026-01-01), so this
+// is a content-validity check, not a prose pin.
+// workinprogress/ files join the floor as their prose rewrites land; the two
+// engine-triggered crisis events landed with cycle 10. The remaining
+// workinprogress files (placeholder or redo-gated) wait for their rewrites.
 
 const textDir = path.join(__dirname, '..', 'text');
 
-// pool.txt is a manifest, style-examples.txt is a style reference;
-// subfolders (workinprogress/) are not story files.
+// pool.txt is a manifest, style-examples.txt is a style reference.
 const EXCLUDED = new Set(['pool.txt', 'style-examples.txt']);
+
+// Rewritten drafts that now meet the floor (path relative to text/)
+const WORKINPROGRESS_INCLUDED = ['starving.txt', 'weak.txt'];
 
 const storyFiles = fs
     .readdirSync(textDir)
     .filter(name => name.endsWith('.txt') && !EXCLUDED.has(name))
-    .filter(name => fs.statSync(path.join(textDir, name)).isFile());
+    .filter(name => fs.statSync(path.join(textDir, name)).isFile())
+    .map(name => path.join(textDir, name))
+    .concat(WORKINPROGRESS_INCLUDED.map(name =>
+        path.join(textDir, 'workinprogress', name)));
 
 function wordCount(text: string): number {
     const withoutTags = text.replace(/<[^>]*>/g, ' ');
@@ -32,7 +42,7 @@ describe('section length', () => {
 
         for (const file of storyFiles) {
             const parser = new EventParser();
-            const event = parser.parseFileSync(path.join(textDir, file));
+            const event = parser.parseFileSync(file);
             for (const section of event.getSections()) {
                 const words = wordCount(section.getText());
                 if (words < 100) {
