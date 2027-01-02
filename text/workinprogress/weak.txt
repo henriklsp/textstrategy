@@ -18,21 +18,24 @@
 // Healing is not implemented: no such choice is offered, and the prose says
 // plainly that rest is all there is. Not much can be done, by design (Henrik,
 // 2026-12-31: keep it simple, 3 to 5 sections).
-// Timing (Henrik, 2027-01-02): the hurt is never sudden. The demotion happens
-// at the start of the day, and what brought <A> to it came the day before or
-// in the night between; the prose treats the collapse as the visible end of a
-// hurt carried since yesterday, not as a mystery arriving out of nowhere.
+// Timing (Henrik, 2027-01-02): the event never shows a collapse. enforceForcedRest
+// demotes <A> at the START of the daily update, so by the time this afternoon
+// event plays, <A> is already on the rest task and has been all day. The prose
+// shows the aftermath: <A> lying down since morning, the hurt visibly worn for
+// days, the abandoned work half done. It must not invent a fresh cause for the
+// hurt (the engine does not know it; the player does), and it must not use a
+// mid-work collapse. Active voice, person subjects (Henrik, 2027-01-02).
 
 *A:
 *B:
 *C:
 
 §1
-The work stops before the day does. <A> is <A task original>, and has been at it since morning, but it has not been going well: the lifting done stiffly, the breath kept short, the long pauses that pretend to be looking at the work. The hurt is not new. It came somewhere on yesterday's work, or in the night between, and <A> has been carrying it since, saying nothing and working on top of it. Now a step is meant and not made, and <A he> goes down to one knee in the sand with the breath coming wrong, and this time the getting up is not managed at all. The hands are still willing. The rest of <A him> is not. A cup of water is brought, and drunk, and asked for again, and drunk to the bottom, and when <A he> tries to rise the trying stops halfway and does not restart.
-You have seen this before, on the march and on the water both: a body that spends faster than it eats, and says so for days before it insists. This has been coming, and nobody is surprised, least of all <A>, who has known since yesterday and worked anyway. It does not mend on its own and it does not mend quickly. Rest is the whole of the cure there is, and rest is already <A his>: nothing about the day moves <A> back to any work, today or tomorrow, and no choice you have changes it. <B injured? It is not only <A>. <B> sits against the racks a few steps off, set down out of the work the same hour, grey in the face, and the camp is two workers shorter than it was this morning.;>
-<C divinity?"Enough," says <C>, before anything else can be said, and there is no arguing built into the word. "The work waits a day. It does not spoil. Get <A him> into the shade first.";><C magic?<C> looks from <A> to the half-done work and back, and does the count unhurried, out loud: "The day is long enough to finish what <A> was doing. It is not long enough to argue with <A him> about rising. So the work is the question, not the resting.";><C life?"Down, properly down," says <C>, with heat in it, hands already busy. "Work that fells a person is not work, it is wasting. The tide line keeps. It has kept all week, it will keep one more day.";><C harmony?"One down is one down," says <C>, easy and unhurried. "We take the work between us, and <A> gets better. Both of those are the day's work now, and there is time enough for the pair of them.";
->
-The abandoned work waits where <A> left it, half done or not begun, and the camp looks to you over the top of it.
+<A> lies in the shade by the racks, where the morning left <A him>, and has not been up since. The hurt has been wearing <A him> down for days; this morning the legs simply would not carry the work. <A> tried once, sat back down, and that was the whole of the trying. The camp has watched it coming, and nobody here is surprised.
+The work, <A task original>, lies half done where <A> left it, and somebody has already shaded it from the sun.
+<C divinity?"Enough," says <C>, and the word settles the air. "The work waits a day. It does not spoil. <A> waits on nobody's say-so, and neither do we.";><C magic?<C> kneels and takes <A his> pulse, counts the breaths, and looks up at you. "Slower than yesterday, and yesterday slower than the day before. The body spends faster than it eats, and it has been spending for days. Rest is the whole of the cure, and <A> is already on it.";><C life?<C> puts a hand on <A his> shoulder and says it low, for <A> alone to hear: "You should have said. You should have said yesterday.";><C harmony?<C> looks around the ring of faces and says, "We all saw it and we let <A> carry on. That is ours to carry, not <A his>. Today <A> rests, and we take the work between us.";>
+Rest is not argued with. <A> rests today and tomorrow, and until the strength comes back no choice of yours puts <A> back on any work; the camp grants the rest because the body has already made its decision. <B injured? It is not only <A>. <B> sits against the racks a few steps off, set down out of the work the same morning, grey in the face, and the camp is two workers shorter than it was yesterday.;>
+The abandoned work waits where <A> left it, and the camp looks to you over the top of it.
 What now?
 [log <A> was hurt or worn down to rest and the work was given to other hands.]
 #2 Call the others together
